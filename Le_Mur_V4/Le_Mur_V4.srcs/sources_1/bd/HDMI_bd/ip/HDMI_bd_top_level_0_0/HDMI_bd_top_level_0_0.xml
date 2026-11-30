@@ -169,7 +169,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>8:266adc7c</spirit:value>
+            <spirit:value>8:cbba08d2</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -185,11 +185,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Nov 30 17:57:43 UTC 2026</spirit:value>
+            <spirit:value>Mon Nov 30 18:25:19 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>8:266adc7c</spirit:value>
+            <spirit:value>8:cbba08d2</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -201,7 +201,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>8:b41afacd</spirit:value>
+            <spirit:value>8:0e524373</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -217,11 +217,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Nov 30 17:57:43 UTC 2026</spirit:value>
+            <spirit:value>Mon Nov 30 18:25:19 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>8:b41afacd</spirit:value>
+            <spirit:value>8:0e524373</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -235,11 +235,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Nov 30 17:58:17 UTC 2026</spirit:value>
+            <spirit:value>Mon Nov 30 18:26:02 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>8:266adc7c</spirit:value>
+            <spirit:value>8:cbba08d2</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -447,9 +447,9 @@
         <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.MIN_PLAYER_PIXELS" spirit:minimum="0" spirit:rangeType="long">1000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
-        <spirit:name>MAX_COLLISION_PIXELS</spirit:name>
-        <spirit:displayName>Max Collision Pixels</spirit:displayName>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.MAX_COLLISION_PIXELS" spirit:minimum="0" spirit:rangeType="long">1000</spirit:value>
+        <spirit:name>MAX_COLLISION_PERCENT</spirit:name>
+        <spirit:displayName>Max Collision Percent</spirit:displayName>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.MAX_COLLISION_PERCENT" spirit:minimum="0" spirit:rangeType="long">20</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>COUNT_BITS</spirit:name>
@@ -475,6 +475,11 @@
         <spirit:name>BLUE_MAX</spirit:name>
         <spirit:displayName>Blue Max</spirit:displayName>
         <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.BLUE_MAX" spirit:minimum="0" spirit:rangeType="long">100</spirit:value>
+      </spirit:modelParameter>
+      <spirit:modelParameter spirit:dataType="integer">
+        <spirit:name>CLK_FREQ_HZ</spirit:name>
+        <spirit:displayName>Clk Freq Hz</spirit:displayName>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.CLK_FREQ_HZ" spirit:minimum="0" spirit:rangeType="long">200000000</spirit:value>
       </spirit:modelParameter>
     </spirit:modelParameters>
   </spirit:model>
@@ -570,9 +575,9 @@
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.MIN_PLAYER_PIXELS" spirit:minimum="0" spirit:rangeType="long">1000</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
-      <spirit:name>MAX_COLLISION_PIXELS</spirit:name>
-      <spirit:displayName>Max Collision Pixels</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.MAX_COLLISION_PIXELS" spirit:minimum="0" spirit:rangeType="long">1000</spirit:value>
+      <spirit:name>MAX_COLLISION_PERCENT</spirit:name>
+      <spirit:displayName>Max Collision Percent</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.MAX_COLLISION_PERCENT" spirit:minimum="0" spirit:rangeType="long">20</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>COUNT_BITS</spirit:name>
@@ -598,6 +603,11 @@
       <spirit:name>BLUE_MAX</spirit:name>
       <spirit:displayName>Blue Max</spirit:displayName>
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.BLUE_MAX" spirit:minimum="0" spirit:rangeType="long">100</spirit:value>
+    </spirit:parameter>
+    <spirit:parameter>
+      <spirit:name>CLK_FREQ_HZ</spirit:name>
+      <spirit:displayName>Clk Freq Hz</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.CLK_FREQ_HZ" spirit:minimum="0" spirit:rangeType="long">200000000</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>Component_Name</spirit:name>

@@ -82,12 +82,13 @@ ARCHITECTURE HDMI_bd_top_level_0_0_arch OF HDMI_bd_top_level_0_0 IS
       WALL_ONE_IS_OPENING : BOOLEAN;
       DEBUG_JOUEUR : BOOLEAN;
       MIN_PLAYER_PIXELS : INTEGER;
-      MAX_COLLISION_PIXELS : INTEGER;
+      MAX_COLLISION_PERCENT : INTEGER;
       COUNT_BITS : INTEGER;
       DARK_THRESH : INTEGER;
       RED_MIN : INTEGER;
       GREEN_MAX : INTEGER;
-      BLUE_MAX : INTEGER
+      BLUE_MAX : INTEGER;
+      CLK_FREQ_HZ : INTEGER
     );
     PORT (
       pixel_clk : IN STD_LOGIC;
@@ -124,12 +125,13 @@ BEGIN
       WALL_ONE_IS_OPENING => true,
       DEBUG_JOUEUR => false,
       MIN_PLAYER_PIXELS => 1000,
-      MAX_COLLISION_PIXELS => 1000,
+      MAX_COLLISION_PERCENT => 20,
       COUNT_BITS => 21,
       DARK_THRESH => 50,
       RED_MIN => 150,
       GREEN_MAX => 100,
-      BLUE_MAX => 100
+      BLUE_MAX => 100,
+      CLK_FREQ_HZ => 200000000
     )
     PORT MAP (
       pixel_clk => pixel_clk,

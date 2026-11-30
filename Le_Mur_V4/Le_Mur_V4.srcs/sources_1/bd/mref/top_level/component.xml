@@ -65,7 +65,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>80b207ad</spirit:value>
+            <spirit:value>de1ff74e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -78,7 +78,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>80b207ad</spirit:value>
+            <spirit:value>de1ff74e</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -294,9 +294,9 @@
         <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.MIN_PLAYER_PIXELS" spirit:minimum="0">1000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
-        <spirit:name>MAX_COLLISION_PIXELS</spirit:name>
-        <spirit:displayName>Max Collision Pixels</spirit:displayName>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.MAX_COLLISION_PIXELS" spirit:minimum="0">1000</spirit:value>
+        <spirit:name>MAX_COLLISION_PERCENT</spirit:name>
+        <spirit:displayName>Max Collision Percent</spirit:displayName>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.MAX_COLLISION_PERCENT" spirit:minimum="0">20</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>COUNT_BITS</spirit:name>
@@ -323,6 +323,11 @@
         <spirit:displayName>Blue Max</spirit:displayName>
         <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.BLUE_MAX" spirit:minimum="0">100</spirit:value>
       </spirit:modelParameter>
+      <spirit:modelParameter spirit:dataType="integer">
+        <spirit:name>CLK_FREQ_HZ</spirit:name>
+        <spirit:displayName>Clk Freq Hz</spirit:displayName>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.CLK_FREQ_HZ" spirit:minimum="0">200000000</spirit:value>
+      </spirit:modelParameter>
     </spirit:modelParameters>
   </spirit:model>
   <spirit:fileSets>
@@ -331,7 +336,7 @@
       <spirit:file>
         <spirit:name>xgui/top_level_v1_0.tcl</spirit:name>
         <spirit:fileType>tclSource</spirit:fileType>
-        <spirit:userFileType>CHECKSUM_710e5d3c</spirit:userFileType>
+        <spirit:userFileType>CHECKSUM_7c9c0d15</spirit:userFileType>
         <spirit:userFileType>XGUI_VERSION_2</spirit:userFileType>
       </spirit:file>
     </spirit:fileSet>
@@ -374,9 +379,9 @@
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.MIN_PLAYER_PIXELS" spirit:minimum="0" spirit:rangeType="long">1000</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
-      <spirit:name>MAX_COLLISION_PIXELS</spirit:name>
-      <spirit:displayName>Max Collision Pixels</spirit:displayName>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.MAX_COLLISION_PIXELS" spirit:minimum="0" spirit:rangeType="long">1000</spirit:value>
+      <spirit:name>MAX_COLLISION_PERCENT</spirit:name>
+      <spirit:displayName>Max Collision Percent</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.MAX_COLLISION_PERCENT" spirit:minimum="0" spirit:rangeType="long">20</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>COUNT_BITS</spirit:name>
@@ -404,6 +409,11 @@
       <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.BLUE_MAX" spirit:minimum="0" spirit:rangeType="long">100</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
+      <spirit:name>CLK_FREQ_HZ</spirit:name>
+      <spirit:displayName>Clk Freq Hz</spirit:displayName>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.CLK_FREQ_HZ" spirit:minimum="0" spirit:rangeType="long">200000000</spirit:value>
+    </spirit:parameter>
+    <spirit:parameter>
       <spirit:name>Component_Name</spirit:name>
       <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.Component_Name" spirit:order="1">top_level_v1_0</spirit:value>
     </spirit:parameter>
@@ -423,7 +433,7 @@
         <xilinx:designToolContext>IPI</xilinx:designToolContext>
       </xilinx:designToolContexts>
       <xilinx:coreRevision>1</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-11-30T17:57:30Z</xilinx:coreCreationDateTime>
+      <xilinx:coreCreationDateTime>2026-11-30T18:24:53Z</xilinx:coreCreationDateTime>
     </xilinx:coreExtensions>
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2018.2.1</xilinx:xilinxVersion>

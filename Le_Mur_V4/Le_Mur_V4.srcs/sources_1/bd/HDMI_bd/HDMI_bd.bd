@@ -140,7 +140,7 @@
           </spirit:wire>
         </spirit:port>
         <spirit:port>
-          <spirit:name>btn1</spirit:name>
+          <spirit:name>sw2</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
           </spirit:wire>
@@ -174,12 +174,6 @@
           </spirit:wire>
         </spirit:port>
         <spirit:port>
-          <spirit:name>sw2</spirit:name>
-          <spirit:wire>
-            <spirit:direction>in</spirit:direction>
-          </spirit:wire>
-        </spirit:port>
-        <spirit:port>
           <spirit:name>sw0</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
@@ -187,6 +181,12 @@
         </spirit:port>
         <spirit:port>
           <spirit:name>sw1</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btn1</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
           </spirit:wire>

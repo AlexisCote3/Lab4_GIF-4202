@@ -82,25 +82,8 @@ entity DSP is
 
 
         ------------------------------------------------------------------------
-        -- SEUIL MAXIMAL DE COLLISION
-        --
-        -- Nombre maximal de pixels en collision autorises.
-        --
-        -- Exemple :
-        --   MAX_COLLISION_PIXELS = 500
-        --
-        -- Si 500 pixels ou moins sont en collision :
-        --   La condition de collision est respectee.
-        --
-        -- Si plus de 500 pixels sont en collision :
-        --   FAIL.
-        --
-        -- ATTENTION :
-        -- Les valeurs sont des points de depart experimentaux.
-        ------------------------------------------------------------------------
-
-        MAX_COLLISION_PIXELS : natural := 500;
-
+        -- SEUIL MAXIMAL DE COLLISION EN POURCENTAGE (0 a 100)
+        MAX_COLLISION_PERCENT : natural := 20;
 
         ------------------------------------------------------------------------
         -- LARGEUR DES COMPTEURS
@@ -309,8 +292,8 @@ begin
         report "DSP : MIN_PLAYER_PIXELS depasse le compteur"
         severity failure;
 
-    assert MAX_COLLISION_PIXELS < 2**COUNT_BITS
-        report "DSP : MAX_COLLISION_PIXELS depasse le compteur"
+    assert MAX_COLLISION_PERCENT <= 100
+        report "DSP : MAX_COLLISION_PERCENT doit etre entre 0 et 100"
         severity failure;
 
 
@@ -339,7 +322,7 @@ begin
     
     presence_ok <= '1' when player_count >= to_unsigned(MIN_PLAYER_PIXELS, COUNT_BITS) else '0';
     
-    collision_ok <= '1' when collision_count <= to_unsigned(MAX_COLLISION_PIXELS, COUNT_BITS) else '0';
+    collision_ok <= '1' when collision_count * to_unsigned(100, 7) <= player_count * to_unsigned(MAX_COLLISION_PERCENT, 7) else '0';
 
 
     ---------------------------------------------------------------------------

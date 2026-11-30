@@ -61,6 +61,8 @@ entity compositeur is
         de_out            : out std_logic;
         hsync_out         : out std_logic;
         vsync_out         : out std_logic;
+        dbg_pass, dbg_present, dbg_ready : in std_logic;
+        dbg_fail_pct : in std_logic_vector(6 downto 0);
         debug             : in  std_logic
     );
 end compositeur;
@@ -95,7 +97,28 @@ architecture RTL of compositeur is
     signal txt_score, txt_temps, txt_title, txt_start : std_logic;
     signal txt_dernier, txt_record, txt_pause, txt_fin : std_logic;
     signal txt_go, num_countdown, txt_reussi : std_logic;
+    signal fail_num, pass_num : integer range 0 to 100;
+    -- Signaux intermediaires pour port map VHDL-93/2002
+    signal pass_centaines : std_logic_vector(3 downto 0);
+    signal pass_dizaines : std_logic_vector(3 downto 0);
+    signal pass_unites : std_logic_vector(3 downto 0);
+    signal fail_centaines : std_logic_vector(3 downto 0);
+    signal fail_dizaines : std_logic_vector(3 downto 0);
+    signal fail_unites : std_logic_vector(3 downto 0);
+    signal dbg_digits : std_logic_vector(5 downto 0);
+    signal dbg_txt_pass, dbg_txt_fail, dbg_txt_ok, dbg_txt_ko, dbg_txt_wait, dbg_txt_empty : std_logic;
 begin
+    fail_num <= to_integer(unsigned(dbg_fail_pct)) when unsigned(dbg_fail_pct) <= 100 else 100;
+    pass_num <= 100 - fail_num;
+ 
+    -- Conversion decimale des pourcentages (logique combinatoire)
+    pass_centaines <= std_logic_vector(to_unsigned(pass_num / 100, 4));
+    pass_dizaines <= std_logic_vector(to_unsigned((pass_num / 10) mod 10, 4));
+    pass_unites <= std_logic_vector(to_unsigned(pass_num mod 10, 4));
+    fail_centaines <= std_logic_vector(to_unsigned(fail_num / 100, 4));
+    fail_dizaines <= std_logic_vector(to_unsigned((fail_num / 10) mod 10, 4));
+    fail_unites <= std_logic_vector(to_unsigned(fail_num mod 10, 4));
+ 
     px <= to_integer(unsigned(pixel_x));
     py <= to_integer(unsigned(pixel_y));
  
@@ -243,10 +266,7 @@ begin
                     -- 110 : pause, mur bleu
                     if wall_pixel = '1' then
                         case mode_ui is
-                            when "010" =>
-                                rgb_pixel <= '1' & rgb_in(23 downto 17) &
-                                             '0' & rgb_in(15 downto 9) &
-                                             '0' & rgb_in(7 downto 1);
+                            when "010" => rgb_pixel <= C_MUR;
                             when "011" =>
                                 if flash_on = '1' then
                                     rgb_pixel <= C_MUR_VERT;
@@ -255,9 +275,7 @@ begin
                                 end if;
                             when "101" =>
                                 if flash_on = '1' then
-                                    rgb_pixel <= '1' & rgb_in(23 downto 17) &
-                                                 '0' & rgb_in(15 downto 9) &
-                                                 '0' & rgb_in(7 downto 1);
+                                    rgb_pixel <= C_MUR;
                                 else
                                     rgb_pixel <= C_MUR_BLEU;
                                 end if;
@@ -334,6 +352,43 @@ begin
         end if;
     end process;
  
+    DBG_PASS1 : entity work.texte_5x7
+        generic map (TEXT => "PASS PCT", X_ORIGIN => 40, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_pass);
+    DBG_FAIL : entity work.texte_5x7
+        generic map (TEXT => "FAIL PCT", X_ORIGIN => 40, Y_ORIGIN => 155, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_fail);
+    DBG_OK : entity work.texte_5x7
+        generic map (TEXT => "PASS", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_ok);
+    DBG_KO : entity work.texte_5x7
+        generic map (TEXT => "FAIL", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_ko);
+    DBG_WAIT : entity work.texte_5x7
+        generic map (TEXT => "ATTENTE", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_wait);
+    DBG_EMPTY : entity work.texte_5x7
+        generic map (TEXT => "VIDE", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_empty);
+    DBG_D0 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 220, Y_ORIGIN => 102, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => pass_centaines, pixel_on => dbg_digits(0));
+    DBG_D1 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 250, Y_ORIGIN => 102, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => pass_dizaines, pixel_on => dbg_digits(1));
+    DBG_D2 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 280, Y_ORIGIN => 102, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => pass_unites, pixel_on => dbg_digits(2));
+    DBG_D3 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 220, Y_ORIGIN => 147, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => fail_centaines, pixel_on => dbg_digits(3));
+    DBG_D4 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 250, Y_ORIGIN => 147, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => fail_dizaines, pixel_on => dbg_digits(4));
+    DBG_D5 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 280, Y_ORIGIN => 147, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => fail_unites, pixel_on => dbg_digits(5));
+ 
     -- RGB et synchronisations registres ENSEMBLE : latence de 1 cycle.
     process (pixel_clk)
     begin
@@ -344,7 +399,26 @@ begin
                 hsync_out <= '0';
                 vsync_out <= '0';
             else
-                if (debug = '1') then
+                if de_in = '0' then
+                    rgb_out <= (others => '0');
+                elsif debug = '1' and px >= 25 and px < 620 and py >= 95 and py < 195 then
+                    rgb_out <= C_PANEL;
+                    if dbg_ready = '0' then
+                        if dbg_txt_wait = '1' then rgb_out <= C_WHITE; end if;
+                    elsif dbg_present = '0' then
+                        if dbg_txt_empty = '1' then rgb_out <= C_ACCENT; end if;
+                    else
+                        if dbg_txt_pass = '1' or dbg_digits(2 downto 0) /= "000" then
+                            rgb_out <= C_PLAYER;
+                        elsif dbg_txt_fail = '1' or dbg_digits(5 downto 3) /= "000" then
+                            rgb_out <= x"FF4444";
+                        elsif dbg_pass = '1' and dbg_txt_ok = '1' then
+                            rgb_out <= C_PLAYER;
+                        elsif dbg_pass = '0' and dbg_txt_ko = '1' then
+                            rgb_out <= x"FF4444";
+                        end if;
+                    end if;
+                elsif debug = '1' then
                     if is_pixel_joueur = '1' and is_pixel_mur = '1' then
                         rgb_out   <= x"FF0000";
                     elsif is_pixel_joueur = '1' then

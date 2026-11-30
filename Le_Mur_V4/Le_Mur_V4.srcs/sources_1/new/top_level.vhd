@@ -10,12 +10,13 @@ entity top_level is
         WALL_ONE_IS_OPENING   : boolean  := true;
         DEBUG_JOUEUR          : boolean  := false;
         MIN_PLAYER_PIXELS     : natural := 1000;
-        MAX_COLLISION_PIXELS  : natural := 1000;
+        MAX_COLLISION_PERCENT  : natural := 20;
         COUNT_BITS            : positive := 21;
         DARK_THRESH           : natural := 50;
         RED_MIN   : natural := 150;
-                GREEN_MAX : natural := 100;
-                BLUE_MAX  : natural := 100
+        GREEN_MAX : natural := 100;
+        BLUE_MAX  : natural := 100;
+        CLK_FREQ_HZ : positive := 200000000 
     );
     Port ( pixel_clk : in STD_LOGIC;
            clk : in STD_LOGIC;
@@ -62,6 +63,8 @@ component compositeur is
         de_out            : out std_logic;
         hsync_out         : out std_logic;
         vsync_out         : out std_logic;
+        dbg_pass, dbg_present, dbg_ready : in std_logic;
+        dbg_fail_pct : in std_logic_vector(6 downto 0);
         debug             : in  std_logic
     );
 end component;
@@ -97,7 +100,7 @@ end component;
 component DSP is
     generic (
         MIN_PLAYER_PIXELS : natural := 1000;
-        MAX_COLLISION_PIXELS : natural := 500;
+        MAX_COLLISION_PERCENT : natural := 20;
         COUNT_BITS : positive := 21
     );
     port (
@@ -158,12 +161,18 @@ component detection_joueur is
     );
 
     port (
-    rgb_in          : in STD_LOGIC_VECTOR(23 downto 0);
-    debug           : in STD_LOGIC;
-    pixel_x         : in STD_LOGIC_VECTOR(11 downto 0);
-    pixel_y         : in STD_LOGIC_VECTOR(11 downto 0);
-    is_pixel_joueur : out STD_LOGIC
-);
+        -- Pixel RGB sur 24 bits.
+        rgb_in : in STD_LOGIC_VECTOR(23 downto 0);
+
+        -- Choix du mode :
+        -- 0 = Detection du noir
+        -- 1 = Detection du rouge
+        debug : in STD_LOGIC;
+        pixel_x, pixel_y : in STD_LOGIC_VECTOR(11 downto 0);
+
+        -- Resultat de la detection.
+        is_pixel_joueur : out STD_LOGIC
+    );
 end component;
 
 -- Signaux internes
@@ -173,6 +182,14 @@ end component;
     signal is_pixel_mur    : std_logic;
     signal is_pixel_joueur : std_logic;
     signal q_pass          : std_logic;
+    signal dsp_present, dsp_valid : std_logic;
+    signal dsp_player, dsp_collision : std_logic_vector(COUNT_BITS-1 downto 0);
+    -- Division sequentielle, sans diviseur combinatoire : max 100 soustractions.
+    signal pct_remainder, pct_den : unsigned(COUNT_BITS+6 downto 0) := (others => '0');
+    signal pct_work : integer range 0 to 100 := 0;
+    signal pct_busy, pct_pass, pct_present : std_logic := '0';
+    signal dbg_pass, dbg_present, dbg_ready : std_logic := '0';
+    signal dbg_fail_pct : std_logic_vector(6 downto 0) := (others => '0');
     signal new_round       : std_logic;
 
     -- Synchronisation, anti-rebond (10 ms a 200 MHz), front montant.
@@ -261,19 +278,19 @@ begin
         );
 
     u_detection_joueur : detection_joueur
-    generic map (
-        DARK_THRESH => DARK_THRESH,
-        RED_MIN     => RED_MIN,
-        GREEN_MAX   => GREEN_MAX,
-        BLUE_MAX    => BLUE_MAX
-    )
-    port map (
-        rgb_in          => rgb_in,
-        debug           => debug_detection,
-        pixel_x         => pixel_x,
-        pixel_y         => pixel_y,
-        is_pixel_joueur => is_pixel_joueur
-    );
+        generic map (
+            DARK_THRESH => DARK_THRESH,
+            RED_MIN => RED_MIN,
+            GREEN_MAX => GREEN_MAX,
+            BLUE_MAX  => BLUE_MAX
+        )
+        port map (
+            rgb_in          => rgb_in,
+            is_pixel_joueur => is_pixel_joueur,
+            pixel_x => pixel_x,
+            pixel_y => pixel_y,
+            debug => debug_detection
+        );
 
     u_generateur_mur : Generateur_mur
         generic map (
@@ -303,7 +320,7 @@ begin
     u_dsp : DSP
         generic map (
             MIN_PLAYER_PIXELS    => MIN_PLAYER_PIXELS,
-            MAX_COLLISION_PIXELS => MAX_COLLISION_PIXELS,
+            MAX_COLLISION_PERCENT => MAX_COLLISION_PERCENT,
             COUNT_BITS           => COUNT_BITS
         )
         port map (
@@ -315,13 +332,53 @@ begin
             is_pixel_joueur  => is_pixel_joueur,
             is_pixel_mur     => is_pixel_mur,
             q_pass           => q_pass,
-            player_present   => open,
-            result_valid     => open,
-            player_pixels    => open,
-            collision_pixels => open
+            player_present   => dsp_present,
+            result_valid     => dsp_valid,
+            player_pixels    => dsp_player,
+            collision_pixels => dsp_collision
         );
 
+    -- Diagnostic de la derniere image complete; arrondi collision vers le haut.
+    process(pixel_clk)
+    begin
+        if rising_edge(pixel_clk) then
+            if reset = '1' then
+                pct_busy <= '0'; dbg_ready <= '0';
+                dbg_pass <= '0'; dbg_present <= '0';
+                dbg_fail_pct <= (others => '0');
+            elsif dsp_valid = '1' then
+                pct_pass <= q_pass; pct_present <= dsp_present;
+                pct_work <= 0;
+                pct_den <= resize(unsigned(dsp_player), pct_den'length);
+                pct_remainder <= unsigned(dsp_collision) * to_unsigned(100, 7);
+                if unsigned(dsp_player) = 0 then
+                    pct_busy <= '0'; dbg_ready <= '1';
+                    dbg_pass <= q_pass; dbg_present <= dsp_present;
+                    dbg_fail_pct <= (others => '0');
+                else
+                    pct_busy <= '1';
+                end if;
+            elsif pct_busy = '1' then
+                if pct_remainder >= pct_den and pct_work < 100 then
+                    pct_remainder <= pct_remainder - pct_den;
+                    pct_work <= pct_work + 1;
+                else
+                    if pct_remainder /= 0 and pct_work < 100 then
+                        dbg_fail_pct <= std_logic_vector(to_unsigned(pct_work+1, 7));
+                    else
+                        dbg_fail_pct <= std_logic_vector(to_unsigned(pct_work, 7));
+                    end if;
+                    dbg_pass <= pct_pass; dbg_present <= pct_present;
+                    dbg_ready <= '1'; pct_busy <= '0';
+                end if;
+            end if;
+        end if;
+    end process;
+
     u_fsm : FSM
+        generic map (
+            CLK_FREQ_HZ => CLK_FREQ_HZ
+        )
         port map (
             clk           => clk,
             reset         => reset,
@@ -366,6 +423,8 @@ begin
             de_out           => open,
             hsync_out        => open,
             vsync_out        => open,
+            dbg_pass => dbg_pass, dbg_present => dbg_present,
+            dbg_ready => dbg_ready, dbg_fail_pct => dbg_fail_pct,
             debug            => debug_compose
         );
 

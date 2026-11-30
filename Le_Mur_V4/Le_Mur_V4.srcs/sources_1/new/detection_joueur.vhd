@@ -167,7 +167,7 @@ begin
     zone_detection <= '1' when
         unsigned(pixel_x) >= to_unsigned(150, 12) and
         unsigned(pixel_x) <  to_unsigned(1450, 12) and
-        unsigned(pixel_y) >= to_unsigned(200, 12) and
+        unsigned(pixel_y) >= to_unsigned(100, 12) and
         unsigned(pixel_y) <  to_unsigned(900, 12)
         else '0';
 
