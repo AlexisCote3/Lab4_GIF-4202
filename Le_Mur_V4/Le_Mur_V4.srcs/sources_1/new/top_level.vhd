@@ -5,8 +5,8 @@ entity top_level is
     generic (
         SCREEN_WIDTH          : positive := 1600;
         SCREEN_HEIGHT         : positive := 900;
-        wall_height           : integer := 4;
-        wall_width            : integer := 8;
+        wall_height           : integer := 8;
+        wall_width            : integer := 16;
         WALL_ONE_IS_OPENING   : boolean  := true;
         DEBUG_JOUEUR          : boolean  := false;
         MIN_PLAYER_PIXELS     : natural := 1000;
