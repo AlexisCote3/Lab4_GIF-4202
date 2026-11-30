@@ -4,12 +4,14 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity Generateur_mur is
     generic (
-        wall_height   : integer := 8;
-        wall_width    : integer := 16
+        wall_height : integer := 8;
+        wall_width  : integer := 16
     );
     Port (
         NewRandom : in STD_LOGIC;
-        Mur_out   : out STD_LOGIC_VECTOR(wall_height * wall_width - 1 downto 0);
+        Mur_out   : out STD_LOGIC_VECTOR(
+            wall_height * wall_width - 1 downto 0
+        );
         Clk       : in STD_LOGIC
     );
 end Generateur_mur;
@@ -17,7 +19,12 @@ end Generateur_mur;
 architecture Behavioral of Generateur_mur is
 
     ---------------------------------------------------
-    -- 128-bit register
+    -- Wall dimensions
+    ---------------------------------------------------
+    constant WallSize : integer := wall_height * wall_width;
+
+    ---------------------------------------------------
+    -- Wall register
     ---------------------------------------------------
     component rdc_load_Nbits is
         generic (
@@ -33,17 +40,17 @@ architecture Behavioral of Generateur_mur is
     end component;
 
     ---------------------------------------------------
-    -- Random counter
+    -- Pseudo-random generator (16-bit LFSR)
     ---------------------------------------------------
-    signal clk_int : unsigned(15 downto 0) :=
-        (others => '0');
+    signal lfsr : STD_LOGIC_VECTOR(15 downto 0) :=
+        x"ACE1";
 
     signal random_out : STD_LOGIC_VECTOR(15 downto 0);
 
     ---------------------------------------------------
     -- Wall signals
     ---------------------------------------------------
-    signal mur_in : STD_LOGIC_VECTOR(127 downto 0);
+    signal mur_in : STD_LOGIC_VECTOR(WallSize-1 downto 0);
 
     ---------------------------------------------------
     -- SHAPE 1: STAR
@@ -256,29 +263,43 @@ architecture Behavioral of Generateur_mur is
 begin
 
     ---------------------------------------------------
-    -- RANDOM COUNTER
+    -- Verify compatibility with predefined shapes
+    ---------------------------------------------------
+    assert wall_height = 8 and wall_width = 16
+        report "Wall dimensions must be 16x8"
+        severity failure;
+
+    ---------------------------------------------------
+    -- 16-BIT PSEUDO-RANDOM GENERATOR
+    -- Polynomial: x^16 + x^14 + x^13 + x^11 + 1
     ---------------------------------------------------
     process(Clk)
     begin
         if rising_edge(Clk) then
-            clk_int <= clk_int + 1;
+
+            lfsr <= lfsr(14 downto 0) &
+                    (lfsr(15) xor
+                     lfsr(13) xor
+                     lfsr(12) xor
+                     lfsr(10));
+
         end if;
     end process;
 
-    random_out <= std_logic_vector(clk_int);
+    random_out <= lfsr;
 
     ---------------------------------------------------
     -- SHAPE SELECTION AND HORIZONTAL SHIFT
     ---------------------------------------------------
     process(random_out)
 
-        variable forme : STD_LOGIC_VECTOR(127 downto 0);
+        variable forme : STD_LOGIC_VECTOR(WallSize-1 downto 0);
         variable decalage : integer range 0 to 2;
 
     begin
 
         ---------------------------------------------------
-        -- Select one of sixteen shapes using four bits
+        -- Select one of sixteen shapes
         ---------------------------------------------------
         case random_out(3 downto 0) is
 
@@ -337,7 +358,6 @@ begin
 
         ---------------------------------------------------
         -- Horizontal displacement: 0 to 2 columns
-        -- Use bits independent of shape selection
         ---------------------------------------------------
         case random_out(5 downto 4) is
 
@@ -360,14 +380,21 @@ begin
         end if;
 
         ---------------------------------------------------
-        -- Shift each 16-bit row independently
+        -- Shift each row independently
         ---------------------------------------------------
-        for i in 0 to 7 loop
+        for i in 0 to wall_height - 1 loop
 
-            mur_in(i*16+15 downto i*16) <=
+            mur_in(
+                (i+1)*wall_width-1 downto i*wall_width
+            ) <=
                 std_logic_vector(
                     shift_right(
-                        unsigned(forme(i*16+15 downto i*16)),
+                        unsigned(
+                            forme(
+                                (i+1)*wall_width-1
+                                downto i*wall_width
+                            )
+                        ),
                         decalage
                     )
                 );
@@ -377,12 +404,12 @@ begin
     end process;
 
     ---------------------------------------------------
-    -- 128-BIT WALL REGISTER
+    -- WALL REGISTER
     -- Load a new shape when NewRandom is high
     ---------------------------------------------------
     reg_mur : rdc_load_Nbits
         generic map (
-            N => 128
+            N => WallSize
         )
         port map (
             RESET  => '0',
