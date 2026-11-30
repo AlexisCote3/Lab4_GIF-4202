@@ -53,6 +53,10 @@ entity detection_joueur is
         -- 1 = Detection du rouge
         debug : in STD_LOGIC;
 
+        -- Coordonnees du pixel actif.
+        pixel_x : in STD_LOGIC_VECTOR(11 downto 0);
+        pixel_y : in STD_LOGIC_VECTOR(11 downto 0);
+
         -- Resultat de la detection.
         is_pixel_joueur : out STD_LOGIC
     );
@@ -89,6 +93,7 @@ architecture Behavioral of detection_joueur is
     -- RESULTATS DES DEUX MODES
     ---------------------------------------------------------------------------
 
+    signal zone_detection : STD_LOGIC;
     signal detect_noir  : STD_LOGIC;
     signal detect_rouge : STD_LOGIC;
 
@@ -159,8 +164,15 @@ begin
     -- debug = 1 : detection du rouge
     ---------------------------------------------------------------------------
 
-    is_pixel_joueur <= detect_rouge
-        when debug = '1'
-        else detect_noir;
+    zone_detection <= '1' when
+        unsigned(pixel_x) >= to_unsigned(150, 12) and
+        unsigned(pixel_x) <  to_unsigned(1450, 12) and
+        unsigned(pixel_y) >= to_unsigned(200, 12) and
+        unsigned(pixel_y) <  to_unsigned(900, 12)
+        else '0';
+
+    is_pixel_joueur <= '0' when zone_detection = '0' else
+                       detect_rouge when debug = '1' else
+                       detect_noir;
 
 end Behavioral;

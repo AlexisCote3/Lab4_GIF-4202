@@ -24,7 +24,7 @@ begin
         if reset = '1' then
             clk_reg <= 0;
             sec_reg <= unsigned(time_limit);
-        elsif enable = '1' then
+        elsif enable = '1' and sec_reg /= 0 then
             if clk_reg = CLK_FREQ_HZ - 1 then
                 clk_reg <= 0;
                 sec_reg <= sec_reg - 1;

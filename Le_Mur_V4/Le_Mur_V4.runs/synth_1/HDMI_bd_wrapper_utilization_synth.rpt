@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
-| Date         : Mon Nov 30 11:12:36 2026
+| Date         : Mon Nov 30 12:58:40 2026
 | Host         : pcetu-197 running 64-bit major release  (build 9200)
 | Command      : report_utilization -file HDMI_bd_wrapper_utilization_synth.rpt -pb HDMI_bd_wrapper_utilization_synth.pb
 | Design       : HDMI_bd_wrapper
@@ -159,7 +159,6 @@ Table of Contents
 |         Ref Name        | Used |
 +-------------------------+------+
 | HDMI_bd_xlconstant_0_0  |    1 |
-| HDMI_bd_xlconcat_0_1    |    1 |
 | HDMI_bd_top_level_0_0   |    1 |
 | HDMI_bd_rgb2dvi_1_0     |    1 |
 | HDMI_bd_miroir_0_0      |    1 |

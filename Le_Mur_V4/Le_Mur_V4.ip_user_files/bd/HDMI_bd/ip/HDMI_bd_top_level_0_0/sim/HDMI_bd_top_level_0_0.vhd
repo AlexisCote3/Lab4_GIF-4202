@@ -66,7 +66,8 @@ ENTITY HDMI_bd_top_level_0_0 IS
     run : IN STD_LOGIC;
     quit : IN STD_LOGIC;
     diff : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-    debug : IN STD_LOGIC
+    debug_detection : IN STD_LOGIC;
+    debug_compose : IN STD_LOGIC
   );
 END HDMI_bd_top_level_0_0;
 
@@ -84,7 +85,10 @@ ARCHITECTURE HDMI_bd_top_level_0_0_arch OF HDMI_bd_top_level_0_0 IS
       MIN_PLAYER_PIXELS : INTEGER;
       MAX_COLLISION_PIXELS : INTEGER;
       COUNT_BITS : INTEGER;
-      DARK_THRESH : INTEGER
+      DARK_THRESH : INTEGER;
+      RED_MIN : INTEGER;
+      GREEN_MAX : INTEGER;
+      BLUE_MAX : INTEGER
     );
     PORT (
       pixel_clk : IN STD_LOGIC;
@@ -98,7 +102,8 @@ ARCHITECTURE HDMI_bd_top_level_0_0_arch OF HDMI_bd_top_level_0_0 IS
       run : IN STD_LOGIC;
       quit : IN STD_LOGIC;
       diff : IN STD_LOGIC_VECTOR(1 DOWNTO 0);
-      debug : IN STD_LOGIC
+      debug_detection : IN STD_LOGIC;
+      debug_compose : IN STD_LOGIC
     );
   END COMPONENT top_level;
   ATTRIBUTE IP_DEFINITION_SOURCE : STRING;
@@ -116,14 +121,17 @@ BEGIN
     GENERIC MAP (
       SCREEN_WIDTH => 1600,
       SCREEN_HEIGHT => 900,
-      wall_height => 4,
-      wall_width => 8,
+      wall_height => 8,
+      wall_width => 16,
       WALL_ONE_IS_OPENING => true,
       DEBUG_JOUEUR => false,
       MIN_PLAYER_PIXELS => 1000,
       MAX_COLLISION_PIXELS => 500,
       COUNT_BITS => 21,
-      DARK_THRESH => 50
+      DARK_THRESH => 50,
+      RED_MIN => 150,
+      GREEN_MAX => 100,
+      BLUE_MAX => 100
     )
     PORT MAP (
       pixel_clk => pixel_clk,
@@ -137,6 +145,7 @@ BEGIN
       run => run,
       quit => quit,
       diff => diff,
-      debug => debug
+      debug_detection => debug_detection,
+      debug_compose => debug_compose
     );
 END HDMI_bd_top_level_0_0_arch;

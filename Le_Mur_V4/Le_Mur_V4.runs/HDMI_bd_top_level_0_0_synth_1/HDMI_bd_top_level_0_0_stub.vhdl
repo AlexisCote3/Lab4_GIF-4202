@@ -1,7 +1,7 @@
 -- Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
--- Date        : Mon Nov 30 11:12:12 2026
+-- Date        : Mon Nov 30 12:58:16 2026
 -- Host        : pcetu-197 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
 --               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ HDMI_bd_top_level_0_0_stub.vhdl
@@ -24,7 +24,6 @@ entity decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix is
     rgb_out : out STD_LOGIC_VECTOR ( 23 downto 0 );
     run : in STD_LOGIC;
     quit : in STD_LOGIC;
-    diff : in STD_LOGIC_VECTOR ( 1 downto 0 );
     debug_detection : in STD_LOGIC;
     debug_compose : in STD_LOGIC
   );
@@ -35,7 +34,7 @@ architecture stub of decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "pixel_clk,clk,reset,rgb_in[23:0],vsync,vde,hsync,rgb_out[23:0],run,quit,diff[1:0],debug_detection,debug_compose";
+attribute black_box_pad_pin of stub : architecture is "pixel_clk,clk,reset,rgb_in[23:0],vsync,vde,hsync,rgb_out[23:0],run,quit,debug_detection,debug_compose";
 attribute x_core_info : string;
 attribute x_core_info of stub : architecture is "top_level,Vivado 2018.2.1";
 begin

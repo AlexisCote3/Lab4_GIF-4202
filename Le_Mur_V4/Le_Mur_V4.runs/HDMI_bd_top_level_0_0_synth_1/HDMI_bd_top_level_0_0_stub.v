@@ -1,7 +1,7 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
-// Date        : Mon Nov 30 11:12:12 2026
+// Date        : Mon Nov 30 12:58:16 2026
 // Host        : pcetu-197 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub -rename_top decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix -prefix
 //               decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix_ HDMI_bd_top_level_0_0_stub.v
@@ -15,8 +15,8 @@
 // Please paste the declaration into a Verilog source file or add the file as an additional source.
 (* x_core_info = "top_level,Vivado 2018.2.1" *)
 module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix(pixel_clk, clk, reset, rgb_in, vsync, vde, hsync, 
-  rgb_out, run, quit, diff, debug_detection, debug_compose)
-/* synthesis syn_black_box black_box_pad_pin="pixel_clk,clk,reset,rgb_in[23:0],vsync,vde,hsync,rgb_out[23:0],run,quit,diff[1:0],debug_detection,debug_compose" */;
+  rgb_out, run, quit, debug_detection, debug_compose)
+/* synthesis syn_black_box black_box_pad_pin="pixel_clk,clk,reset,rgb_in[23:0],vsync,vde,hsync,rgb_out[23:0],run,quit,debug_detection,debug_compose" */;
   input pixel_clk;
   input clk;
   input reset;
@@ -27,7 +27,6 @@ module decalper_eb_ot_sdeen_pot_pi_dehcac_xnilix(pixel_clk, clk, reset, rgb_in, 
   output [23:0]rgb_out;
   input run;
   input quit;
-  input [1:0]diff;
   input debug_detection;
   input debug_compose;
 endmodule

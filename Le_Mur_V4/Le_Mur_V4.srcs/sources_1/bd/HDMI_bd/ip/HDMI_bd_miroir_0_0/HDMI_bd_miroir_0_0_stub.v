@@ -1,10 +1,10 @@
 // Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
-// Date        : Fri Nov 27 14:14:49 2026
+// Date        : Mon Nov 30 12:31:33 2026
 // Host        : pcetu-197 running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode synth_stub
-//               U:/Documents/FPGA/lab4/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_miroir_0_0/HDMI_bd_miroir_0_0_stub.v
+//               C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_miroir_0_0/HDMI_bd_miroir_0_0_stub.v
 // Design      : HDMI_bd_miroir_0_0
 // Purpose     : Stub declaration of top-level module interface
 // Device      : xc7z020clg400-1

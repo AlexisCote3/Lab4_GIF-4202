@@ -2,36 +2,41 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
 entity FSM is
+    Generic ( CLK_FREQ_HZ : positive := 200000000 );
     Port ( clk           : in  STD_LOGIC;
            reset         : in  STD_LOGIC;
            run           : in  STD_LOGIC;
            quit          : in  STD_LOGIC;
-           diff_in       : in  STD_LOGIC_VECTOR (1 downto 0);
            q_pass        : in  STD_LOGIC;
            new_round     : out STD_LOGIC;
-           diff_out      : out STD_LOGIC_VECTOR (1 downto 0);
            mode_ui       : out STD_LOGIC_VECTOR (2 downto 0);
            sec           : out STD_LOGIC_VECTOR (3 downto 0);
            score_courant : out STD_LOGIC_VECTOR (3 downto 0);
-           record_perso  : out STD_LOGIC_VECTOR (3 downto 0));
+           record_perso  : out STD_LOGIC_VECTOR (3 downto 0);
+           decompte_ui   : out STD_LOGIC_VECTOR (3 downto 0);
+           flash_on      : out STD_LOGIC);
 end FSM;
 
 architecture Behavioral of FSM is
 
+-- run / quit : impulsions de front montant fournies par top_level.
+
 component game_state is
+    Generic ( CLK_FREQ_HZ : positive := 200000000 );
     Port ( clk         : in  STD_LOGIC;
            reset       : in  STD_LOGIC;
            run         : in  STD_LOGIC;
            quit        : in  STD_LOGIC;
-           diff_in     : in  STD_LOGIC_VECTOR (1 downto 0);
            sec         : in  STD_LOGIC_VECTOR (3 downto 0);
            q_pass      : in  STD_LOGIC;
            new_round   : out STD_LOGIC;
            play_enable : out STD_LOGIC;
            inc_score   : out STD_LOGIC;
            reset_score : out STD_LOGIC;
-           diff_out    : out STD_LOGIC_VECTOR (1 downto 0);
-           mode_ui     : out STD_LOGIC_VECTOR (2 downto 0));
+           mode_ui     : out STD_LOGIC_VECTOR (2 downto 0);
+           timer_load  : out STD_LOGIC;
+           decompte_ui : out STD_LOGIC_VECTOR (3 downto 0);
+           flash_on    : out STD_LOGIC);
 end component;
 
 component score is
@@ -44,6 +49,7 @@ component score is
 end component;
 
 component sec_counter is
+    Generic ( CLK_FREQ_HZ : integer := 200000000 );
     Port ( clk        : in  STD_LOGIC;
            reset      : in  STD_LOGIC;
            enable     : in  STD_LOGIC;
@@ -51,37 +57,35 @@ component sec_counter is
            sec        : out STD_LOGIC_VECTOR (3 downto 0));
 end component;
 
+signal timer_load_sig : STD_LOGIC;
+signal timer_reset_sig : STD_LOGIC;
 signal new_round_sig   : STD_LOGIC;
 signal play_enable_sig : STD_LOGIC;
 signal inc_score_sig   : STD_LOGIC;
 signal reset_score_sig : STD_LOGIC;
-signal diff_sig        : STD_LOGIC_VECTOR (1 downto 0);
 signal sec_sig         : STD_LOGIC_VECTOR (3 downto 0);
 signal time_limit_sig  : STD_LOGIC_VECTOR (3 downto 0);
 
 begin
 
--- difficult  -> temps par mur (valeurs   adapter)
-with diff_sig select
-    time_limit_sig <= "1010" when "00",    -- 10 s
-                      "0111" when "01",    --  7 s
-                      "0101" when "10",    --  5 s
-                      "0101" when others;  --  3 s
+time_limit_sig <= "1010";
 
 u_game_state : game_state
+    generic map (CLK_FREQ_HZ => CLK_FREQ_HZ)
     port map ( clk         => clk,
                reset       => reset,
                run         => run,
                quit        => quit,
-               diff_in     =>  "11",
                sec         => sec_sig,
                q_pass      => q_pass,
                new_round   => new_round_sig,
                play_enable => play_enable_sig,
                inc_score   => inc_score_sig,
                reset_score => reset_score_sig,
-               diff_out    => diff_sig,
-               mode_ui     => mode_ui );
+               mode_ui     => mode_ui,
+               timer_load  => timer_load_sig,
+               decompte_ui => decompte_ui,
+               flash_on    => flash_on );
 
 u_score : score
     port map ( clk           => clk,
@@ -91,15 +95,17 @@ u_score : score
                score_courant => score_courant,
                record_perso  => record_perso );
 
+timer_reset_sig <= reset or timer_load_sig;
+
 u_sec_counter : sec_counter
+    generic map (CLK_FREQ_HZ => CLK_FREQ_HZ)
     port map ( clk        => clk,
-               reset      => new_round_sig,
+               reset      => timer_reset_sig,
                enable     => play_enable_sig,
                time_limit => time_limit_sig,
                sec        => sec_sig );
 
 new_round   <= new_round_sig;
-diff_out    <= diff_sig;
 sec         <= sec_sig;
 
 end Behavioral;

@@ -27,7 +27,4 @@ set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==HDMI_bd_blk_mem
 # IP: bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0.xci
 set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==HDMI_bd_top_level_0_0 || ORIG_REF_NAME==HDMI_bd_top_level_0_0} -quiet] -quiet
 
-# IP: bd/HDMI_bd/ip/HDMI_bd_xlconcat_0_1/HDMI_bd_xlconcat_0_1.xci
-set_property DONT_TOUCH TRUE [get_cells -hier -filter {REF_NAME==HDMI_bd_xlconcat_0_1 || ORIG_REF_NAME==HDMI_bd_xlconcat_0_1} -quiet] -quiet
-
 # XDC: bd/HDMI_bd/HDMI_bd_ooc.xdc
