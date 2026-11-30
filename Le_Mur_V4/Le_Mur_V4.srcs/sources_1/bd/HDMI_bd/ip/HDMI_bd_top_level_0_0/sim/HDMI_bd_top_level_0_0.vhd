@@ -121,8 +121,8 @@ BEGIN
     GENERIC MAP (
       SCREEN_WIDTH => 1600,
       SCREEN_HEIGHT => 900,
-      wall_height => 4,
-      wall_width => 8,
+      wall_height => 8,
+      wall_width => 16,
       WALL_ONE_IS_OPENING => true,
       DEBUG_JOUEUR => false,
       MIN_PLAYER_PIXELS => 1000,

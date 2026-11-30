@@ -19,7 +19,7 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
-
+ 
 entity compositeur is
     generic (
         SCREEN_WIDTH        : positive := 1600;
@@ -30,21 +30,21 @@ entity compositeur is
     port (
         pixel_clk         : in  std_logic;
         reset             : in  std_logic; -- actif a 1, synchrone
-
+ 
         -- Video du dvi2rgb
         rgb_in            : in  std_logic_vector(23 downto 0);
         de_in             : in  std_logic;
         hsync_in          : in  std_logic;
         vsync_in          : in  std_logic;
-
+ 
         -- Compteur X/Y externe partage avec le DSP
         pixel_x           : in  std_logic_vector(11 downto 0);
         pixel_y           : in  std_logic_vector(11 downto 0);
-
+ 
         -- Sorties des blocs Presence_mur et detection_joueur
         is_pixel_mur      : in  std_logic;
         is_pixel_joueur   : in  std_logic;
-
+ 
         -- Modes emis par game_state (FSM) :
         -- 000 accueil, 001 decompte 3/2/1/GO, 010 jeu,
         -- 011 reussite, 100 fin, 101 echec, 110 pause, 111 accueil.
@@ -55,7 +55,7 @@ entity compositeur is
         temps_restant     : in  std_logic_vector(3 downto 0);
         score_dernier     : in  std_logic_vector(3 downto 0);
         record_personnel  : in  std_logic_vector(3 downto 0);
-
+ 
         -- Video vers rgb2dvi
         rgb_out           : out std_logic_vector(23 downto 0);
         de_out            : out std_logic;
@@ -64,7 +64,7 @@ entity compositeur is
         debug             : in  std_logic
     );
 end compositeur;
-
+ 
 architecture RTL of compositeur is
     constant C_MUR        : std_logic_vector(23 downto 0) := x"E33E4B"; -- Rouge jeu/echec
     constant C_MUR_BLEU   : std_logic_vector(23 downto 0) := x"2668AE"; -- Etat par defaut
@@ -77,20 +77,20 @@ architecture RTL of compositeur is
     constant C_ACCENT  : std_logic_vector(23 downto 0) := x"FFD166";
     constant C_PLAYER  : std_logic_vector(23 downto 0) := x"00FF00";
     constant C_HIT     : std_logic_vector(23 downto 0) := x"FF00FF";
-
+ 
     signal px, py : integer range 0 to 4095;
     signal wall_pixel : std_logic; -- '1' signifie un pixel solide du mur
     signal rgb_pixel  : std_logic_vector(23 downto 0);
-
+ 
     -- Valeurs bornees a 99 (2 chiffres a l'ecran)
     signal score_num, dernier_num, record_num, temps_num : integer range 0 to 99;
     signal score_diz, score_uni, temps_diz, temps_uni : std_logic_vector(3 downto 0);
     signal dernier_diz, dernier_uni, record_diz, record_uni : std_logic_vector(3 downto 0);
-
+ 
     -- Pixels allumes par les chiffres de l'interface
     signal num_sc_d, num_sc_u, num_tm_d, num_tm_u : std_logic;
     signal num_last_d, num_last_u, num_rec_d, num_rec_u : std_logic;
-
+ 
     -- Pixels allumes par les textes de l'interface
     signal txt_score, txt_temps, txt_title, txt_start : std_logic;
     signal txt_dernier, txt_record, txt_pause, txt_fin : std_logic;
@@ -98,17 +98,17 @@ architecture RTL of compositeur is
 begin
     px <= to_integer(unsigned(pixel_x));
     py <= to_integer(unsigned(pixel_y));
-
+ 
     -- Ne pas recalculer les zones du mur ici : Presence_mur le fait deja.
     -- Conformite avec le sens de la sortie is_mur du depot existant.
     wall_pixel <= is_pixel_mur when WALL_ONE_IS_OPENING else not is_pixel_mur;
-
+ 
     -- Conversion binaire -> BCD (2 chiffres): ports 4 bits de la FSM.
     score_num   <= to_integer(unsigned(score_courant));
     dernier_num <= to_integer(unsigned(score_dernier));
     record_num  <= to_integer(unsigned(record_personnel));
     temps_num   <= to_integer(unsigned(temps_restant));
-
+ 
     score_diz   <= std_logic_vector(to_unsigned(score_num / 10, 4));
     score_uni   <= std_logic_vector(to_unsigned(score_num mod 10, 4));
     temps_diz   <= std_logic_vector(to_unsigned(temps_num / 10, 4));
@@ -117,7 +117,7 @@ begin
     dernier_uni <= std_logic_vector(to_unsigned(dernier_num mod 10, 4));
     record_diz  <= std_logic_vector(to_unsigned(record_num / 10, 4));
     record_uni  <= std_logic_vector(to_unsigned(record_num mod 10, 4));
-
+ 
     -- ========================================================================
     -- Sous-modules chiffres 7 segments (score / temps en jeu)
     -- ========================================================================
@@ -133,14 +133,14 @@ begin
     TM_U : entity work.chiffre_7seg
         generic map (X_ORIGIN => SCREEN_WIDTH - 160, Y_ORIGIN => 12, SCALE => 3)
         port map (x => pixel_x, y => pixel_y, chiffre => temps_uni, pixel_on => num_tm_u);
-
+ 
     -- Compte a rebours utilise a la place des chiffres du temps, dans le HUD.
     -- La FSM doit envoyer 3, 2, 1 puis 0 pour afficher GO !
     TM_DECOMPTE : entity work.chiffre_7seg
         generic map (X_ORIGIN => SCREEN_WIDTH - 160, Y_ORIGIN => 12, SCALE => 3)
         port map (x => pixel_x, y => pixel_y, chiffre => decompte_ui,
                   pixel_on => num_countdown);
-
+ 
     -- Sous-modules chiffres 7 segments (dernier score / record accueil)
     LAST_D : entity work.chiffre_7seg
         generic map (X_ORIGIN => SCREEN_WIDTH/4 - 45, Y_ORIGIN => SCREEN_HEIGHT/2 + 3, SCALE => 3)
@@ -154,7 +154,7 @@ begin
     REC_U : entity work.chiffre_7seg
         generic map (X_ORIGIN => 3*SCREEN_WIDTH/4 - 5, Y_ORIGIN => SCREEN_HEIGHT/2 + 3, SCALE => 3)
         port map (x => pixel_x, y => pixel_y, chiffre => record_uni, pixel_on => num_rec_u);
-
+ 
     -- ========================================================================
     -- Sous-modules textes matriciels 5x7 (aucune memoire d'image)
     -- ========================================================================
@@ -183,19 +183,19 @@ begin
     TXT_FIN1 : entity work.texte_5x7
         generic map (TEXT => "FIN", X_ORIGIN => (SCREEN_WIDTH-90)/2, Y_ORIGIN => SCREEN_HEIGHT/4 + 20, SCALE => 5)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_fin);
-
+ 
     -- Le texte GO ! apparait dans la zone TEMPS (et non au centre).
     TXT_GO1 : entity work.texte_5x7
         generic map (TEXT => "GO !", X_ORIGIN => SCREEN_WIDTH - 200,
                      Y_ORIGIN => 23, SCALE => 4)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_go);
-
+ 
     -- Message de confirmation pendant le flash vert.
     TXT_REUSSI1 : entity work.texte_5x7
         generic map (TEXT => "REUSSI", X_ORIGIN => (SCREEN_WIDTH - 180)/2,
                      Y_ORIGIN => SCREEN_HEIGHT/2 - 25, SCALE => 5)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_reussi);
-
+ 
     -- ========================================================================
     -- Composition combinatoire des pixels.
     -- Priorite : interface utilisateur > mur > camera.
@@ -234,7 +234,7 @@ begin
                         num_rec_d = '1' or num_rec_u = '1') then
                         rgb_pixel <= C_WHITE;
                     end if;
-
+ 
                 when "001" | "010" | "011" | "101" | "110" =>
                     -- 001 : attente/decompte, mur bleu
                     -- 010 : jeu, mur rouge
@@ -243,7 +243,10 @@ begin
                     -- 110 : pause, mur bleu
                     if wall_pixel = '1' then
                         case mode_ui is
-                            when "010" => rgb_pixel <= C_MUR;
+                            when "010" =>
+                                rgb_pixel <= '1' & rgb_in(23 downto 17) &
+                                             '0' & rgb_in(15 downto 9) &
+                                             '0' & rgb_in(7 downto 1);
                             when "011" =>
                                 if flash_on = '1' then
                                     rgb_pixel <= C_MUR_VERT;
@@ -252,7 +255,9 @@ begin
                                 end if;
                             when "101" =>
                                 if flash_on = '1' then
-                                    rgb_pixel <= C_MUR;
+                                    rgb_pixel <= '1' & rgb_in(23 downto 17) &
+                                                 '0' & rgb_in(15 downto 9) &
+                                                 '0' & rgb_in(7 downto 1);
                                 else
                                     rgb_pixel <= C_MUR_BLEU;
                                 end if;
@@ -303,7 +308,7 @@ begin
                             rgb_pixel <= C_ACCENT;
                         end if;
                     end if;
-
+ 
                 when "100" => -- Partie terminee
                     -- Ecran de fin : camera visible avec panneau FIN + scores.
                     if (px >= SCREEN_WIDTH/2 - 190 and px < SCREEN_WIDTH/2 + 190 and
@@ -322,13 +327,13 @@ begin
                         num_rec_d = '1' or num_rec_u = '1') then
                         rgb_pixel <= C_WHITE;
                     end if;
-
+ 
                 when others => -- "101" (non defini): camera seulement
                     null;
             end case;
         end if;
     end process;
-
+ 
     -- RGB et synchronisations registres ENSEMBLE : latence de 1 cycle.
     process (pixel_clk)
     begin

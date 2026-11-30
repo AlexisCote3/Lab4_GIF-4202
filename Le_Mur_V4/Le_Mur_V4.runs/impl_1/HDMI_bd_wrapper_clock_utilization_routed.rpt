@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
-| Date         : Fri Nov 27 15:22:42 2026
+| Date         : Mon Nov 30 11:13:27 2026
 | Host         : pcetu-197 running 64-bit major release  (build 9200)
 | Command      : report_clock_utilization -file HDMI_bd_wrapper_clock_utilization_routed.rpt
 | Design       : HDMI_bd_wrapper
@@ -24,8 +24,9 @@ Table of Contents
 9. Device Cell Placement Summary for Global Clock g3
 10. Device Cell Placement Summary for Global Clock g4
 11. Device Cell Placement Summary for Global Clock g5
-12. Clock Region Cell Placement per Global Clock: Region X1Y1
-13. Clock Region Cell Placement per Global Clock: Region X1Y2
+12. Clock Region Cell Placement per Global Clock: Region X1Y0
+13. Clock Region Cell Placement per Global Clock: Region X1Y1
+14. Clock Region Cell Placement per Global Clock: Region X1Y2
 
 1. Clock Primitive Utilization
 ------------------------------
@@ -49,11 +50,11 @@ Table of Contents
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+------------------------------+--------------------------------------------------------------------------+------------------------------------------------------------+
 | Global Id | Source Id | Driver Type/Pin | Constraint | Site           | Clock Region | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock                        | Driver Pin                                                               | Net                                                        |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+------------------------------+--------------------------------------------------------------------------+------------------------------------------------------------+
-| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y17 | n/a          |                 2 |         401 |               0 |              |                              | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/InstBUFG/O              | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/CLK       |
-| g1        | src1      | BUFR/O          | None       | BUFR_X1Y5      | X1Y1         |                 2 |         322 |               1 |              |                              | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/PixelClkBuffer/O                     | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1]     |
-| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 1 |         245 |               0 |        5.000 | clk_out1_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/clkout1_buf/O                                     | HDMI_bd_i/clk_wiz/inst/clk_out1                            |
+| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y17 | n/a          |                 2 |         402 |               0 |              |                              | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/InstBUFG/O              | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/CLK       |
+| g1        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 2 |         341 |               0 |        5.000 | clk_out1_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/clkout1_buf/O                                     | HDMI_bd_i/clk_wiz/inst/clk_out1                            |
+| g2        | src2      | BUFR/O          | None       | BUFR_X1Y5      | X1Y1         |                 2 |         322 |               1 |              |                              | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/PixelClkBuffer/O                     | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1]     |
 | g3        | src3      | BUFR/O          | None       | BUFR_X1Y9      | X1Y2         |                 1 |           8 |               0 |              |                              | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/GenMMCM.PixelClkBuffer/O | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/TMDS_Clk_n |
-| g4        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 1 |           1 |               0 |        8.000 | clkfbout_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/clkf_buf/O                                        | HDMI_bd_i/clk_wiz/inst/clkfbout_buf_HDMI_bd_clk_wiz_0_1    |
+| g4        | src1      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 1 |           1 |               0 |        8.000 | clkfbout_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/clkf_buf/O                                        | HDMI_bd_i/clk_wiz/inst/clkfbout_buf_HDMI_bd_clk_wiz_0_1    |
 | g5        | src3      | BUFR/O          | None       | BUFR_X1Y8      | X1Y2         |                 1 |           1 |               0 |              |                              | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/GenMMCM.Deskew/O         | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/CLKFBIN    |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+------------------------------+--------------------------------------------------------------------------+------------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
@@ -67,9 +68,9 @@ Table of Contents
 | Source Id | Global Id | Driver Type/Pin     | Constraint | Site            | Clock Region | Clock Loads | Non-Clock Loads | Source Clock Period | Source Clock                 | Driver Pin                                                                        | Net                                                            |
 +-----------+-----------+---------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+------------------------------+-----------------------------------------------------------------------------------+----------------------------------------------------------------+
 | src0      | g0        | BUFR/O              | None       | BUFR_X1Y5       | X1Y1         |         365 |               0 |                     |                              | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/PixelClkBuffer/O                              | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1]         |
-| src1      | g1,       | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X1Y1 | X1Y1         |           2 |               0 |                     |                              | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/DVI_ClkGenerator/CLKOUT0                      | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/CLK_OUT_5x_hdmi_clk        |
-| src2      | g2        | PLLE2_ADV/CLKOUT0   | None       | PLLE2_ADV_X1Y2  | X1Y2         |           1 |               0 |               5.000 | clk_out1_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/plle2_adv_inst/CLKOUT0                                     | HDMI_bd_i/clk_wiz/inst/clk_out1_HDMI_bd_clk_wiz_0_1            |
-| src2      | g4        | PLLE2_ADV/CLKFBOUT  | None       | PLLE2_ADV_X1Y2  | X1Y2         |           1 |               0 |               8.000 | clkfbout_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/plle2_adv_inst/CLKFBOUT                                    | HDMI_bd_i/clk_wiz/inst/clkfbout_HDMI_bd_clk_wiz_0_1            |
+| src1      | g1        | PLLE2_ADV/CLKOUT0   | None       | PLLE2_ADV_X1Y2  | X1Y2         |           1 |               0 |               5.000 | clk_out1_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/plle2_adv_inst/CLKOUT0                                     | HDMI_bd_i/clk_wiz/inst/clk_out1_HDMI_bd_clk_wiz_0_1            |
+| src1      | g4        | PLLE2_ADV/CLKFBOUT  | None       | PLLE2_ADV_X1Y2  | X1Y2         |           1 |               0 |               8.000 | clkfbout_HDMI_bd_clk_wiz_0_1 | HDMI_bd_i/clk_wiz/inst/plle2_adv_inst/CLKFBOUT                                    | HDMI_bd_i/clk_wiz/inst/clkfbout_HDMI_bd_clk_wiz_0_1            |
+| src2      | g2,       | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X1Y1 | X1Y1         |           2 |               0 |                     |                              | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/DVI_ClkGenerator/CLKOUT0                      | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/CLK_OUT_5x_hdmi_clk        |
 | src3      | g5        | MMCME2_ADV/CLKFBOUT | None       | MMCME2_ADV_X1Y2 | X1Y2         |           1 |               0 |                     |                              | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/GenMMCM.DVI_ClkGenerator/CLKFBOUT | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/FeedbackClkOut |
 | src3      | g3,       | MMCME2_ADV/CLKOUT0  | None       | MMCME2_ADV_X1Y2 | X1Y2         |           2 |               0 |                     |                              | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/GenMMCM.DVI_ClkGenerator/CLKOUT0  | HDMI_bd_i/rgb2dvi/U0/ClockGenInternal.ClockGenX/PixelClkInX5   |
 +-----------+-----------+---------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+------------------------------+-----------------------------------------------------------------------------------+----------------------------------------------------------------+
@@ -86,9 +87,9 @@ Table of Contents
 | Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
 | X0Y0              |    0 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |    0 |  2500 |    0 |  1000 |    0 |    60 |    0 |    30 |    0 |    60 |
-| X1Y0              |    0 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |    0 |  3200 |    0 |   850 |    0 |    60 |    0 |    30 |    0 |    40 |
+| X1Y0              |    1 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |   24 |  3200 |    9 |   850 |    0 |    60 |    0 |    30 |    0 |    40 |
 | X0Y1              |    0 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |  1200 |    0 |   400 |    0 |    20 |    0 |    10 |    0 |    20 |
-| X1Y1              |    4 |    12 |    1 |     4 |    0 |     2 |    1 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    6 |    50 |    0 |    50 |  822 |  2600 |  380 |   850 |    0 |    60 |    1 |    30 |    0 |    40 |
+| X1Y1              |    4 |    12 |    1 |     4 |    0 |     2 |    1 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    6 |    50 |    0 |    50 |  894 |  2600 |  446 |   850 |    0 |    60 |    1 |    30 |    0 |    40 |
 | X0Y2              |    0 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |  1200 |    0 |   400 |    0 |    20 |    0 |    10 |    0 |    20 |
 | X1Y2              |    5 |    12 |    2 |     4 |    0 |     2 |    1 |     4 |    1 |     1 |    1 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    8 |    50 |   11 |  2600 |    4 |   850 |    0 |    60 |    0 |    30 |    0 |    40 |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
@@ -104,7 +105,7 @@ All Modules
 +----+----+----+
 | Y2 |  0 |  5 |
 | Y1 |  0 |  4 |
-| Y0 |  0 |  0 |
+| Y0 |  0 |  1 |
 +----+----+----+
 
 
@@ -114,7 +115,7 @@ All Modules
 +-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                  |
 +-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------+
-| g0        | BUFG/O          | n/a               |       |             |               |         398 |        0 |              1 |        0 | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/CLK |
+| g0        | BUFG/O          | n/a               |       |             |               |         399 |        0 |              1 |        0 | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/CLK |
 +-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+------------------------------------------------------+
 * Logic Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -126,7 +127,7 @@ All Modules
 |    | X0 | X1   |
 +----+----+------+
 | Y2 |  0 |   12 |
-| Y1 |  0 |  387 |
+| Y1 |  0 |  388 |
 | Y0 |  0 |    0 |
 +----+----+------+
 
@@ -134,10 +135,33 @@ All Modules
 7. Device Cell Placement Summary for Global Clock g1
 ----------------------------------------------------
 
++-----------+-----------------+-------------------+------------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock                        | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                             |
++-----------+-----------------+-------------------+------------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------+
+| g1        | BUFG/O          | n/a               | clk_out1_HDMI_bd_clk_wiz_0_1 |       5.000 | {0.000 2.500} |         341 |        0 |              0 |        0 | HDMI_bd_i/clk_wiz/inst/clk_out1 |
++-----------+-----------------+-------------------+------------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------+
+* Logic Loads column represents load cell count of all cell types other than IO, GT and clock resources
+** IO Loads column represents load cell count of IO types
+*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
+**** GT Loads column represents load cell count of GT types
+
+
++----+----+------+
+|    | X0 | X1   |
++----+----+------+
+| Y2 |  0 |    0 |
+| Y1 |  0 |  317 |
+| Y0 |  0 |   24 |
++----+----+------+
+
+
+8. Device Cell Placement Summary for Global Clock g2
+----------------------------------------------------
+
 +-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                    |
 +-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------+
-| g1        | BUFR/O          | X1Y1              |       |             |               |         310 |        6 |              1 |        0 | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1] |
+| g2        | BUFR/O          | X1Y1              |       |             |               |         310 |        6 |              1 |        0 | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1] |
 +-----------+-----------------+-------------------+-------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------+
 * Logic Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -152,29 +176,6 @@ All Modules
 | Y1 |  0 |  (D) 316 |
 | Y0 |  0 |        0 |
 +----+----+----------+
-
-
-8. Device Cell Placement Summary for Global Clock g2
-----------------------------------------------------
-
-+-----------+-----------------+-------------------+------------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock                        | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                             |
-+-----------+-----------------+-------------------+------------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------+
-| g2        | BUFG/O          | n/a               | clk_out1_HDMI_bd_clk_wiz_0_1 |       5.000 | {0.000 2.500} |         245 |        0 |              0 |        0 | HDMI_bd_i/clk_wiz/inst/clk_out1 |
-+-----------+-----------------+-------------------+------------------------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------+
-* Logic Loads column represents load cell count of all cell types other than IO, GT and clock resources
-** IO Loads column represents load cell count of IO types
-*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
-**** GT Loads column represents load cell count of GT types
-
-
-+----+----+------+
-|    | X0 | X1   |
-+----+----+------+
-| Y2 |  0 |    0 |
-| Y1 |  0 |  245 |
-| Y0 |  0 |    0 |
-+----+----+------+
 
 
 9. Device Cell Placement Summary for Global Clock g3
@@ -246,22 +247,35 @@ All Modules
 +----+----+--------+
 
 
-12. Clock Region Cell Placement per Global Clock: Region X1Y1
+12. Clock Region Cell Placement per Global Clock: Region X1Y0
+-------------------------------------------------------------
+
++-----------+-------+-----------------+------------+-------------+-----------------+----+--------+------+-----+----+------+-----+---------+---------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                             |
++-----------+-------+-----------------+------------+-------------+-----------------+----+--------+------+-----+----+------+-----+---------+---------------------------------+
+| g1        | n/a   | BUFG/O          | None       |          24 |               0 | 24 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/clk_wiz/inst/clk_out1 |
++-----------+-------+-----------------+------------+-------------+-----------------+----+--------+------+-----+----+------+-----+---------+---------------------------------+
+* Clock Loads column represents the clock pin loads (pin count)
+** Non-Clock Loads column represents the non-clock pin loads (pin count)
+*** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
+
+
+13. Clock Region Cell Placement per Global Clock: Region X1Y1
 -------------------------------------------------------------
 
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 | Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | LUTRAM | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                    |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+--------------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |         387 |               0 | 271 |    114 |    1 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/CLK   |
-| g1        | n/a   | BUFR/O          | None       |         316 |               0 | 307 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1] |
-| g2        | n/a   | BUFG/O          | None       |         245 |               0 | 244 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/clk_wiz/inst/clk_out1                        |
+| g0        | n/a   | BUFG/O          | None       |         388 |               0 | 272 |    114 |    1 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG_X/CLK   |
+| g1        | n/a   | BUFG/O          | None       |         317 |               0 | 315 |      1 |    0 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/clk_wiz/inst/clk_out1                        |
+| g2        | n/a   | BUFR/O          | None       |         316 |               0 | 307 |      0 |    0 |   0 |  0 |    0 |   0 |       0 | HDMI_bd_i/dvi2rgb/U0/TMDS_ClockingX/oSyncStages_reg[1] |
 +-----------+-------+-----------------+------------+-------------+-----------------+-----+--------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 * Clock Loads column represents the clock pin loads (pin count)
 ** Non-Clock Loads column represents the non-clock pin loads (pin count)
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
 
 
-13. Clock Region Cell Placement per Global Clock: Region X1Y2
+14. Clock Region Cell Placement per Global Clock: Region X1Y2
 -------------------------------------------------------------
 
 +-----------+-------+-----------------+------------+-------------+-----------------+----+--------+------+-----+----+------+-----+---------+------------------------------------------------------------+
@@ -324,5 +338,5 @@ resize_pblock [get_pblocks {CLKAG_HDMI_bd_i/dvi2rgb/U0/GenerateBUFG.ResyncToBUFG
 #startgroup
 create_pblock {CLKAG_HDMI_bd_i/clk_wiz/inst/clk_out1}
 add_cells_to_pblock [get_pblocks  {CLKAG_HDMI_bd_i/clk_wiz/inst/clk_out1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="HDMI_bd_i/clk_wiz/inst/clk_out1"}]]]
-resize_pblock [get_pblocks {CLKAG_HDMI_bd_i/clk_wiz/inst/clk_out1}] -add {CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
+resize_pblock [get_pblocks {CLKAG_HDMI_bd_i/clk_wiz/inst/clk_out1}] -add {CLOCKREGION_X1Y0:CLOCKREGION_X1Y0 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
 #endgroup

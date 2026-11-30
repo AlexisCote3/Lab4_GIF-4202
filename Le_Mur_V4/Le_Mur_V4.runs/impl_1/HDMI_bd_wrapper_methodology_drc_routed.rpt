@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
-| Date         : Fri Nov 27 15:22:40 2026
+| Date         : Mon Nov 30 11:13:25 2026
 | Host         : pcetu-197 running 64-bit major release  (build 9200)
 | Command      : report_methodology -file HDMI_bd_wrapper_methodology_drc_routed.rpt -pb HDMI_bd_wrapper_methodology_drc_routed.pb -rpx HDMI_bd_wrapper_methodology_drc_routed.rpx
 | Design       : HDMI_bd_wrapper
@@ -23,12 +23,12 @@ Table of Contents
           Floorplan: design_1
       Design limits: <entire design considered>
              Max violations: <unlimited>
-             Violations found: 783
+             Violations found: 784
 +-----------+----------+---------------------------------------------+------------+
 | Rule      | Severity | Description                                 | Violations |
 +-----------+----------+---------------------------------------------+------------+
 | CKBF-1    | Warning  | connects_I_driver_BUFR                      | 1          |
-| TIMING-17 | Warning  | Non-clocked sequential cell                 | 780        |
+| TIMING-17 | Warning  | Non-clocked sequential cell                 | 781        |
 | XDCB-5    | Warning  | Runtime inefficient way to find pin objects | 2          |
 +-----------+----------+---------------------------------------------+------------+
 
@@ -3866,75 +3866,80 @@ Related violations: <none>
 
 TIMING-17#766 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[7]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[6]_rep/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#767 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[8]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[7]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#768 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[9]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[8]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#769 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[0]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/x_cnt_reg[9]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#770 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[10]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[0]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#771 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[11]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[10]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#772 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[1]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[11]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#773 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[2]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[1]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#774 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[3]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[2]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#775 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[4]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[3]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#776 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[5]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[4]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#777 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[6]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[5]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#778 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[7]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[6]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#779 Warning
 Non-clocked sequential cell  
-The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[8]/C is not reached by a timing clock
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[7]/C is not reached by a timing clock
 Related violations: <none>
 
 TIMING-17#780 Warning
+Non-clocked sequential cell  
+The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[8]/C is not reached by a timing clock
+Related violations: <none>
+
+TIMING-17#781 Warning
 Non-clocked sequential cell  
 The clock pin HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[9]/C is not reached by a timing clock
 Related violations: <none>
@@ -3942,13 +3947,13 @@ Related violations: <none>
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
 The option '-through : [get_pins -filter {NAME =~ */SyncAsync*/oSyncStages_reg[0]/D} -hier]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '4' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: u:/Documents/FPGA/lab4/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/src/dvi2rgb.xdc (Line: 13)
+Current XDC: c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/src/dvi2rgb.xdc (Line: 13)
 Related violations: <none>
 
 XDCB-5#2 Warning
 Runtime inefficient way to find pin objects  
 The option '-through : [get_pins -filter {NAME =~ *SyncAsync*/oSyncStages_reg[0]/D} -hier]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '2' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
-Current XDC: u:/Documents/FPGA/lab4/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc (Line: 5)
+Current XDC: c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc (Line: 5)
 Related violations: <none>
 
 

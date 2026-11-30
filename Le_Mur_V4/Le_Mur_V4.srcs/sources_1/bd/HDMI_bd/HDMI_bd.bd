@@ -134,13 +134,13 @@
           </spirit:wire>
         </spirit:port>
         <spirit:port>
-          <spirit:name>sw2</spirit:name>
+          <spirit:name>sw3</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
           </spirit:wire>
         </spirit:port>
         <spirit:port>
-          <spirit:name>sw3</spirit:name>
+          <spirit:name>btn1</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
           </spirit:wire>
@@ -174,7 +174,7 @@
           </spirit:wire>
         </spirit:port>
         <spirit:port>
-          <spirit:name>btn1</spirit:name>
+          <spirit:name>sw2</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
           </spirit:wire>
