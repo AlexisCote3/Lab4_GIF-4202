@@ -1,25 +1,34 @@
-
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
 entity Generateur_mur is
     generic (
-        wall_height   : integer := 4;
-        wall_width    : integer := 8
+        wall_height : integer := 8;
+        wall_width  : integer := 16
     );
     Port (
         NewRandom : in STD_LOGIC;
-        Mur_out   : out STD_LOGIC_VECTOR(wall_height * wall_width - 1 downto 0);
+        Mur_out   : out STD_LOGIC_VECTOR(
+            wall_height * wall_width - 1 downto 0
+        );
         Clk       : in STD_LOGIC
     );
 end Generateur_mur;
 
 architecture Behavioral of Generateur_mur is
 
+    ---------------------------------------------------
+    -- Wall dimensions
+    ---------------------------------------------------
+    constant WallSize : integer := wall_height * wall_width;
+
+    ---------------------------------------------------
+    -- Wall register
+    ---------------------------------------------------
     component rdc_load_Nbits is
         generic (
-            N : integer := 64
+            N : integer := 128
         );
         Port (
             RESET  : in STD_LOGIC;
@@ -30,91 +39,362 @@ architecture Behavioral of Generateur_mur is
         );
     end component;
 
-    -- Compteur 16 bits
-    signal clk_int : unsigned(15 downto 0) :=
-        (others => '0');
+    ---------------------------------------------------
+    -- Pseudo-random generator (16-bit LFSR)
+    ---------------------------------------------------
+    signal lfsr : STD_LOGIC_VECTOR(15 downto 0) :=
+        x"ACE1";
 
-    -- Valeur pseudo-aleatoire
     signal random_out : STD_LOGIC_VECTOR(15 downto 0);
 
-    -- Mur selectionne et decale
-    signal mur_in : STD_LOGIC_VECTOR(31 downto 0);
-    
-    signal mur_out0 : STD_LOGIC_VECTOR(7 downto 0);
-    signal mur_out1 : STD_LOGIC_VECTOR(7 downto 0);
-    signal mur_out2 : STD_LOGIC_VECTOR(7 downto 0);
-    signal mur_out3 : STD_LOGIC_VECTOR(7 downto 0);
+    ---------------------------------------------------
+    -- Wall signals
+    ---------------------------------------------------
+    signal mur_in : STD_LOGIC_VECTOR(WallSize-1 downto 0);
 
-    -- Formes 4 lignes x 8 colonnes
-    constant shape_star : STD_LOGIC_VECTOR(31 downto 0) :=
-        "00000000001000000111000000100000";
+    ---------------------------------------------------
+    -- SHAPE 1: STAR
+    ---------------------------------------------------
+    constant shape_star : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000000000000" &
+        "0000000110000000" &
+        "0000001111000000" &
+        "0000011111100000" &
+        "0000111111110000" &
+        "0000011111100000" &
+        "0000001111000000" &
+        "0000000110000000";
 
-    constant shape_cross : STD_LOGIC_VECTOR(31 downto 0) :=
-        "00100000011100000001000000010000";
+    ---------------------------------------------------
+    -- SHAPE 2: CROSS
+    ---------------------------------------------------
+    constant shape_cross : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000110000000" &
+        "0000000110000000" &
+        "0000000110000000" &
+        "0001111111111000" &
+        "0001111111111000" &
+        "0000000110000000" &
+        "0000000110000000" &
+        "0000000110000000";
 
-    constant shape_bar : STD_LOGIC_VECTOR(31 downto 0) :=
-        "00000000000000001111000011110000";
+    ---------------------------------------------------
+    -- SHAPE 3: HORIZONTAL BOX
+    ---------------------------------------------------
+    constant shape_box : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000000000000" &
+        "0000000000000000" &
+        "0000000000000000" &
+        "0000000000000000" &
+        "1111111111000000" &
+        "1111111111000000" &
+        "1111111111000000" &
+        "1111111111000000";
 
-    constant shape_L : STD_LOGIC_VECTOR(31 downto 0) :=
-        "00110000001000000010000000100000";
+    ---------------------------------------------------
+    -- SHAPE 4: L
+    ---------------------------------------------------
+    constant shape_L : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000111000000000" &
+        "0000111000000000" &
+        "0000111000000000" &
+        "0000111000000000" &
+        "0000111000000000" &
+        "0000111000000000" &
+        "0000111111110000" &
+        "0000111111110000";
+
+    ---------------------------------------------------
+    -- SHAPE 5: TWIN TOWERS
+    ---------------------------------------------------
+    constant shape_twintowers : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000111001110000" &
+        "0000111001110000" &
+        "0000111001110000" &
+        "0000111001110000" &
+        "0000111001110000" &
+        "0000111001110000" &
+        "0000111001110000" &
+        "0000111001110000";
+
+    ---------------------------------------------------
+    -- SHAPE 6: W
+    ---------------------------------------------------
+    constant shape_w : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000000000000" &
+        "0011000000001100" &
+        "0011000000001100" &
+        "0011000110001100" &
+        "0001101111011000" &
+        "0001111111111000" &
+        "0000111001110000" &
+        "0000011001100000";
+
+    ---------------------------------------------------
+    -- SHAPE 7: HORIZONTAL BAR
+    ---------------------------------------------------
+    constant shape_bar : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000000000000" &
+        "0000000000000000" &
+        "0000000000000000" &
+        "0000000000000000" &
+        "0000000000000000" &
+        "0000000000000000" &
+        "1111111111111111" &
+        "1111111111111111";
+
+    ---------------------------------------------------
+    -- SHAPE 8: O
+    ---------------------------------------------------
+    constant shape_O : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000001111000000" &
+        "0000111001110000" &
+        "0001110000111000" &
+        "0011100000011100" &
+        "0001110000111000" &
+        "0000111001110000" &
+        "0000011111100000" &
+        "0000001111000000";
+
+    ---------------------------------------------------
+    -- SHAPE 9: PI
+    ---------------------------------------------------
+    constant shape_pi : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000000000000" &
+        "0011111111111000" &
+        "0011111111111000" &
+        "0000110001100000" &
+        "0000110001100000" &
+        "0000110001100000" &
+        "0000110001100000" &
+        "0001100001110000";
+
+    ---------------------------------------------------
+    -- SHAPE 10: LAMBDA
+    ---------------------------------------------------
+    constant shape_lambda : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0001100000000000" &
+        "0000110000000000" &
+        "0000011000000000" &
+        "0000001100000000" &
+        "0000011110000000" &
+        "0000110011000000" &
+        "0001100001100000" &
+        "0011000000110000";
+
+    ---------------------------------------------------
+    -- SHAPE 11: X
+    ---------------------------------------------------
+    constant shape_X : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0011000000001100" &
+        "0001100000011000" &
+        "0000110000110000" &
+        "0000011111100000" &
+        "0000011111100000" &
+        "0000110000110000" &
+        "0001100000011000" &
+        "0011000000001100";
+
+    ---------------------------------------------------
+    -- SHAPE 12: UPWARD ARROW
+    ---------------------------------------------------
+    constant shape_arrow : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000110000000" &
+        "0000001111000000" &
+        "0000011001100000" &
+        "0001111001111000" &
+        "0000001111000000" &
+        "0000001111000000" &
+        "0000000110000000" &
+        "0000000110000000";
+
+    ---------------------------------------------------
+    -- SHAPE 13: HEART
+    ---------------------------------------------------
+    constant shape_heart : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000000000000000" &
+        "0001110001110000" &
+        "0011111011111000" &
+        "0011111111111000" &
+        "0001111111110000" &
+        "0000111111100000" &
+        "0000011111000000" &
+        "0000001110000000";
+
+    ---------------------------------------------------
+    -- SHAPE 14: LIGHTNING
+    ---------------------------------------------------
+    constant shape_lightning : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000001111100000" &
+        "0000011111000000" &
+        "0000111110000000" &
+        "0001111111110000" &
+        "0000001111100000" &
+        "0000011111000000" &
+        "0000111100000000" &
+        "0001100000000000";
+
+    ---------------------------------------------------
+    -- SHAPE 15: HOURGLASS
+    ---------------------------------------------------
+    constant shape_hourglass : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0001111111111000" &
+        "0000111111110000" &
+        "0000011111100000" &
+        "0000001111000000" &
+        "0000001111000000" &
+        "0000011111100000" &
+        "0000111111110000" &
+        "0001111111111000";
+
+    ---------------------------------------------------
+    -- SHAPE 16: ROBOT
+    ---------------------------------------------------
+    constant shape_robot : STD_LOGIC_VECTOR(127 downto 0) :=
+        "0000011111100000" &
+        "0000011001100000" &
+        "0000001111000000" &
+        "0011111111111100" &
+        "0011111111111100" &
+        "0000011111100000" &
+        "0000110000110000" &
+        "0000110000110000";
 
 begin
 
-mur_out0 <= mur_in(7 downto 0);
-mur_out1 <= mur_in(15 downto 8);
-mur_out2 <= mur_in(23 downto 16);
-mur_out3 <= mur_in(31 downto 24);
+    ---------------------------------------------------
+    -- Verify compatibility with predefined shapes
+    ---------------------------------------------------
+    assert wall_height = 8 and wall_width = 16
+        report "Wall dimensions must be 16x8"
+        severity failure;
 
     ---------------------------------------------------
-    -- Compteur servant de source pseudo-aleatoire
+    -- 16-BIT PSEUDO-RANDOM GENERATOR
+    -- Polynomial: x^16 + x^14 + x^13 + x^11 + 1
     ---------------------------------------------------
     process(Clk)
     begin
         if rising_edge(Clk) then
-            clk_int <= clk_int + 1;
+
+            lfsr <= lfsr(14 downto 0) &
+                    (lfsr(15) xor
+                     lfsr(13) xor
+                     lfsr(12) xor
+                     lfsr(10));
+
         end if;
     end process;
 
-    random_out <= std_logic_vector(clk_int);
+    random_out <= lfsr;
 
     ---------------------------------------------------
-    -- Selection de la forme et decalage horizontal
+    -- SHAPE SELECTION AND HORIZONTAL SHIFT
     ---------------------------------------------------
     process(random_out)
 
-        variable forme : STD_LOGIC_VECTOR(31 downto 0);
-        variable decalage : integer range 0 to 3;
+        variable forme : STD_LOGIC_VECTOR(WallSize-1 downto 0);
+        variable decalage : integer range 0 to 2;
 
     begin
 
-        -- Selection de la forme
-        case random_out(1 downto 0) is
+        ---------------------------------------------------
+        -- Select one of sixteen shapes
+        ---------------------------------------------------
+        case random_out(3 downto 0) is
 
-            when "00" =>
+            when "0000" =>
                 forme := shape_star;
 
-            when "01" =>
+            when "0001" =>
                 forme := shape_cross;
 
-            when "10" =>
+            when "0010" =>
+                forme := shape_box;
+
+            when "0011" =>
+                forme := shape_twintowers;
+
+            when "0100" =>
+                forme := shape_w;
+
+            when "0101" =>
                 forme := shape_bar;
 
-            when others =>
+            when "0110" =>
+                forme := shape_O;
+
+            when "0111" =>
                 forme := shape_L;
+
+            when "1000" =>
+                forme := shape_pi;
+
+            when "1001" =>
+                forme := shape_lambda;
+
+            when "1010" =>
+                forme := shape_X;
+
+            when "1011" =>
+                forme := shape_arrow;
+
+            when "1100" =>
+                forme := shape_heart;
+
+            when "1101" =>
+                forme := shape_lightning;
+
+            when "1110" =>
+                forme := shape_hourglass;
+
+            when "1111" =>
+                forme := shape_robot;
+
+            when others =>
+                forme := shape_star;
 
         end case;
 
-        -- Decalage horizontal de 0 a 3 colonnes
-        decalage :=
-            to_integer(unsigned(random_out(3 downto 2)));
+        ---------------------------------------------------
+        -- Horizontal displacement: 0 to 2 columns
+        ---------------------------------------------------
+        case random_out(5 downto 4) is
 
-        -- Decalage individuel de chaque ligne (8 bits)
-        for i in 0 to 3 loop
+            when "00" =>
+                decalage := 0;
 
-            mur_in(i*8+7 downto i*8) <=
+            when "01" =>
+                decalage := 1;
+
+            when others =>
+                decalage := 2;
+
+        end case;
+
+        ---------------------------------------------------
+        -- Prevent horizontal bar from being cropped
+        ---------------------------------------------------
+        if random_out(3 downto 0) = "0101" then
+            decalage := 0;
+        end if;
+
+        ---------------------------------------------------
+        -- Shift each row independently
+        ---------------------------------------------------
+        for i in 0 to wall_height - 1 loop
+
+            mur_in(
+                (i+1)*wall_width-1 downto i*wall_width
+            ) <=
                 std_logic_vector(
                     shift_right(
-                        unsigned(forme(i*8+7 downto i*8)),
+                        unsigned(
+                            forme(
+                                (i+1)*wall_width-1
+                                downto i*wall_width
+                            )
+                        ),
                         decalage
                     )
                 );
@@ -124,12 +404,12 @@ mur_out3 <= mur_in(31 downto 24);
     end process;
 
     ---------------------------------------------------
-    -- Registre du mur
-    -- Mise a jour uniquement avec NewRandom
+    -- WALL REGISTER
+    -- Load a new shape when NewRandom is high
     ---------------------------------------------------
     reg_mur : rdc_load_Nbits
         generic map (
-            N => 32
+            N => WallSize
         )
         port map (
             RESET  => '0',
