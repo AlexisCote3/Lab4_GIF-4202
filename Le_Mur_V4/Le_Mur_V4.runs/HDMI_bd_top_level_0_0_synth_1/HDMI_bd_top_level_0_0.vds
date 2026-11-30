@@ -2,8 +2,8 @@
 # Vivado v2018.2.1 (64-bit)
 # SW Build 2288692 on Thu Jul 26 18:24:02 MDT 2018
 # IP Build 2289599 on Thu Jul 26 21:09:20 MDT 2018
-# Start of session at: Mon Nov 30 13:25:23 2026
-# Process ID: 12800
+# Start of session at: Mon Nov 30 14:56:00 2026
+# Process ID: 6060
 # Current directory: C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/HDMI_bd_top_level_0_0_synth_1
 # Command line: vivado.exe -log HDMI_bd_top_level_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source HDMI_bd_top_level_0_0.tcl
 # Log file: C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/HDMI_bd_top_level_0_0_synth_1/HDMI_bd_top_level_0_0.vds
@@ -15,9 +15,9 @@ Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 12224 
+INFO: Helper process launched with PID 7820 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.975 . Memory (MB): peak = 402.910 ; gain = 102.730
+Starting RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.977 . Memory (MB): peak = 402.863 ; gain = 102.805
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'HDMI_bd_top_level_0_0' [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/synth/HDMI_bd_top_level_0_0.vhd:73]
 	Parameter SCREEN_WIDTH bound to: 1600 - type: integer 
@@ -181,12 +181,12 @@ INFO: [Synth 8-256] done synthesizing module 'Generateur_mur' (5#1) [C:/Users/ju
 	Parameter wall_width bound to: 16 - type: integer 
 	Parameter screen_height bound to: 900 - type: integer 
 	Parameter screen_width bound to: 1600 - type: integer 
-INFO: [Synth 8-638] synthesizing module 'Presence_mur' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/Presence_mur.vhd:20]
+INFO: [Synth 8-638] synthesizing module 'Presence_mur' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/Presence_mur.vhd:21]
 	Parameter wall_height bound to: 8 - type: integer 
 	Parameter wall_width bound to: 16 - type: integer 
 	Parameter screen_height bound to: 900 - type: integer 
 	Parameter screen_width bound to: 1600 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'Presence_mur' (6#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/Presence_mur.vhd:20]
+INFO: [Synth 8-256] done synthesizing module 'Presence_mur' (6#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/Presence_mur.vhd:21]
 	Parameter MIN_PLAYER_PIXELS bound to: 1000 - type: integer 
 	Parameter MAX_COLLISION_PERCENT bound to: 20 - type: integer 
 	Parameter COUNT_BITS bound to: 21 - type: integer 
@@ -277,8 +277,8 @@ INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized1' [C:/Users/ju
 	Parameter SCALE bound to: 5 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized1' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized2' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-	Parameter TEXT bound to: START - type: string 
-	Parameter X_ORIGIN bound to: 740 - type: integer 
+	Parameter TEXT bound to: BOUTON 0 = START - type: string 
+	Parameter X_ORIGIN bound to: 610 - type: integer 
 	Parameter Y_ORIGIN bound to: 370 - type: integer 
 	Parameter SCALE bound to: 4 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized2' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
@@ -296,9 +296,9 @@ INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized4' [C:/Users/ju
 INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized4' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized5' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: PAUSE - type: string 
-	Parameter X_ORIGIN bound to: 740 - type: integer 
-	Parameter Y_ORIGIN bound to: 370 - type: integer 
-	Parameter SCALE bound to: 4 - type: integer 
+	Parameter X_ORIGIN bound to: 727 - type: integer 
+	Parameter Y_ORIGIN bound to: 425 - type: integer 
+	Parameter SCALE bound to: 5 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized5' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized6' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: FIN - type: string 
@@ -307,54 +307,73 @@ INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized6' [C:/Users/ju
 	Parameter SCALE bound to: 5 - type: integer 
 INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized6' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized7' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+	Parameter TEXT bound to: BOUTON 1 = FIN DU JEU - type: string 
+	Parameter X_ORIGIN bound to: 675 - type: integer 
+	Parameter Y_ORIGIN bound to: 12 - type: integer 
+	Parameter SCALE bound to: 2 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized7' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized8' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+	Parameter TEXT bound to: BOUTON 0 = PAUSE - type: string 
+	Parameter X_ORIGIN bound to: 705 - type: integer 
+	Parameter Y_ORIGIN bound to: 42 - type: integer 
+	Parameter SCALE bound to: 2 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized8' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized9' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: GO ! - type: string 
 	Parameter X_ORIGIN bound to: 1400 - type: integer 
 	Parameter Y_ORIGIN bound to: 23 - type: integer 
 	Parameter SCALE bound to: 4 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized7' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized8' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized9' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized10' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: REUSSI - type: string 
-	Parameter X_ORIGIN bound to: 710 - type: integer 
+	Parameter X_ORIGIN bound to: 712 - type: integer 
 	Parameter Y_ORIGIN bound to: 425 - type: integer 
 	Parameter SCALE bound to: 5 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized8' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-226] default block is never used [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/compositeur.vhd:238]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized9' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized10' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized11' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+	Parameter TEXT bound to: ECHEC - type: string 
+	Parameter X_ORIGIN bound to: 727 - type: integer 
+	Parameter Y_ORIGIN bound to: 425 - type: integer 
+	Parameter SCALE bound to: 5 - type: integer 
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized11' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-226] default block is never used [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/compositeur.vhd:270]
+WARNING: [Synth 8-614] signal 'txt_btn_fin' is read in the process but is not in the sensitivity list [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/compositeur.vhd:258]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized12' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: PASS PCT - type: string 
 	Parameter X_ORIGIN bound to: 40 - type: integer 
 	Parameter Y_ORIGIN bound to: 110 - type: integer 
 	Parameter SCALE bound to: 3 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized9' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized10' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized12' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized13' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: FAIL PCT - type: string 
 	Parameter X_ORIGIN bound to: 40 - type: integer 
 	Parameter Y_ORIGIN bound to: 155 - type: integer 
 	Parameter SCALE bound to: 3 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized10' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized11' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized13' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized14' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: PASS - type: string 
 	Parameter X_ORIGIN bound to: 420 - type: integer 
 	Parameter Y_ORIGIN bound to: 110 - type: integer 
 	Parameter SCALE bound to: 3 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized11' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized12' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized14' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized15' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: FAIL - type: string 
 	Parameter X_ORIGIN bound to: 420 - type: integer 
 	Parameter Y_ORIGIN bound to: 110 - type: integer 
 	Parameter SCALE bound to: 3 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized12' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized13' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized15' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized16' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: ATTENTE - type: string 
 	Parameter X_ORIGIN bound to: 420 - type: integer 
 	Parameter Y_ORIGIN bound to: 110 - type: integer 
 	Parameter SCALE bound to: 3 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized13' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
-INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized14' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized16' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-638] synthesizing module 'texte_5x7__parameterized17' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 	Parameter TEXT bound to: VIDE - type: string 
 	Parameter X_ORIGIN bound to: 420 - type: integer 
 	Parameter Y_ORIGIN bound to: 110 - type: integer 
 	Parameter SCALE bound to: 3 - type: integer 
-INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized14' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
+INFO: [Synth 8-256] done synthesizing module 'texte_5x7__parameterized17' (13#1) [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/texte_5x7.vhd:27]
 INFO: [Synth 8-638] synthesizing module 'chiffre_7seg__parameterized7' [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/chiffre_7seg.vhd:22]
 	Parameter X_ORIGIN bound to: 220 - type: integer 
 	Parameter Y_ORIGIN bound to: 102 - type: integer 
@@ -390,7 +409,7 @@ INFO: [Synth 8-256] done synthesizing module 'top_level' (15#1) [C:/Users/juroy1
 INFO: [Synth 8-256] done synthesizing module 'HDMI_bd_top_level_0_0' (16#1) [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/synth/HDMI_bd_top_level_0_0.vhd:73]
 WARNING: [Synth 8-3331] design DSP has unconnected port hsync
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 504.504 ; gain = 204.324
+Finished RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 526.438 ; gain = 226.379
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -403,10 +422,10 @@ Report Check Netlist:
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 504.504 ; gain = 204.324
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 526.438 ; gain = 226.379
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 504.504 ; gain = 204.324
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 526.438 ; gain = 226.379
 ---------------------------------------------------------------------------------
 INFO: [Device 21-403] Loading part xc7z020clg400-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
@@ -419,22 +438,22 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 WARNING: [Constraints 18-5210] No constraint will be written out.
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.040 . Memory (MB): peak = 857.586 ; gain = 3.945
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.039 . Memory (MB): peak = 877.281 ; gain = 4.219
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 857.586 ; gain = 557.406
+Finished Constraint Validation : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 877.281 ; gain = 577.223
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 857.586 ; gain = 557.406
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 877.281 ; gain = 577.223
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:09 . Memory (MB): peak = 857.586 ; gain = 557.406
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:08 ; elapsed = 00:00:10 . Memory (MB): peak = 877.281 ; gain = 577.223
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-5544] ROM "reset_score" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
 INFO: [Synth 8-5544] ROM "etat_courant" won't be mapped to Block RAM because address size (4) smaller than threshold (5)
@@ -448,14 +467,17 @@ INFO: [Synth 8-5546] ROM "pct_busy" won't be mapped to RAM because it is too spa
 INFO: [Synth 8-5546] ROM "btn_stable" won't be mapped to RAM because it is too sparse
 INFO: [Synth 8-5546] ROM "btn_stable" won't be mapped to RAM because it is too sparse
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 857.586 ; gain = 557.406
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 877.281 ; gain = 577.223
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
-+-+--------------+------------+----------+
-| |RTL Partition |Replication |Instances |
-+-+--------------+------------+----------+
-+-+--------------+------------+----------+
++------+-----------------+------------+----------+
+|      |RTL Partition    |Replication |Instances |
++------+-----------------+------------+----------+
+|1     |compositeur__GB0 |           1|     31703|
+|2     |compositeur__GB1 |           1|     11578|
+|3     |top_level__GC0   |           1|      7075|
++------+-----------------+------------+----------+
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -466,7 +488,6 @@ Detailed RTL Component Info :
 	   2 Input     21 Bit       Adders := 4     
 	   2 Input     13 Bit       Adders := 30    
 	   3 Input     10 Bit       Adders := 1     
-	   2 Input      8 Bit       Adders := 1     
 	   2 Input      7 Bit       Adders := 3     
 	   2 Input      4 Bit       Adders := 2     
 	   2 Input      2 Bit       Adders := 1     
@@ -484,19 +505,18 @@ Detailed RTL Component Info :
 +---Muxes : 
 	   2 Input     28 Bit        Muxes := 4     
 	  11 Input     28 Bit        Muxes := 1     
-	   2 Input     24 Bit        Muxes := 20    
-	   5 Input     24 Bit        Muxes := 1     
-	   4 Input     24 Bit        Muxes := 1     
 	  10 Input     24 Bit        Muxes := 1     
+	   2 Input     24 Bit        Muxes := 21    
+	   3 Input     24 Bit        Muxes := 2     
+	   5 Input     24 Bit        Muxes := 1     
 	   2 Input     22 Bit        Muxes := 1     
 	   2 Input     21 Bit        Muxes := 2     
 	   2 Input      7 Bit        Muxes := 1     
-	   2 Input      4 Bit        Muxes := 7     
 	   3 Input      4 Bit        Muxes := 1     
-	   2 Input      3 Bit        Muxes := 1     
+	   2 Input      4 Bit        Muxes := 6     
 	   3 Input      3 Bit        Muxes := 1     
 	   9 Input      3 Bit        Muxes := 1     
-	   4 Input      2 Bit        Muxes := 2     
+	   4 Input      2 Bit        Muxes := 1     
 	   2 Input      2 Bit        Muxes := 4     
 	  11 Input      2 Bit        Muxes := 1     
 	   2 Input      1 Bit        Muxes := 30    
@@ -509,6 +529,81 @@ Finished RTL Component Statistics
 Start RTL Hierarchical Component Statistics 
 ---------------------------------------------------------------------------------
 Hierarchical RTL Component report 
+Module chiffre_7seg 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized0 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized2__1 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized3 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized4 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized5 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized6 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized8 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized9 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized11 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized12 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized10 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized7 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module chiffre_7seg__parameterized2 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input     13 Bit       Adders := 2     
+Module compositeur 
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input      7 Bit       Adders := 1     
++---Registers : 
+	               24 Bit    Registers := 1     
+	                1 Bit    Registers := 3     
++---Muxes : 
+	  10 Input     24 Bit        Muxes := 1     
+	   2 Input     24 Bit        Muxes := 21    
+	   3 Input     24 Bit        Muxes := 2     
+	   5 Input     24 Bit        Muxes := 1     
+	   2 Input     22 Bit        Muxes := 1     
+	   2 Input      7 Bit        Muxes := 1     
+	   2 Input      1 Bit        Muxes := 1     
 Module Pixel_counter 
 Detailed RTL Component Info : 
 +---Registers : 
@@ -519,6 +614,514 @@ Detailed RTL Component Info :
 	   3 Input     10 Bit       Adders := 1     
 +---Muxes : 
 	   2 Input      1 Bit        Muxes := 1     
+Module Registre_1B__1 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__2 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__3 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__4 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__5 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__6 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__7 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__8 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__9 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__10 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__11 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__12 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__13 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__14 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__15 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__16 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__17 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__18 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__19 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__20 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__21 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__22 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__23 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__24 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__25 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__26 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__27 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__28 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__29 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__30 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__31 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__32 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__33 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__34 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__35 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__36 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__37 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__38 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__39 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__40 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__41 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__42 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__43 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__44 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__45 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__46 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__47 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__48 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__49 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__50 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__51 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__52 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__53 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__54 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__55 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__56 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__57 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__58 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__59 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__60 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__61 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__62 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__63 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__64 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__65 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__66 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__67 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__68 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__69 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__70 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__71 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__72 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__73 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__74 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__75 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__76 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__77 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__78 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__79 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__80 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__81 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__82 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__83 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__84 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__85 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__86 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__87 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__88 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__89 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__90 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__91 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__92 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__93 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__94 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__95 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__96 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__97 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__98 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__99 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__100 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__101 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__102 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__103 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__104 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__105 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__106 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__107 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__108 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__109 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__110 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__111 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__112 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__113 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__114 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__115 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__116 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__117 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__118 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__119 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__120 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__121 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__122 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__123 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__124 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__125 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__126 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
+Module Registre_1B__127 
+Detailed RTL Component Info : 
++---Registers : 
+	                1 Bit    Registers := 1     
 Module Registre_1B 
 Detailed RTL Component Info : 
 +---Registers : 
@@ -531,13 +1134,6 @@ Detailed RTL Component Info :
 	               16 Bit    Registers := 1     
 +---Muxes : 
 	   4 Input      2 Bit        Muxes := 1     
-Module Presence_mur 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input      8 Bit       Adders := 1     
-+---Muxes : 
-	   2 Input      4 Bit        Muxes := 1     
-	   2 Input      3 Bit        Muxes := 1     
 Module DSP 
 Detailed RTL Component Info : 
 +---Adders : 
@@ -590,78 +1186,6 @@ Detailed RTL Component Info :
 	   2 Input     28 Bit        Muxes := 1     
 	   2 Input      4 Bit        Muxes := 1     
 	   2 Input      1 Bit        Muxes := 2     
-Module chiffre_7seg 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized0 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized1 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized2 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized3 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized4 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized5 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized6 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized7 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized8 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized9 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized10 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized11 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module chiffre_7seg__parameterized12 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input     13 Bit       Adders := 2     
-Module compositeur 
-Detailed RTL Component Info : 
-+---Adders : 
-	   2 Input      7 Bit       Adders := 1     
-+---Registers : 
-	               24 Bit    Registers := 1     
-	                1 Bit    Registers := 3     
-+---Muxes : 
-	   2 Input     24 Bit        Muxes := 20    
-	   5 Input     24 Bit        Muxes := 1     
-	   4 Input     24 Bit        Muxes := 1     
-	  10 Input     24 Bit        Muxes := 1     
-	   2 Input     22 Bit        Muxes := 1     
-	   2 Input      7 Bit        Muxes := 1     
-	   4 Input      2 Bit        Muxes := 1     
-	   2 Input      1 Bit        Muxes := 1     
 Module top_level 
 Detailed RTL Component Info : 
 +---Adders : 
@@ -717,42 +1241,35 @@ DSP Report: operator pct_remainder0 is absorbed into DSP pct_remainder0.
 DSP Report: Generating DSP pct_remainder_reg, operation Mode is: (0 or C)+(A*(B:0x64) or 0).
 DSP Report: register pct_remainder_reg is absorbed into DSP pct_remainder_reg.
 DSP Report: operator pct_remainder0 is absorbed into DSP pct_remainder_reg.
-WARNING: [Synth 8-3331] design DSP has unconnected port hsync
-INFO: [Synth 8-3333] propagating constant 1 across sequential element (\U0/u_fsm/u_game_state/etat_reprise_reg[0] )
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/u_fsm/u_game_state/etat_reprise_reg[3] )
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[126].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[111].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[111].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[110].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[110].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[95].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[95].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[94].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[94].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[79].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[79].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[78].UREG_I/Output_reg'
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/u_generateur_mur/reg_mur/regs[78].UREG_I/Output_reg )
-INFO: [Synth 8-3332] Sequential element (U0/u_generateur_mur/reg_mur/regs[78].UREG_I/Output_reg) is unused and will be removed from module HDMI_bd_top_level_0_0.
-INFO: [Synth 8-3332] Sequential element (U0/u_fsm/u_game_state/etat_reprise_reg[3]) is unused and will be removed from module HDMI_bd_top_level_0_0.
-INFO: [Synth 8-3332] Sequential element (U0/u_fsm/u_game_state/etat_reprise_reg[0]) is unused and will be removed from module HDMI_bd_top_level_0_0.
-WARNING: [Synth 8-3332] Sequential element (de_out_reg) is unused and will be removed from module compositeur.
-WARNING: [Synth 8-3332] Sequential element (hsync_out_reg) is unused and will be removed from module compositeur.
-WARNING: [Synth 8-3332] Sequential element (vsync_out_reg) is unused and will be removed from module compositeur.
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[63].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[47].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[62].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[46].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[31].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[15].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[30].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[14].UREG_I/Output_reg'
+INFO: [Synth 8-3333] propagating constant 1 across sequential element (U0i_2/\u_fsm/u_game_state/etat_reprise_reg[0] )
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (U0i_2/\u_fsm/u_game_state/etat_reprise_reg[3] )
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[94].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[126].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[95].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[126].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[78].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[126].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[79].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[126].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[126].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[111].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[110].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[111].UREG_I/Output_reg'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (U0i_2/\u_generateur_mur/reg_mur/regs[111].UREG_I/Output_reg )
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[14].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[30].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[15].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[31].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[62].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[46].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0i_2/u_generateur_mur/reg_mur/regs[63].UREG_I/Output_reg' (FDE) to 'U0i_2/u_generateur_mur/reg_mur/regs[47].UREG_I/Output_reg'
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 857.586 ; gain = 557.406
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 946.051 ; gain = 645.992
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP and Shift Register Reporting
 ---------------------------------------------------------------------------------
 
 DSP: Preliminary Mapping  Report (see note below)
-+------------+----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|Module Name | DSP Mapping                | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
-+------------+----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
-|DSP         | A2*(B:0x14)                | 21     | 5      | -      | -      | 26     | 1    | 0    | -    | -    | -     | 0    | 0    | 
-|DSP         | A2*(B:0x64)                | 21     | 7      | -      | -      | 28     | 1    | 0    | -    | -    | -     | 0    | 0    | 
-|top_level   | PCIN+A:B+(C:0x1)           | 10     | 18     | 1      | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
-|top_level   | (0 or C)+(A*(B:0x64) or 0) | 21     | 7      | 28     | -      | 28     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
-+------------+----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
++----------------------+----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name           | DSP Mapping                | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++----------------------+----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|DSP                   | A2*(B:0x14)                | 21     | 5      | -      | -      | 26     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|DSP                   | A2*(B:0x64)                | 21     | 7      | -      | -      | 28     | 1    | 0    | -    | -    | -     | 0    | 0    | 
+|HDMI_bd_top_level_0_0 | PCIN+A:B+(C:0x1)           | 10     | 18     | 1      | -      | -1     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|HDMI_bd_top_level_0_0 | (0 or C)+(A*(B:0x64) or 0) | 21     | 7      | 28     | -      | 28     | 0    | 0    | 0    | -    | -     | 0    | 1    | 
++----------------------+----------------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
 
 Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
 ---------------------------------------------------------------------------------
@@ -760,39 +1277,45 @@ Finished ROM, RAM, DSP and Shift Register Reporting
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
-+-+--------------+------------+----------+
-| |RTL Partition |Replication |Instances |
-+-+--------------+------------+----------+
-+-+--------------+------------+----------+
++------+-----------------+------------+----------+
+|      |RTL Partition    |Replication |Instances |
++------+-----------------+------------+----------+
+|1     |compositeur__GB0 |           1|      4092|
+|2     |compositeur__GB1 |           1|      1760|
+|3     |top_level__GC0   |           1|      2287|
++------+-----------------+------------+----------+
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 888.508 ; gain = 588.328
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 946.051 ; gain = 645.992
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:28 ; elapsed = 00:00:30 . Memory (MB): peak = 891.695 ; gain = 591.516
+Finished Timing Optimization : Time (s): cpu = 00:00:33 ; elapsed = 00:00:36 . Memory (MB): peak = 946.051 ; gain = 645.992
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
-+-+--------------+------------+----------+
-| |RTL Partition |Replication |Instances |
-+-+--------------+------------+----------+
-+-+--------------+------------+----------+
++------+-----------------+------------+----------+
+|      |RTL Partition    |Replication |Instances |
++------+-----------------+------------+----------+
+|1     |compositeur__GB0 |           1|      4092|
+|2     |compositeur__GB1 |           1|      1760|
+|3     |top_level__GC0   |           1|      2287|
++------+-----------------+------------+----------+
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[96].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[80].UREG_I/Output_reg'
-INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[80].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[33].UREG_I/Output_reg'
-INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/u_generateur_mur/reg_mur/regs[32].UREG_I/Output_reg )
 INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[13].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[28].UREG_I/Output_reg'
 INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[0].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[17].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[96].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[80].UREG_I/Output_reg'
+INFO: [Synth 8-3886] merging instance 'U0/u_generateur_mur/reg_mur/regs[33].UREG_I/Output_reg' (FDE) to 'U0/u_generateur_mur/reg_mur/regs[80].UREG_I/Output_reg'
+INFO: [Synth 8-3333] propagating constant 0 across sequential element (\U0/u_generateur_mur/reg_mur/regs[32].UREG_I/Output_reg )
 INFO: [Synth 8-3332] Sequential element (U0/u_generateur_mur/reg_mur/regs[32].UREG_I/Output_reg) is unused and will be removed from module HDMI_bd_top_level_0_0.
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Technology Mapping : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -816,7 +1339,7 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished IO Insertion : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -829,7 +1352,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -841,25 +1364,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP and Shift Register Reporting
@@ -889,161 +1412,175 @@ Report Cell Usage:
 +------+----------+------+
 |      |Cell      |Count |
 +------+----------+------+
-|1     |CARRY4    |   596|
+|1     |CARRY4    |   601|
 |2     |DSP48E1   |     2|
 |3     |DSP48E1_1 |     1|
 |4     |DSP48E1_2 |     1|
-|5     |LUT1      |   421|
-|6     |LUT2      |  2118|
-|7     |LUT3      |   122|
+|5     |LUT1      |   437|
+|6     |LUT2      |  2166|
+|7     |LUT3      |   109|
 |8     |LUT4      |   288|
-|9     |LUT5      |   278|
-|10    |LUT6      |   974|
-|11    |MUXF7     |     9|
-|12    |SRL16E    |     1|
-|13    |FDCE      |    45|
-|14    |FDPE      |     3|
-|15    |FDRE      |   385|
+|9     |LUT5      |   467|
+|10    |LUT6      |   967|
+|11    |MUXF7     |    53|
+|12    |MUXF8     |     6|
+|13    |SRL16E    |     1|
+|14    |FDCE      |    45|
+|15    |FDPE      |     3|
+|16    |FDRE      |   395|
 +------+----------+------+
 
 Report Instance Areas: 
-+------+---------------------------+-----------------------------+------+
-|      |Instance                   |Module                       |Cells |
-+------+---------------------------+-----------------------------+------+
-|1     |top                        |                             |  5244|
-|2     |  U0                       |top_level                    |  3794|
-|3     |    u_compositeur          |compositeur                  |   605|
-|4     |      TM_U                 |chiffre_7seg__parameterized2 |   170|
-|5     |    u_detection_joueur     |detection_joueur             |    12|
-|6     |    u_dsp                  |DSP                          |   183|
-|7     |    u_fsm                  |FSM                          |   368|
-|8     |      u_game_state         |game_state                   |   196|
-|9     |      u_score              |score                        |    62|
-|10    |      u_sec_counter        |sec_counter                  |   110|
-|11    |    u_generateur_mur       |Generateur_mur               |   281|
-|12    |      reg_mur              |rdc_load_Nbits               |   167|
-|13    |        \regs[100].UREG_I  |Registre_1B                  |     1|
-|14    |        \regs[101].UREG_I  |Registre_1B_0                |     1|
-|15    |        \regs[102].UREG_I  |Registre_1B_1                |     4|
-|16    |        \regs[103].UREG_I  |Registre_1B_2                |     1|
-|17    |        \regs[104].UREG_I  |Registre_1B_3                |     1|
-|18    |        \regs[105].UREG_I  |Registre_1B_4                |     1|
-|19    |        \regs[106].UREG_I  |Registre_1B_5                |     2|
-|20    |        \regs[107].UREG_I  |Registre_1B_6                |     1|
-|21    |        \regs[108].UREG_I  |Registre_1B_7                |     1|
-|22    |        \regs[109].UREG_I  |Registre_1B_8                |     2|
-|23    |        \regs[10].UREG_I   |Registre_1B_9                |     2|
-|24    |        \regs[112].UREG_I  |Registre_1B_10               |     1|
-|25    |        \regs[113].UREG_I  |Registre_1B_11               |     1|
-|26    |        \regs[114].UREG_I  |Registre_1B_12               |     2|
-|27    |        \regs[115].UREG_I  |Registre_1B_13               |     1|
-|28    |        \regs[116].UREG_I  |Registre_1B_14               |     1|
-|29    |        \regs[117].UREG_I  |Registre_1B_15               |     1|
-|30    |        \regs[118].UREG_I  |Registre_1B_16               |     3|
-|31    |        \regs[119].UREG_I  |Registre_1B_17               |     1|
-|32    |        \regs[11].UREG_I   |Registre_1B_18               |     1|
-|33    |        \regs[120].UREG_I  |Registre_1B_19               |     1|
-|34    |        \regs[121].UREG_I  |Registre_1B_20               |     1|
-|35    |        \regs[122].UREG_I  |Registre_1B_21               |     2|
-|36    |        \regs[123].UREG_I  |Registre_1B_22               |     1|
-|37    |        \regs[124].UREG_I  |Registre_1B_23               |     1|
-|38    |        \regs[125].UREG_I  |Registre_1B_24               |     2|
-|39    |        \regs[12].UREG_I   |Registre_1B_25               |     1|
-|40    |        \regs[14].UREG_I   |Registre_1B_26               |     4|
-|41    |        \regs[15].UREG_I   |Registre_1B_27               |     2|
-|42    |        \regs[16].UREG_I   |Registre_1B_28               |     2|
-|43    |        \regs[17].UREG_I   |Registre_1B_29               |     3|
-|44    |        \regs[18].UREG_I   |Registre_1B_30               |     1|
-|45    |        \regs[19].UREG_I   |Registre_1B_31               |     1|
-|46    |        \regs[1].UREG_I    |Registre_1B_32               |     1|
-|47    |        \regs[20].UREG_I   |Registre_1B_33               |     1|
-|48    |        \regs[21].UREG_I   |Registre_1B_34               |     1|
-|49    |        \regs[22].UREG_I   |Registre_1B_35               |     9|
-|50    |        \regs[23].UREG_I   |Registre_1B_36               |     1|
-|51    |        \regs[24].UREG_I   |Registre_1B_37               |     1|
-|52    |        \regs[25].UREG_I   |Registre_1B_38               |     1|
-|53    |        \regs[26].UREG_I   |Registre_1B_39               |     2|
-|54    |        \regs[27].UREG_I   |Registre_1B_40               |     1|
-|55    |        \regs[28].UREG_I   |Registre_1B_41               |     2|
-|56    |        \regs[29].UREG_I   |Registre_1B_42               |     1|
-|57    |        \regs[2].UREG_I    |Registre_1B_43               |     1|
-|58    |        \regs[33].UREG_I   |Registre_1B_44               |     3|
-|59    |        \regs[34].UREG_I   |Registre_1B_45               |     2|
-|60    |        \regs[35].UREG_I   |Registre_1B_46               |     1|
-|61    |        \regs[36].UREG_I   |Registre_1B_47               |     1|
-|62    |        \regs[37].UREG_I   |Registre_1B_48               |     1|
-|63    |        \regs[38].UREG_I   |Registre_1B_49               |     4|
-|64    |        \regs[39].UREG_I   |Registre_1B_50               |     1|
-|65    |        \regs[3].UREG_I    |Registre_1B_51               |     1|
-|66    |        \regs[40].UREG_I   |Registre_1B_52               |     1|
-|67    |        \regs[41].UREG_I   |Registre_1B_53               |     1|
-|68    |        \regs[42].UREG_I   |Registre_1B_54               |     2|
-|69    |        \regs[43].UREG_I   |Registre_1B_55               |     1|
-|70    |        \regs[44].UREG_I   |Registre_1B_56               |     1|
-|71    |        \regs[45].UREG_I   |Registre_1B_57               |     1|
-|72    |        \regs[46].UREG_I   |Registre_1B_58               |     4|
-|73    |        \regs[47].UREG_I   |Registre_1B_59               |     2|
-|74    |        \regs[48].UREG_I   |Registre_1B_60               |     1|
-|75    |        \regs[49].UREG_I   |Registre_1B_61               |     1|
-|76    |        \regs[4].UREG_I    |Registre_1B_62               |     3|
-|77    |        \regs[50].UREG_I   |Registre_1B_63               |     2|
-|78    |        \regs[51].UREG_I   |Registre_1B_64               |     1|
-|79    |        \regs[52].UREG_I   |Registre_1B_65               |     1|
-|80    |        \regs[53].UREG_I   |Registre_1B_66               |     1|
-|81    |        \regs[54].UREG_I   |Registre_1B_67               |     3|
-|82    |        \regs[55].UREG_I   |Registre_1B_68               |     1|
-|83    |        \regs[56].UREG_I   |Registre_1B_69               |     1|
-|84    |        \regs[57].UREG_I   |Registre_1B_70               |     1|
-|85    |        \regs[58].UREG_I   |Registre_1B_71               |     2|
-|86    |        \regs[59].UREG_I   |Registre_1B_72               |     1|
-|87    |        \regs[5].UREG_I    |Registre_1B_73               |     1|
-|88    |        \regs[60].UREG_I   |Registre_1B_74               |     1|
-|89    |        \regs[61].UREG_I   |Registre_1B_75               |     1|
-|90    |        \regs[64].UREG_I   |Registre_1B_76               |     2|
-|91    |        \regs[65].UREG_I   |Registre_1B_77               |     1|
-|92    |        \regs[66].UREG_I   |Registre_1B_78               |     1|
-|93    |        \regs[67].UREG_I   |Registre_1B_79               |     1|
-|94    |        \regs[68].UREG_I   |Registre_1B_80               |     1|
-|95    |        \regs[69].UREG_I   |Registre_1B_81               |     1|
-|96    |        \regs[6].UREG_I    |Registre_1B_82               |     1|
-|97    |        \regs[70].UREG_I   |Registre_1B_83               |     3|
-|98    |        \regs[71].UREG_I   |Registre_1B_84               |     1|
-|99    |        \regs[72].UREG_I   |Registre_1B_85               |     1|
-|100   |        \regs[73].UREG_I   |Registre_1B_86               |     1|
-|101   |        \regs[74].UREG_I   |Registre_1B_87               |     2|
-|102   |        \regs[75].UREG_I   |Registre_1B_88               |     1|
-|103   |        \regs[76].UREG_I   |Registre_1B_89               |     1|
-|104   |        \regs[77].UREG_I   |Registre_1B_90               |     2|
-|105   |        \regs[7].UREG_I    |Registre_1B_91               |     1|
-|106   |        \regs[81].UREG_I   |Registre_1B_92               |     1|
-|107   |        \regs[82].UREG_I   |Registre_1B_93               |     1|
-|108   |        \regs[83].UREG_I   |Registre_1B_94               |     1|
-|109   |        \regs[84].UREG_I   |Registre_1B_95               |     1|
-|110   |        \regs[85].UREG_I   |Registre_1B_96               |     1|
-|111   |        \regs[86].UREG_I   |Registre_1B_97               |     4|
-|112   |        \regs[87].UREG_I   |Registre_1B_98               |     1|
-|113   |        \regs[88].UREG_I   |Registre_1B_99               |     1|
-|114   |        \regs[89].UREG_I   |Registre_1B_100              |     1|
-|115   |        \regs[8].UREG_I    |Registre_1B_101              |     1|
-|116   |        \regs[90].UREG_I   |Registre_1B_102              |     2|
-|117   |        \regs[91].UREG_I   |Registre_1B_103              |     1|
-|118   |        \regs[92].UREG_I   |Registre_1B_104              |     1|
-|119   |        \regs[93].UREG_I   |Registre_1B_105              |     2|
-|120   |        \regs[97].UREG_I   |Registre_1B_106              |     1|
-|121   |        \regs[98].UREG_I   |Registre_1B_107              |     2|
-|122   |        \regs[99].UREG_I   |Registre_1B_108              |     1|
-|123   |        \regs[9].UREG_I    |Registre_1B_109              |     1|
-|124   |    u_pixel_counter        |Pixel_counter                |  2021|
-|125   |    u_presence_mur         |Presence_mur                 |    48|
-+------+---------------------------+-----------------------------+------+
++------+---------------------------+---------------------------------+------+
+|      |Instance                   |Module                           |Cells |
++------+---------------------------+---------------------------------+------+
+|1     |top                        |                                 |  5542|
+|2     |  U0                       |top_level                        |  5541|
+|3     |    u_compositeur          |compositeur                      |  2594|
+|4     |      DBG_D1               |chiffre_7seg__parameterized8     |   200|
+|5     |      DBG_D0               |chiffre_7seg__parameterized7     |    93|
+|6     |      DBG_D2               |chiffre_7seg__parameterized9     |   194|
+|7     |      DBG_D3               |chiffre_7seg__parameterized10    |   153|
+|8     |      DBG_D4               |chiffre_7seg__parameterized11    |   188|
+|9     |      DBG_D5               |chiffre_7seg__parameterized12    |   182|
+|10    |      LAST_D               |chiffre_7seg__parameterized3     |   161|
+|11    |      LAST_U               |chiffre_7seg__parameterized4     |   189|
+|12    |      REC_D                |chiffre_7seg__parameterized5     |   160|
+|13    |      REC_U                |chiffre_7seg__parameterized6     |   178|
+|14    |      SC_D                 |chiffre_7seg                     |   132|
+|15    |      SC_U                 |chiffre_7seg__parameterized0     |   196|
+|16    |      TM_D                 |chiffre_7seg__parameterized1     |   159|
+|17    |      TM_DECOMPTE          |chiffre_7seg__parameterized2     |   169|
+|18    |      TM_U                 |chiffre_7seg__parameterized2_110 |   168|
+|19    |    u_detection_joueur     |detection_joueur                 |    12|
+|20    |    u_dsp                  |DSP                              |   184|
+|21    |    u_fsm                  |FSM                              |   330|
+|22    |      u_game_state         |game_state                       |   190|
+|23    |      u_score              |score                            |    46|
+|24    |      u_sec_counter        |sec_counter                      |    94|
+|25    |    u_generateur_mur       |Generateur_mur                   |   257|
+|26    |      reg_mur              |rdc_load_Nbits                   |   143|
+|27    |        \regs[100].UREG_I  |Registre_1B                      |     1|
+|28    |        \regs[101].UREG_I  |Registre_1B_0                    |     1|
+|29    |        \regs[102].UREG_I  |Registre_1B_1                    |     1|
+|30    |        \regs[103].UREG_I  |Registre_1B_2                    |     1|
+|31    |        \regs[104].UREG_I  |Registre_1B_3                    |     1|
+|32    |        \regs[105].UREG_I  |Registre_1B_4                    |     1|
+|33    |        \regs[106].UREG_I  |Registre_1B_5                    |     1|
+|34    |        \regs[107].UREG_I  |Registre_1B_6                    |     1|
+|35    |        \regs[108].UREG_I  |Registre_1B_7                    |     1|
+|36    |        \regs[109].UREG_I  |Registre_1B_8                    |     2|
+|37    |        \regs[10].UREG_I   |Registre_1B_9                    |     1|
+|38    |        \regs[112].UREG_I  |Registre_1B_10                   |     1|
+|39    |        \regs[113].UREG_I  |Registre_1B_11                   |     1|
+|40    |        \regs[114].UREG_I  |Registre_1B_12                   |     1|
+|41    |        \regs[115].UREG_I  |Registre_1B_13                   |     1|
+|42    |        \regs[116].UREG_I  |Registre_1B_14                   |     1|
+|43    |        \regs[117].UREG_I  |Registre_1B_15                   |     1|
+|44    |        \regs[118].UREG_I  |Registre_1B_16                   |     1|
+|45    |        \regs[119].UREG_I  |Registre_1B_17                   |     1|
+|46    |        \regs[11].UREG_I   |Registre_1B_18                   |     1|
+|47    |        \regs[120].UREG_I  |Registre_1B_19                   |     1|
+|48    |        \regs[121].UREG_I  |Registre_1B_20                   |     1|
+|49    |        \regs[122].UREG_I  |Registre_1B_21                   |     1|
+|50    |        \regs[123].UREG_I  |Registre_1B_22                   |     1|
+|51    |        \regs[124].UREG_I  |Registre_1B_23                   |     3|
+|52    |        \regs[125].UREG_I  |Registre_1B_24                   |     2|
+|53    |        \regs[12].UREG_I   |Registre_1B_25                   |     1|
+|54    |        \regs[16].UREG_I   |Registre_1B_26                   |     1|
+|55    |        \regs[17].UREG_I   |Registre_1B_27                   |     3|
+|56    |        \regs[18].UREG_I   |Registre_1B_28                   |     2|
+|57    |        \regs[19].UREG_I   |Registre_1B_29                   |     1|
+|58    |        \regs[1].UREG_I    |Registre_1B_30                   |     1|
+|59    |        \regs[20].UREG_I   |Registre_1B_31                   |     1|
+|60    |        \regs[21].UREG_I   |Registre_1B_32                   |     1|
+|61    |        \regs[22].UREG_I   |Registre_1B_33                   |     2|
+|62    |        \regs[23].UREG_I   |Registre_1B_34                   |     1|
+|63    |        \regs[24].UREG_I   |Registre_1B_35                   |     1|
+|64    |        \regs[25].UREG_I   |Registre_1B_36                   |     1|
+|65    |        \regs[26].UREG_I   |Registre_1B_37                   |     1|
+|66    |        \regs[27].UREG_I   |Registre_1B_38                   |     1|
+|67    |        \regs[28].UREG_I   |Registre_1B_39                   |     2|
+|68    |        \regs[29].UREG_I   |Registre_1B_40                   |     1|
+|69    |        \regs[2].UREG_I    |Registre_1B_41                   |     2|
+|70    |        \regs[30].UREG_I   |Registre_1B_42                   |     2|
+|71    |        \regs[31].UREG_I   |Registre_1B_43                   |     5|
+|72    |        \regs[34].UREG_I   |Registre_1B_44                   |     2|
+|73    |        \regs[35].UREG_I   |Registre_1B_45                   |     1|
+|74    |        \regs[36].UREG_I   |Registre_1B_46                   |     1|
+|75    |        \regs[37].UREG_I   |Registre_1B_47                   |     1|
+|76    |        \regs[38].UREG_I   |Registre_1B_48                   |     1|
+|77    |        \regs[39].UREG_I   |Registre_1B_49                   |     1|
+|78    |        \regs[3].UREG_I    |Registre_1B_50                   |     2|
+|79    |        \regs[40].UREG_I   |Registre_1B_51                   |     1|
+|80    |        \regs[41].UREG_I   |Registre_1B_52                   |     2|
+|81    |        \regs[42].UREG_I   |Registre_1B_53                   |     1|
+|82    |        \regs[43].UREG_I   |Registre_1B_54                   |     1|
+|83    |        \regs[44].UREG_I   |Registre_1B_55                   |     1|
+|84    |        \regs[45].UREG_I   |Registre_1B_56                   |     2|
+|85    |        \regs[46].UREG_I   |Registre_1B_57                   |     2|
+|86    |        \regs[47].UREG_I   |Registre_1B_58                   |     5|
+|87    |        \regs[48].UREG_I   |Registre_1B_59                   |     2|
+|88    |        \regs[49].UREG_I   |Registre_1B_60                   |     1|
+|89    |        \regs[4].UREG_I    |Registre_1B_61                   |     1|
+|90    |        \regs[50].UREG_I   |Registre_1B_62                   |     2|
+|91    |        \regs[51].UREG_I   |Registre_1B_63                   |     1|
+|92    |        \regs[52].UREG_I   |Registre_1B_64                   |     1|
+|93    |        \regs[53].UREG_I   |Registre_1B_65                   |     1|
+|94    |        \regs[54].UREG_I   |Registre_1B_66                   |     2|
+|95    |        \regs[55].UREG_I   |Registre_1B_67                   |     1|
+|96    |        \regs[56].UREG_I   |Registre_1B_68                   |     1|
+|97    |        \regs[57].UREG_I   |Registre_1B_69                   |     1|
+|98    |        \regs[58].UREG_I   |Registre_1B_70                   |     1|
+|99    |        \regs[59].UREG_I   |Registre_1B_71                   |     1|
+|100   |        \regs[5].UREG_I    |Registre_1B_72                   |     1|
+|101   |        \regs[60].UREG_I   |Registre_1B_73                   |     1|
+|102   |        \regs[61].UREG_I   |Registre_1B_74                   |     1|
+|103   |        \regs[64].UREG_I   |Registre_1B_75                   |     1|
+|104   |        \regs[65].UREG_I   |Registre_1B_76                   |     1|
+|105   |        \regs[66].UREG_I   |Registre_1B_77                   |     1|
+|106   |        \regs[67].UREG_I   |Registre_1B_78                   |     1|
+|107   |        \regs[68].UREG_I   |Registre_1B_79                   |     1|
+|108   |        \regs[69].UREG_I   |Registre_1B_80                   |     1|
+|109   |        \regs[6].UREG_I    |Registre_1B_81                   |     2|
+|110   |        \regs[70].UREG_I   |Registre_1B_82                   |     1|
+|111   |        \regs[71].UREG_I   |Registre_1B_83                   |     1|
+|112   |        \regs[72].UREG_I   |Registre_1B_84                   |     1|
+|113   |        \regs[73].UREG_I   |Registre_1B_85                   |     1|
+|114   |        \regs[74].UREG_I   |Registre_1B_86                   |     1|
+|115   |        \regs[75].UREG_I   |Registre_1B_87                   |     1|
+|116   |        \regs[76].UREG_I   |Registre_1B_88                   |     1|
+|117   |        \regs[77].UREG_I   |Registre_1B_89                   |     2|
+|118   |        \regs[7].UREG_I    |Registre_1B_90                   |     1|
+|119   |        \regs[80].UREG_I   |Registre_1B_91                   |     2|
+|120   |        \regs[81].UREG_I   |Registre_1B_92                   |     1|
+|121   |        \regs[82].UREG_I   |Registre_1B_93                   |     2|
+|122   |        \regs[83].UREG_I   |Registre_1B_94                   |     1|
+|123   |        \regs[84].UREG_I   |Registre_1B_95                   |     1|
+|124   |        \regs[85].UREG_I   |Registre_1B_96                   |     1|
+|125   |        \regs[86].UREG_I   |Registre_1B_97                   |     1|
+|126   |        \regs[87].UREG_I   |Registre_1B_98                   |     1|
+|127   |        \regs[88].UREG_I   |Registre_1B_99                   |     1|
+|128   |        \regs[89].UREG_I   |Registre_1B_100                  |     1|
+|129   |        \regs[8].UREG_I    |Registre_1B_101                  |     1|
+|130   |        \regs[90].UREG_I   |Registre_1B_102                  |     1|
+|131   |        \regs[91].UREG_I   |Registre_1B_103                  |     1|
+|132   |        \regs[92].UREG_I   |Registre_1B_104                  |     1|
+|133   |        \regs[93].UREG_I   |Registre_1B_105                  |     2|
+|134   |        \regs[97].UREG_I   |Registre_1B_106                  |     1|
+|135   |        \regs[98].UREG_I   |Registre_1B_107                  |     1|
+|136   |        \regs[99].UREG_I   |Registre_1B_108                  |     1|
+|137   |        \regs[9].UREG_I    |Registre_1B_109                  |     1|
+|138   |    u_pixel_counter        |Pixel_counter                    |  1919|
++------+---------------------------+---------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:29 ; elapsed = 00:00:32 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:34 ; elapsed = 00:00:37 . Memory (MB): peak = 985.551 ; gain = 685.492
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 8 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1001.578 ; gain = 348.316
-Synthesis Optimization Complete : Time (s): cpu = 00:00:30 ; elapsed = 00:00:32 . Memory (MB): peak = 1001.578 ; gain = 701.398
+Synthesis finished with 0 errors, 0 critical warnings and 4 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:27 ; elapsed = 00:00:32 . Memory (MB): peak = 985.551 ; gain = 334.648
+Synthesis Optimization Complete : Time (s): cpu = 00:00:34 ; elapsed = 00:00:38 . Memory (MB): peak = 985.551 ; gain = 685.492
 INFO: [Project 1-571] Translating synthesized netlist
-INFO: [Netlist 29-17] Analyzing 609 Unisim elements for replacement
+INFO: [Netlist 29-17] Analyzing 664 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
@@ -1051,14 +1588,14 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
 INFO: [Common 17-83] Releasing license: Synthesis
-244 Infos, 10 Warnings, 0 Critical Warnings and 0 Errors encountered.
+247 Infos, 7 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:31 ; elapsed = 00:00:34 . Memory (MB): peak = 1001.578 ; gain = 714.527
+synth_design: Time (s): cpu = 00:00:36 ; elapsed = 00:00:40 . Memory (MB): peak = 985.551 ; gain = 698.516
 WARNING: [Constraints 18-5210] No constraint will be written out.
 INFO: [Common 17-1381] The checkpoint 'C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/HDMI_bd_top_level_0_0_synth_1/HDMI_bd_top_level_0_0.dcp' has been generated.
-INFO: [Coretcl 2-1174] Renamed 124 cell refs.
+INFO: [Coretcl 2-1174] Renamed 137 cell refs.
 WARNING: [Constraints 18-5210] No constraint will be written out.
 INFO: [Common 17-1381] The checkpoint 'C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/HDMI_bd_top_level_0_0_synth_1/HDMI_bd_top_level_0_0.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file HDMI_bd_top_level_0_0_utilization_synth.rpt -pb HDMI_bd_top_level_0_0_utilization_synth.pb
-report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.025 . Memory (MB): peak = 1001.578 ; gain = 0.000
-INFO: [Common 17-206] Exiting Vivado at Mon Nov 30 13:26:02 2026...
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 985.551 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Mon Nov 30 14:56:45 2026...

@@ -1,7 +1,7 @@
 --Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
---Date        : Mon Nov 30 12:28:55 2026
+--Date        : Mon Nov 30 14:27:41 2026
 --Host        : pcetu-197 running 64-bit major release  (build 9200)
 --Command     : generate_target HDMI_bd.bd
 --Design      : HDMI_bd
@@ -40,7 +40,7 @@ entity HDMI_bd is
     sw3 : in STD_LOGIC
   );
   attribute CORE_GENERATION_INFO : string;
-  attribute CORE_GENERATION_INFO of HDMI_bd : entity is "HDMI_bd,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=HDMI_bd,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=8,numReposBlks=8,numNonXlnxBlks=2,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,da_board_cnt=1,synth_mode=OOC_per_IP}";
+  attribute CORE_GENERATION_INFO of HDMI_bd : entity is "HDMI_bd,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=HDMI_bd,x_ipVersion=1.00.a,x_ipLanguage=VHDL,numBlks=7,numReposBlks=7,numNonXlnxBlks=2,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=2,numPkgbdBlks=0,bdsource=USER,da_board_cnt=1,synth_mode=OOC_per_IP}";
   attribute HW_HANDOFF : string;
   attribute HW_HANDOFF of HDMI_bd : entity is "HDMI_bd.hwdef";
 end HDMI_bd;
@@ -118,13 +118,6 @@ architecture STRUCTURE of HDMI_bd is
     douta : out STD_LOGIC_VECTOR ( 23 downto 0 )
   );
   end component HDMI_bd_blk_mem_gen_0_0;
-  component HDMI_bd_xlconcat_0_1 is
-  port (
-    In0 : in STD_LOGIC_VECTOR ( 0 to 0 );
-    In1 : in STD_LOGIC_VECTOR ( 0 to 0 );
-    dout : out STD_LOGIC_VECTOR ( 1 downto 0 )
-  );
-  end component HDMI_bd_xlconcat_0_1;
   component HDMI_bd_top_level_0_0 is
   port (
     pixel_clk : in STD_LOGIC;
@@ -137,7 +130,6 @@ architecture STRUCTURE of HDMI_bd is
     rgb_out : out STD_LOGIC_VECTOR ( 23 downto 0 );
     run : in STD_LOGIC;
     quit : in STD_LOGIC;
-    diff : in STD_LOGIC_VECTOR ( 1 downto 0 );
     debug_detection : in STD_LOGIC;
     debug_compose : in STD_LOGIC
   );
@@ -175,7 +167,6 @@ architecture STRUCTURE of HDMI_bd is
   signal sw0_1 : STD_LOGIC;
   signal sw1_1 : STD_LOGIC;
   signal top_level_0_rgb_out : STD_LOGIC_VECTOR ( 23 downto 0 );
-  signal xlconcat_0_dout : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal xlconstant_0_dout : STD_LOGIC_VECTOR ( 0 to 0 );
   signal NLW_clk_wiz_locked_UNCONNECTED : STD_LOGIC;
   signal NLW_dvi2rgb_aPixelClkLckd_UNCONNECTED : STD_LOGIC;
@@ -292,22 +283,15 @@ top_level_0: component HDMI_bd_top_level_0_0
       clk => clk_wiz_1_clk_out1,
       debug_compose => sw1_1,
       debug_detection => sw0_1,
-      diff(1 downto 0) => xlconcat_0_dout(1 downto 0),
       hsync => miroir_0_HSync_out,
       pixel_clk => dvi2rgb_PixelClk,
-      quit => btn0_1,
+      quit => btn1_1,
       reset => reset_1,
       rgb_in(23 downto 0) => blk_mem_gen_0_douta(23 downto 0),
       rgb_out(23 downto 0) => top_level_0_rgb_out(23 downto 0),
-      run => btn1_1,
+      run => btn0_1,
       vde => miroir_0_VDE_out,
       vsync => miroir_0_VSync_out
-    );
-xlconcat_0: component HDMI_bd_xlconcat_0_1
-     port map (
-      In0(0) => sw0_1,
-      In1(0) => sw1_1,
-      dout(1 downto 0) => xlconcat_0_dout(1 downto 0)
     );
 xlconstant: component HDMI_bd_xlconstant_0_0
      port map (

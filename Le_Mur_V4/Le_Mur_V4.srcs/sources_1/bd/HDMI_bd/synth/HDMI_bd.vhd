@@ -1,7 +1,7 @@
 --Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
---Date        : Mon Nov 30 13:25:18 2026
+--Date        : Mon Nov 30 14:55:55 2026
 --Host        : pcetu-197 running 64-bit major release  (build 9200)
 --Command     : generate_target HDMI_bd.bd
 --Design      : HDMI_bd
@@ -285,11 +285,11 @@ top_level_0: component HDMI_bd_top_level_0_0
       debug_detection => sw0_1,
       hsync => miroir_0_HSync_out,
       pixel_clk => dvi2rgb_PixelClk,
-      quit => btn0_1,
+      quit => btn1_1,
       reset => reset_1,
       rgb_in(23 downto 0) => blk_mem_gen_0_douta(23 downto 0),
       rgb_out(23 downto 0) => top_level_0_rgb_out(23 downto 0),
-      run => btn1_1,
+      run => btn0_1,
       vde => miroir_0_VDE_out,
       vsync => miroir_0_VSync_out
     );

@@ -48,14 +48,6 @@
 -endlib
 -makelib xcelium_lib/xil_defaultlib \
   "../../../bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/sim/HDMI_bd_top_level_0_0.vhd" \
--endlib
--makelib xcelium_lib/xlconcat_v2_1_1 \
-  "../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/2f66/hdl/xlconcat_v2_1_vl_rfs.v" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
-  "../../../bd/HDMI_bd/ip/HDMI_bd_xlconcat_0_1/sim/HDMI_bd_xlconcat_0_1.v" \
--endlib
--makelib xcelium_lib/xil_defaultlib \
   "../../../bd/HDMI_bd/sim/HDMI_bd.vhd" \
 -endlib
 -makelib xcelium_lib/xil_defaultlib \

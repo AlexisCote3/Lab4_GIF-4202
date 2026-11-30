@@ -5,13 +5,11 @@ vlib questa_lib/msim/xil_defaultlib
 vlib questa_lib/msim/xpm
 vlib questa_lib/msim/xlconstant_v1_1_5
 vlib questa_lib/msim/blk_mem_gen_v8_4_1
-vlib questa_lib/msim/xlconcat_v2_1_1
 
 vmap xil_defaultlib questa_lib/msim/xil_defaultlib
 vmap xpm questa_lib/msim/xpm
 vmap xlconstant_v1_1_5 questa_lib/msim/xlconstant_v1_1_5
 vmap blk_mem_gen_v8_4_1 questa_lib/msim/blk_mem_gen_v8_4_1
-vmap xlconcat_v2_1_1 questa_lib/msim/xlconcat_v2_1_1
 
 vlog -work xil_defaultlib -64 -sv "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/b65a" "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/b65a" \
 "C:/Programs/Xilinx/Vivado/2018.2/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv" \
@@ -63,14 +61,6 @@ vlog -work xil_defaultlib -64 "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/H
 
 vcom -work xil_defaultlib -64 -93 \
 "../../../bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/sim/HDMI_bd_top_level_0_0.vhd" \
-
-vlog -work xlconcat_v2_1_1 -64 "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/b65a" "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/b65a" \
-"../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/2f66/hdl/xlconcat_v2_1_vl_rfs.v" \
-
-vlog -work xil_defaultlib -64 "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/b65a" "+incdir+../../../../Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ipshared/b65a" \
-"../../../bd/HDMI_bd/ip/HDMI_bd_xlconcat_0_1/sim/HDMI_bd_xlconcat_0_1.v" \
-
-vcom -work xil_defaultlib -64 -93 \
 "../../../bd/HDMI_bd/sim/HDMI_bd.vhd" \
 
 vlog -work xil_defaultlib \
