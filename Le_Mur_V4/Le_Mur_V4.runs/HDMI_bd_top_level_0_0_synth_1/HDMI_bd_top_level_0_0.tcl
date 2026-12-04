@@ -45,6 +45,7 @@ read_vhdl -library xil_defaultlib {
   C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/compositeur.vhd
   C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/detection_joueur.vhd
   C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/game_state.vhd
+  C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/pulse.vhd
   C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/rdc_load_Nbits.vhd
   C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/score.vhd
   C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/new/sec_counter.vhd

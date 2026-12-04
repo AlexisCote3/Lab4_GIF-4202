@@ -130,8 +130,6 @@ begin
     -- 4. REDUCTION FINALE
     --------------------------------------------------
  
-    is_mur <= '1' when
-        row_hit /= (row_hit'range => '0')
-        else '0';
+    is_mur <= '1' when row_hit /= (row_hit'range => '0') else '0';
  
 end Behavioral;

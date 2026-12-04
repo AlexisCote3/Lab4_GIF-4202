@@ -1,7 +1,7 @@
 --Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
---Date        : Mon Nov 30 14:55:55 2026
+--Date        : Fri Dec  4 15:14:13 2026
 --Host        : pcetu-197 running 64-bit major release  (build 9200)
 --Command     : generate_target HDMI_bd_wrapper.bd
 --Design      : HDMI_bd_wrapper
@@ -61,9 +61,9 @@ architecture STRUCTURE of HDMI_bd_wrapper is
     hdmi_in_hpd : out STD_LOGIC_VECTOR ( 0 to 0 );
     reset : in STD_LOGIC;
     CLK : in STD_LOGIC;
-    btn0 : in STD_LOGIC;
     sw0 : in STD_LOGIC;
     sw1 : in STD_LOGIC;
+    btn0 : in STD_LOGIC;
     btn1 : in STD_LOGIC
   );
   end component HDMI_bd;

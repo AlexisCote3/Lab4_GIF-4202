@@ -168,12 +168,6 @@
           </spirit:wire>
         </spirit:port>
         <spirit:port>
-          <spirit:name>btn0</spirit:name>
-          <spirit:wire>
-            <spirit:direction>in</spirit:direction>
-          </spirit:wire>
-        </spirit:port>
-        <spirit:port>
           <spirit:name>sw0</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
@@ -181,6 +175,12 @@
         </spirit:port>
         <spirit:port>
           <spirit:name>sw1</spirit:name>
+          <spirit:wire>
+            <spirit:direction>in</spirit:direction>
+          </spirit:wire>
+        </spirit:port>
+        <spirit:port>
+          <spirit:name>btn0</spirit:name>
           <spirit:wire>
             <spirit:direction>in</spirit:direction>
           </spirit:wire>
@@ -312,18 +312,12 @@
         <spirit:internalPortReference spirit:componentRef="clk_wiz" spirit:portRef="clk_in1"/>
       </spirit:adHocConnection>
       <spirit:adHocConnection>
-        <spirit:name>clk_wiz_1_clk_out1</spirit:name>
-        <spirit:internalPortReference spirit:componentRef="clk_wiz" spirit:portRef="clk_out1"/>
-        <spirit:internalPortReference spirit:componentRef="dvi2rgb" spirit:portRef="RefClk"/>
-        <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="clk"/>
-      </spirit:adHocConnection>
-      <spirit:adHocConnection>
         <spirit:name>dvi2rgb_PixelClk</spirit:name>
         <spirit:internalPortReference spirit:componentRef="dvi2rgb" spirit:portRef="PixelClk"/>
         <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="PixelClk"/>
         <spirit:internalPortReference spirit:componentRef="miroir_0" spirit:portRef="PixelClk"/>
         <spirit:internalPortReference spirit:componentRef="blk_mem_gen_0" spirit:portRef="clka"/>
-        <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="pixel_clk"/>
+        <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="clk"/>
       </spirit:adHocConnection>
       <spirit:adHocConnection>
         <spirit:name>miroir_0_VSync_out</spirit:name>
@@ -402,6 +396,11 @@
         <spirit:name>btn1_1</spirit:name>
         <spirit:externalPortReference spirit:portRef="btn1"/>
         <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="quit"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>clk_wiz_clk_out1</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="clk_wiz" spirit:portRef="clk_out1"/>
+        <spirit:internalPortReference spirit:componentRef="dvi2rgb" spirit:portRef="RefClk"/>
       </spirit:adHocConnection>
     </spirit:adHocConnections>
     <spirit:hierConnections>

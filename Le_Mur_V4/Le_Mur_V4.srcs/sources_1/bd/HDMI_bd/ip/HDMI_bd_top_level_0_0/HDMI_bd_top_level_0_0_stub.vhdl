@@ -1,7 +1,7 @@
 -- Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
--- Date        : Mon Nov 30 14:56:44 2026
+-- Date        : Fri Dec  4 15:08:47 2026
 -- Host        : pcetu-197 running 64-bit major release  (build 9200)
 -- Command     : write_vhdl -force -mode synth_stub
 --               C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0_stub.vhdl
@@ -14,7 +14,6 @@ use IEEE.STD_LOGIC_1164.ALL;
 
 entity HDMI_bd_top_level_0_0 is
   Port ( 
-    pixel_clk : in STD_LOGIC;
     clk : in STD_LOGIC;
     reset : in STD_LOGIC;
     rgb_in : in STD_LOGIC_VECTOR ( 23 downto 0 );
@@ -34,7 +33,7 @@ architecture stub of HDMI_bd_top_level_0_0 is
 attribute syn_black_box : boolean;
 attribute black_box_pad_pin : string;
 attribute syn_black_box of stub : architecture is true;
-attribute black_box_pad_pin of stub : architecture is "pixel_clk,clk,reset,rgb_in[23:0],vsync,vde,hsync,rgb_out[23:0],run,quit,debug_detection,debug_compose";
+attribute black_box_pad_pin of stub : architecture is "clk,reset,rgb_in[23:0],vsync,vde,hsync,rgb_out[23:0],run,quit,debug_detection,debug_compose";
 attribute x_core_info : string;
 attribute x_core_info of stub : architecture is "top_level,Vivado 2018.2.1";
 begin

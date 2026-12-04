@@ -4,6 +4,8 @@
 ## - uncomment the lines corresponding to used pins
 ## - rename the used ports (in each line, after get_ports) according to the top level signal names in the project
 
+create_clock -period 13.468 -name hdmi_in_clk_p [get_ports hdmi_in_clk_p]
+
 ##Clock signal
 set_property -dict {PACKAGE_PIN K17 IOSTANDARD LVCMOS33} [get_ports CLK]
 ## reset signal

@@ -16,10 +16,9 @@ entity top_level is
         RED_MIN   : natural := 150;
         GREEN_MAX : natural := 100;
         BLUE_MAX  : natural := 100;
-        CLK_FREQ_HZ : positive := 200000000 
+        CLK_FREQ_HZ : positive := 100000000 
     );
-    Port ( pixel_clk : in STD_LOGIC;
-           clk : in STD_LOGIC;
+    Port ( clk : in STD_LOGIC;
            reset : in STD_LOGIC;
            rgb_in : in STD_LOGIC_VECTOR (23 downto 0);
            vsync : in STD_LOGIC;
@@ -79,9 +78,9 @@ component FSM is
            new_round     : out STD_LOGIC;
            mode_ui       : out STD_LOGIC_VECTOR (2 downto 0);
            sec           : out STD_LOGIC_VECTOR (3 downto 0);
+           decompte_ui   : out STD_LOGIC_VECTOR (3 downto 0);
            score_courant : out STD_LOGIC_VECTOR (3 downto 0);
            record_perso  : out STD_LOGIC_VECTOR (3 downto 0);
-           decompte_ui   : out STD_LOGIC_VECTOR (3 downto 0);
            flash_on      : out STD_LOGIC);
 end component;
 
@@ -201,60 +200,16 @@ end component;
     attribute ASYNC_REG : string;
     attribute ASYNC_REG of btn_meta, btn_sync : signal is "TRUE";
 
-    signal decompte_ui : std_logic_vector(3 downto 0);
     signal flash_on : std_logic;
-    signal q_pass_meta, q_pass_sync : std_logic := '0';
     signal mode_ui         : std_logic_vector(2 downto 0);
     signal sec             : std_logic_vector(3 downto 0);
     signal score_courant   : std_logic_vector(3 downto 0);
     signal score_dernier   : std_logic_vector(3 downto 0);
+    signal decompte_ui    : std_logic_vector(3 downto 0);
     signal record_perso    : std_logic_vector(3 downto 0);
+    
 
 begin
-
-    -- run = bouton 0 physique; quit = bouton 1 physique.
-    process(clk)
-    begin
-        if rising_edge(clk) then
-            if reset = '1' then
-                btn_meta <= "00";
-                btn_sync <= "00";
-                btn_stable <= "00";
-                btn_prev <= "00";
-                debounce_count <= (others => 0);
-            else
-                btn_meta <= quit & run;
-                btn_sync <= btn_meta;
-                btn_prev <= btn_stable;
-                for i in 0 to 1 loop
-                    if btn_sync(i) = btn_stable(i) then
-                        debounce_count(i) <= 0;
-                    elsif debounce_count(i) = DEBOUNCE_CYCLES-1 then
-                        btn_stable(i) <= btn_sync(i);
-                        debounce_count(i) <= 0;
-                    else
-                        debounce_count(i) <= debounce_count(i) + 1;
-                    end if;
-                end loop;
-            end if;
-        end if;
-    end process;
-
-    btn_pulse <= btn_stable and not btn_prev;
-
-    -- Synchronisation du resultat DSP vers clk (signal stable par image).
-    process(clk)
-    begin
-        if rising_edge(clk) then
-            if reset = '1' then
-                q_pass_meta <= '0';
-                q_pass_sync <= '0';
-            else
-                q_pass_meta <= q_pass;
-                q_pass_sync <= q_pass_meta;
-            end if;
-        end if;
-    end process;
 
     -- Conserver le dernier score meme au lancement de la partie suivante.
     process(clk)
@@ -270,7 +225,7 @@ begin
 
     u_pixel_counter : Pixel_counter
         port map (
-            clk_pixel => pixel_clk,
+            clk_pixel => clk,
             vsync     => vsync,
             vde       => vde,
             pixel_x   => pixel_x,
@@ -324,7 +279,7 @@ begin
             COUNT_BITS           => COUNT_BITS
         )
         port map (
-            clk_pixel        => pixel_clk,
+            clk_pixel        => clk,
             reset            => reset,
             vde              => vde,
             vsync            => vsync,
@@ -339,9 +294,9 @@ begin
         );
 
     -- Diagnostic de la derniere image complete; arrondi collision vers le haut.
-    process(pixel_clk)
+    process(clk)
     begin
-        if rising_edge(pixel_clk) then
+        if rising_edge(clk) then
             if reset = '1' then
                 pct_busy <= '0'; dbg_ready <= '0';
                 dbg_pass <= '0'; dbg_present <= '0';
@@ -382,16 +337,16 @@ begin
         port map (
             clk           => clk,
             reset         => reset,
-            run           => btn_pulse(0),
-            quit          => btn_pulse(1),
-            q_pass        => q_pass_sync,
+            run           => run,
+            quit          => quit,
+            q_pass        => q_pass,
             new_round     => new_round,
             mode_ui       => mode_ui,
             sec           => sec,
             score_courant => score_courant,
             record_perso  => record_perso,
-            decompte_ui   => decompte_ui,
-            flash_on      => flash_on
+            flash_on      => flash_on,
+            decompte_ui   => decompte_ui
         );
 
     u_compositeur : compositeur
@@ -402,7 +357,7 @@ begin
             DEBUG_JOUEUR        => DEBUG_JOUEUR
         )
         port map (
-            pixel_clk        => pixel_clk,
+            pixel_clk        => clk,
             reset            => reset,
             rgb_in           => rgb_in,
             de_in            => vde,

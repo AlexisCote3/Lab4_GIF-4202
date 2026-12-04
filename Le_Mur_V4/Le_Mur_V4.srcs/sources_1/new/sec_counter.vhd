@@ -8,10 +8,13 @@ entity sec_counter is
            reset      : in  STD_LOGIC;
            enable     : in  STD_LOGIC;
            time_limit : in  STD_LOGIC_VECTOR (3 downto 0);
-           sec        : out STD_LOGIC_VECTOR (3 downto 0));
+           sec        : out STD_LOGIC_VECTOR (3 downto 0);
+           flash_on   : out STD_LOGIC);
 end sec_counter;
 
 architecture Behavioral of sec_counter is
+
+    constant HALF_SEC : integer := CLK_FREQ_HZ / 2; -- 0.5 s
 
     signal clk_reg : integer range 0 to CLK_FREQ_HZ - 1 := 0;
     signal sec_reg : unsigned(3 downto 0) := (others => '0');
@@ -36,5 +39,8 @@ begin
 end process;
 
 sec <= std_logic_vector(sec_reg);
+
+-- 1 pendant [0; 0.5s[, 0 pendant [0.5s; 1s[
+flash_on <= '1' when (enable = '1' and sec_reg /= 0) and (clk_reg < HALF_SEC) else '0';
 
 end Behavioral;

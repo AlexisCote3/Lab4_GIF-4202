@@ -1,7 +1,7 @@
 --Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------
 --Tool Version: Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
---Date        : Mon Nov 30 14:55:55 2026
+--Date        : Fri Dec  4 15:14:13 2026
 --Host        : pcetu-197 running 64-bit major release  (build 9200)
 --Command     : generate_target HDMI_bd.bd
 --Design      : HDMI_bd
@@ -120,7 +120,6 @@ architecture STRUCTURE of HDMI_bd is
   end component HDMI_bd_blk_mem_gen_0_0;
   component HDMI_bd_top_level_0_0 is
   port (
-    pixel_clk : in STD_LOGIC;
     clk : in STD_LOGIC;
     reset : in STD_LOGIC;
     rgb_in : in STD_LOGIC_VECTOR ( 23 downto 0 );
@@ -138,7 +137,7 @@ architecture STRUCTURE of HDMI_bd is
   signal blk_mem_gen_0_douta : STD_LOGIC_VECTOR ( 23 downto 0 );
   signal btn0_1 : STD_LOGIC;
   signal btn1_1 : STD_LOGIC;
-  signal clk_wiz_1_clk_out1 : STD_LOGIC;
+  signal clk_wiz_clk_out1 : STD_LOGIC;
   signal dvi2rgb_1_DDC_SCL_I : STD_LOGIC;
   signal dvi2rgb_1_DDC_SCL_O : STD_LOGIC;
   signal dvi2rgb_1_DDC_SCL_T : STD_LOGIC;
@@ -227,14 +226,14 @@ blk_mem_gen_0: component HDMI_bd_blk_mem_gen_0_0
 clk_wiz: component HDMI_bd_clk_wiz_0_1
      port map (
       clk_in1 => CLK_1,
-      clk_out1 => clk_wiz_1_clk_out1,
+      clk_out1 => clk_wiz_clk_out1,
       locked => NLW_clk_wiz_locked_UNCONNECTED,
       reset => reset_1
     );
 dvi2rgb: component HDMI_bd_dvi2rgb_1_0
      port map (
       PixelClk => dvi2rgb_PixelClk,
-      RefClk => clk_wiz_1_clk_out1,
+      RefClk => clk_wiz_clk_out1,
       SCL_I => dvi2rgb_1_DDC_SCL_I,
       SCL_O => dvi2rgb_1_DDC_SCL_O,
       SCL_T => dvi2rgb_1_DDC_SCL_T,
@@ -280,11 +279,10 @@ rgb2dvi: component HDMI_bd_rgb2dvi_1_0
     );
 top_level_0: component HDMI_bd_top_level_0_0
      port map (
-      clk => clk_wiz_1_clk_out1,
+      clk => dvi2rgb_PixelClk,
       debug_compose => sw1_1,
       debug_detection => sw0_1,
       hsync => miroir_0_HSync_out,
-      pixel_clk => dvi2rgb_PixelClk,
       quit => btn1_1,
       reset => reset_1,
       rgb_in(23 downto 0) => blk_mem_gen_0_douta(23 downto 0),
