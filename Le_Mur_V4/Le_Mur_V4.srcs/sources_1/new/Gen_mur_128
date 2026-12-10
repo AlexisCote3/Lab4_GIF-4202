@@ -51,6 +51,8 @@ architecture Behavioral of Generateur_mur is
     -- Wall signals
     ---------------------------------------------------
     signal mur_in : STD_LOGIC_VECTOR(WallSize-1 downto 0);
+    signal forme : STD_LOGIC_VECTOR(WallSize-1 downto 0);
+    signal decalage : integer range 0 to 2;
 
     ---------------------------------------------------
     -- SHAPE 1: STAR
@@ -291,117 +293,39 @@ begin
     ---------------------------------------------------
     -- SHAPE SELECTION AND HORIZONTAL SHIFT
     ---------------------------------------------------
-    process(random_out)
+    with random_out(3 downto 0) select
+        forme <=
+            shape_star when "0000",
+            shape_cross when "0001",
+            shape_box when "0010",
+            shape_twintowers when "0011",
+            shape_w when "0100",
+            shape_bar when "0101",
+            shape_O when "0110",
+            shape_L when "0111",
+            shape_pi when "1000",
+            shape_lambda when "1001",
+            shape_X when "1010",
+            shape_arrow when "1011",
+            shape_heart when "1100",
+            shape_lightning when "1101",
+            shape_hourglass when "1110",
+            shape_robot when "1111",
+            shape_star when others;
 
-        variable forme : STD_LOGIC_VECTOR(WallSize-1 downto 0);
-        variable decalage : integer range 0 to 2;
+    -- Keep the horizontal bar at its original position.
+    decalage <= 0 when random_out(3 downto 0) = "0101" or random_out(5 downto 4) = "00" else
+                1 when random_out(5 downto 4) = "01" else
+                2;
 
-    begin
-
-        ---------------------------------------------------
-        -- Select one of sixteen shapes
-        ---------------------------------------------------
-        case random_out(3 downto 0) is
-
-            when "0000" =>
-                forme := shape_star;
-
-            when "0001" =>
-                forme := shape_cross;
-
-            when "0010" =>
-                forme := shape_box;
-
-            when "0011" =>
-                forme := shape_twintowers;
-
-            when "0100" =>
-                forme := shape_w;
-
-            when "0101" =>
-                forme := shape_bar;
-
-            when "0110" =>
-                forme := shape_O;
-
-            when "0111" =>
-                forme := shape_L;
-
-            when "1000" =>
-                forme := shape_pi;
-
-            when "1001" =>
-                forme := shape_lambda;
-
-            when "1010" =>
-                forme := shape_X;
-
-            when "1011" =>
-                forme := shape_arrow;
-
-            when "1100" =>
-                forme := shape_heart;
-
-            when "1101" =>
-                forme := shape_lightning;
-
-            when "1110" =>
-                forme := shape_hourglass;
-
-            when "1111" =>
-                forme := shape_robot;
-
-            when others =>
-                forme := shape_star;
-
-        end case;
-
-        ---------------------------------------------------
-        -- Horizontal displacement: 0 to 2 columns
-        ---------------------------------------------------
-        case random_out(5 downto 4) is
-
-            when "00" =>
-                decalage := 0;
-
-            when "01" =>
-                decalage := 1;
-
-            when others =>
-                decalage := 2;
-
-        end case;
-
-        ---------------------------------------------------
-        -- Prevent horizontal bar from being cropped
-        ---------------------------------------------------
-        if random_out(3 downto 0) = "0101" then
-            decalage := 0;
-        end if;
-
-        ---------------------------------------------------
-        -- Shift each row independently
-        ---------------------------------------------------
-        for i in 0 to wall_height - 1 loop
-
-            mur_in(
-                (i+1)*wall_width-1 downto i*wall_width
-            ) <=
-                std_logic_vector(
-                    shift_right(
-                        unsigned(
-                            forme(
-                                (i+1)*wall_width-1
-                                downto i*wall_width
-                            )
-                        ),
-                        decalage
-                    )
-                );
-
-        end loop;
-
-    end process;
+    -- Shift each row independently.
+    gen_lignes : for i in 0 to wall_height - 1 generate
+        mur_in((i+1)*wall_width-1 downto i*wall_width) <=
+            std_logic_vector(shift_right(
+                unsigned(forme((i+1)*wall_width-1 downto i*wall_width)),
+                decalage
+            ));
+    end generate gen_lignes;
 
     ---------------------------------------------------
     -- WALL REGISTER

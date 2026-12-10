@@ -10,38 +10,38 @@
 
 source HDMI_bd_wrapper.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
-INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/repo'.
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/repo'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Programs/Xilinx/Vivado/2018.2/data/ip'.
 Command: link_design -top HDMI_bd_wrapper -part xc7z020clg400-1
 Design is defaulting to srcset: sources_1
 Design is defaulting to constrset: constrs_1
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_blk_mem_gen_0_0/HDMI_bd_blk_mem_gen_0_0.dcp' for cell 'HDMI_bd_i/blk_mem_gen_0'
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.dcp' for cell 'HDMI_bd_i/clk_wiz'
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/HDMI_bd_dvi2rgb_1_0.dcp' for cell 'HDMI_bd_i/dvi2rgb'
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_miroir_0_0/HDMI_bd_miroir_0_0.dcp' for cell 'HDMI_bd_i/miroir_0'
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/HDMI_bd_rgb2dvi_1_0.dcp' for cell 'HDMI_bd_i/rgb2dvi'
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0.dcp' for cell 'HDMI_bd_i/top_level_0'
-INFO: [Project 1-454] Reading design checkpoint 'c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_xlconstant_0_0/HDMI_bd_xlconstant_0_0.dcp' for cell 'HDMI_bd_i/xlconstant'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_blk_mem_gen_0_0/HDMI_bd_blk_mem_gen_0_0.dcp' for cell 'HDMI_bd_i/blk_mem_gen_0'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.dcp' for cell 'HDMI_bd_i/clk_wiz'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/HDMI_bd_dvi2rgb_1_0.dcp' for cell 'HDMI_bd_i/dvi2rgb'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_miroir_0_0/HDMI_bd_miroir_0_0.dcp' for cell 'HDMI_bd_i/miroir_0'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/HDMI_bd_rgb2dvi_1_0.dcp' for cell 'HDMI_bd_i/rgb2dvi'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0.dcp' for cell 'HDMI_bd_i/top_level_0'
+INFO: [Project 1-454] Reading design checkpoint 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_xlconstant_0_0/HDMI_bd_xlconstant_0_0.dcp' for cell 'HDMI_bd_i/xlconstant'
 INFO: [Netlist 29-17] Analyzing 744 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-479] Netlist was created with Vivado 2018.2.1
 INFO: [Device 21-403] Loading part xc7z020clg400-1
 INFO: [Project 1-570] Preparing netlist for logic optimization
-Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
-Finished Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
-Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/src/dvi2rgb.xdc] for cell 'HDMI_bd_i/dvi2rgb/U0'
-Finished Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/src/dvi2rgb.xdc] for cell 'HDMI_bd_i/dvi2rgb/U0'
-Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1_board.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
-Finished Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1_board.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
-Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
-INFO: [Timing 38-35] Done setting XDC timing constraints. [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc:57]
-INFO: [Timing 38-2] Deriving generated clocks [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc:57]
-get_clocks: Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1183.441 ; gain = 511.234
-Finished Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
-Parsing XDC File [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]
-Finished Parsing XDC File [C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]
-Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi_clocks.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
-Finished Parsing XDC File [c:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi_clocks.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
+Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
+Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
+Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/src/dvi2rgb.xdc] for cell 'HDMI_bd_i/dvi2rgb/U0'
+Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_dvi2rgb_1_0/src/dvi2rgb.xdc] for cell 'HDMI_bd_i/dvi2rgb/U0'
+Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1_board.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
+Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1_board.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
+Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
+INFO: [Timing 38-35] Done setting XDC timing constraints. [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc:57]
+INFO: [Timing 38-2] Deriving generated clocks [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc:57]
+get_clocks: Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 1185.594 ; gain = 511.453
+Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc] for cell 'HDMI_bd_i/clk_wiz/inst'
+Parsing XDC File [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]
+Finished Parsing XDC File [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]
+Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi_clocks.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
+Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi_clocks.xdc] for cell 'HDMI_bd_i/rgb2dvi/U0'
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 8 instances were transformed.
@@ -50,7 +50,7 @@ INFO: [Project 1-111] Unisim Transformation Summary:
 
 19 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
 link_design completed successfully
-link_design: Time (s): cpu = 00:00:10 ; elapsed = 00:00:13 . Memory (MB): peak = 1183.441 ; gain = 884.520
+link_design: Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1185.855 ; gain = 884.359
 Command: opt_design
 Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
@@ -61,14 +61,14 @@ INFO: [DRC 23-27] Running DRC with 2 threads
 INFO: [Project 1-461] DRC finished with 0 Errors
 INFO: [Project 1-462] Please refer to the DRC report (report_drc) for more information.
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.469 . Memory (MB): peak = 1183.441 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.809 . Memory (MB): peak = 1185.855 ; gain = 0.000
 
 Starting Cache Timing Information Task
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-2] Deriving generated clocks
 Ending Cache Timing Information Task | Checksum: a36abcf1
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.206 . Memory (MB): peak = 1196.789 ; gain = 13.348
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.260 . Memory (MB): peak = 1200.840 ; gain = 14.984
 
 Starting Logic Optimization Task
 
@@ -77,46 +77,46 @@ INFO: [Opt 31-138] Pushed 1 inverter(s) to 2 load pin(s).
 INFO: [Opt 31-49] Retargeted 0 cell(s).
 Phase 1 Retarget | Checksum: ebbcb03f
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.191 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.286 . Memory (MB): peak = 1200.840 ; gain = 0.000
 INFO: [Opt 31-389] Phase Retarget created 0 cells and removed 0 cells
 
 Phase 2 Constant propagation
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
 Phase 2 Constant propagation | Checksum: 15a4585d8
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.255 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.371 . Memory (MB): peak = 1200.840 ; gain = 0.000
 INFO: [Opt 31-389] Phase Constant propagation created 0 cells and removed 0 cells
 
 Phase 3 Sweep
 Phase 3 Sweep | Checksum: 17216f824
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.319 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.451 . Memory (MB): peak = 1200.840 ; gain = 0.000
 INFO: [Opt 31-389] Phase Sweep created 0 cells and removed 0 cells
 
 Phase 4 BUFG optimization
 Phase 4 BUFG optimization | Checksum: 17216f824
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.397 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.546 . Memory (MB): peak = 1200.840 ; gain = 0.000
 INFO: [Opt 31-662] Phase BUFG optimization created 0 cells of which 0 are BUFGs and removed 0 cells.
 
 Phase 5 Shift Register Optimization
 Phase 5 Shift Register Optimization | Checksum: 95131976
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.540 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.727 . Memory (MB): peak = 1200.840 ; gain = 0.000
 INFO: [Opt 31-389] Phase Shift Register Optimization created 0 cells and removed 0 cells
 
 Phase 6 Post Processing Netlist
 Phase 6 Post Processing Netlist | Checksum: 14f2fd28a
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.563 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.754 . Memory (MB): peak = 1200.840 ; gain = 0.000
 INFO: [Opt 31-389] Phase Post Processing Netlist created 0 cells and removed 0 cells
 
 Starting Connectivity Check Task
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1200.840 ; gain = 0.000
 Ending Logic Optimization Task | Checksum: 16faa097c
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.587 . Memory (MB): peak = 1196.789 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.784 . Memory (MB): peak = 1200.840 ; gain = 0.000
 
 Starting Power Optimization Task
 INFO: [Pwropt 34-132] Skipping clock gating for clocks with a period < 2.00 ns.
@@ -135,15 +135,15 @@ INFO: [Pwropt 34-201] Structural ODC has moved 0 WE to EN ports
 Number of BRAM Ports augmented: 0 newly gated: 0 Total Ports: 4
 Ending PowerOpt Patch Enables Task | Checksum: 16faa097c
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.017 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Ending Power Optimization Task | Checksum: 16faa097c
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 1418.301 ; gain = 221.512
+Time (s): cpu = 00:00:03 ; elapsed = 00:00:02 . Memory (MB): peak = 1421.949 ; gain = 221.109
 
 Starting Final Cleanup Task
 Ending Final Cleanup Task | Checksum: 16faa097c
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [Common 17-83] Releasing license: Implementation
 42 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
 opt_design completed successfully
@@ -152,12 +152,12 @@ Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 1418.301 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_opt.dcp' has been generated.
+Write XDEF Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1421.949 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_opt.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_drc -file HDMI_bd_wrapper_drc_opted.rpt -pb HDMI_bd_wrapper_drc_opted.pb -rpx HDMI_bd_wrapper_drc_opted.rpx
 Command: report_drc -file HDMI_bd_wrapper_drc_opted.rpt -pb HDMI_bd_wrapper_drc_opted.pb -rpx HDMI_bd_wrapper_drc_opted.rpx
 INFO: [DRC 23-27] Running DRC with 2 threads
-INFO: [Coretcl 2-168] The results of DRC are in file C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_drc_opted.rpt.
+INFO: [Coretcl 2-168] The results of DRC are in file C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_drc_opted.rpt.
 report_drc completed successfully
 Command: place_design
 Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
@@ -176,45 +176,45 @@ INFO: [Place 30-611] Multithreading enabled for place_design using a maximum of 
 Phase 1 Placer Initialization
 
 Phase 1.1 Placer Initialization Netlist Sorting
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Phase 1.1 Placer Initialization Netlist Sorting | Checksum: 1308219e0
 
-Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.013 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 Phase 1.2 IO Placement/ Clock Placement/ Build Placer Device | Checksum: 7873ec9f
 
-Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 1.3 Build Placer Netlist Model
 Phase 1.3 Build Placer Netlist Model | Checksum: 8d240a88
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 1.4 Constrain Clocks/Macros
 Phase 1.4 Constrain Clocks/Macros | Checksum: 8d240a88
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Phase 1 Placer Initialization | Checksum: 8d240a88
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 2 Global Placement
 
 Phase 2.1 Floorplanning
 Phase 2.1 Floorplanning | Checksum: 145afd340
 
-Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 2.2 Physical Synthesis In Placer
 INFO: [Physopt 32-65] No nets found for high-fanout optimization.
 INFO: [Physopt 32-232] Optimized 0 net. Created 0 new instance.
 INFO: [Physopt 32-775] End 1 Pass. Optimized 0 net or cell. Created 0 new cell, deleted 0 existing cell and moved 0 existing cell
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Summary of Physical Synthesis Optimizations
 ============================================
@@ -230,65 +230,65 @@ Summary of Physical Synthesis Optimizations
 
 Phase 2.2 Physical Synthesis In Placer | Checksum: 1865f6161
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:08 ; elapsed = 00:00:06 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Phase 2 Global Placement | Checksum: 1cf46ce05
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3 Detail Placement
 
 Phase 3.1 Commit Multi Column Macros
 Phase 3.1 Commit Multi Column Macros | Checksum: 1cf46ce05
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.2 Commit Most Macros & LUTRAMs
 Phase 3.2 Commit Most Macros & LUTRAMs | Checksum: 139317e1b
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.3 Area Swap Optimization
 Phase 3.3 Area Swap Optimization | Checksum: 1d5abe773
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.4 Pipeline Register Optimization
 Phase 3.4 Pipeline Register Optimization | Checksum: 1aea0e77d
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.5 Timing Path Optimizer
 Phase 3.5 Timing Path Optimizer | Checksum: 1aea0e77d
 
-Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.6 Fast Optimization
 Phase 3.6 Fast Optimization | Checksum: 1fc04a72f
 
-Time (s): cpu = 00:00:08 ; elapsed = 00:00:07 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:10 ; elapsed = 00:00:08 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.7 Small Shape Detail Placement
 Phase 3.7 Small Shape Detail Placement | Checksum: f0a40808
 
-Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:09 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.8 Re-assign LUT pins
 Phase 3.8 Re-assign LUT pins | Checksum: ba8be0f8
 
-Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:09 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.9 Pipeline Register Optimization
 Phase 3.9 Pipeline Register Optimization | Checksum: ba8be0f8
 
-Time (s): cpu = 00:00:09 ; elapsed = 00:00:08 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:11 ; elapsed = 00:00:09 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 3.10 Fast Optimization
 Phase 3.10 Fast Optimization | Checksum: 1b90d069b
 
-Time (s): cpu = 00:00:10 ; elapsed = 00:00:09 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Phase 3 Detail Placement | Checksum: 1b90d069b
 
-Time (s): cpu = 00:00:10 ; elapsed = 00:00:09 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 4 Post Placement Optimization and Clean-Up
 
@@ -302,52 +302,52 @@ Phase 4.1.1.1 BUFG Insertion
 INFO: [Place 46-31] BUFG insertion identified 0 candidate nets, 0 success, 0 skipped for placement/routing, 0 skipped for timing, 0 skipped for netlist change reason.
 Phase 4.1.1.1 BUFG Insertion | Checksum: 1c8162115
 
-Time (s): cpu = 00:00:11 ; elapsed = 00:00:10 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:13 ; elapsed = 00:00:12 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [Place 30-746] Post Placement Timing Summary WNS=-0.708. For the most accurate timing information please run report_timing.
 Phase 4.1.1 Post Placement Optimization | Checksum: 188450842
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Phase 4.1 Post Commit Optimization | Checksum: 188450842
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 4.2 Post Placement Cleanup
 Phase 4.2 Post Placement Cleanup | Checksum: 188450842
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 4.3 Placer Reporting
 Phase 4.3 Placer Reporting | Checksum: 188450842
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 4.4 Final Placement Cleanup
 Phase 4.4 Final Placement Cleanup | Checksum: 1207c5874
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Phase 4 Post Placement Optimization and Clean-Up | Checksum: 1207c5874
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Ending Placer Task | Checksum: 11e042b84
 
-Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:21 ; elapsed = 00:00:20 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [Common 17-83] Releasing license: Implementation
 65 Infos, 0 Warnings, 0 Critical Warnings and 0 Errors encountered.
 place_design completed successfully
-place_design: Time (s): cpu = 00:00:19 ; elapsed = 00:00:18 . Memory (MB): peak = 1418.301 ; gain = 0.000
+place_design: Time (s): cpu = 00:00:23 ; elapsed = 00:00:21 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [Timing 38-480] Writing timing data to binary archive.
 Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.226 . Memory (MB): peak = 1418.301 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_placed.dcp' has been generated.
+Write XDEF Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.393 . Memory (MB): peak = 1421.949 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_placed.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_io -file HDMI_bd_wrapper_io_placed.rpt
-report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1418.301 ; gain = 0.000
+report_io: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.033 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [runtcl-4] Executing : report_utilization -file HDMI_bd_wrapper_utilization_placed.rpt -pb HDMI_bd_wrapper_utilization_placed.pb
-report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.038 . Memory (MB): peak = 1418.301 ; gain = 0.000
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.037 . Memory (MB): peak = 1421.949 ; gain = 0.000
 INFO: [runtcl-4] Executing : report_control_sets -verbose -file HDMI_bd_wrapper_control_sets_placed.rpt
-report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1418.301 ; gain = 0.000
+report_control_sets: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Command: route_design
 Attempting to get a license for feature 'Implementation' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Implementation' and/or device 'xc7z020'
@@ -364,7 +364,7 @@ Checksum: PlaceDB: f401a548 ConstDB: 0 ShapeSum: 2a02863c RouteDB: 0
 Phase 1 Build RT Design
 Phase 1 Build RT Design | Checksum: 9a8f60fa
 
-Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 1421.949 ; gain = 0.000
 Post Restoration Checksum: NetGraph: 72001541 NumContArr: 288f4bb9 Constraints: 0 Timing: 0
 
 Phase 2 Router Initialization
@@ -372,33 +372,33 @@ Phase 2 Router Initialization
 Phase 2.1 Create Timer
 Phase 2.1 Create Timer | Checksum: 9a8f60fa
 
-Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 2.2 Fix Topology Constraints
 Phase 2.2 Fix Topology Constraints | Checksum: 9a8f60fa
 
-Time (s): cpu = 00:00:12 ; elapsed = 00:00:11 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 1421.949 ; gain = 0.000
 
 Phase 2.3 Pre Route Cleanup
 Phase 2.3 Pre Route Cleanup | Checksum: 9a8f60fa
 
-Time (s): cpu = 00:00:13 ; elapsed = 00:00:11 . Memory (MB): peak = 1418.301 ; gain = 0.000
+Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 1421.949 ; gain = 0.000
  Number of Nodes with overlaps = 0
 
 Phase 2.4 Update Timing
 Phase 2.4 Update Timing | Checksum: 1a6764283
 
-Time (s): cpu = 00:00:13 ; elapsed = 00:00:12 . Memory (MB): peak = 1423.566 ; gain = 5.266
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:14 . Memory (MB): peak = 1423.629 ; gain = 1.680
 INFO: [Route 35-416] Intermediate Timing Summary | WNS=-0.440 | TNS=-6.040 | WHS=-0.809 | THS=-44.086|
 
 Phase 2 Router Initialization | Checksum: 1d3e54f09
 
-Time (s): cpu = 00:00:14 ; elapsed = 00:00:12 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:17 ; elapsed = 00:00:14 . Memory (MB): peak = 1435.824 ; gain = 13.875
 
 Phase 3 Initial Routing
 Phase 3 Initial Routing | Checksum: 23963db12
 
-Time (s): cpu = 00:00:15 ; elapsed = 00:00:13 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:18 ; elapsed = 00:00:14 . Memory (MB): peak = 1435.824 ; gain = 13.875
 
 Phase 4 Rip-up And Reroute
 
@@ -416,7 +416,7 @@ INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.409 | TNS=-28.227| WHS
 
 Phase 4.1 Global Iteration 0 | Checksum: 1db517cf5
 
-Time (s): cpu = 00:00:21 ; elapsed = 00:00:16 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:26 ; elapsed = 00:00:19 . Memory (MB): peak = 1435.824 ; gain = 13.875
 
 Phase 4.2 Global Iteration 1
  Number of Nodes with overlaps = 625
@@ -435,7 +435,7 @@ INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.156 | TNS=-20.866| WHS
 
 Phase 4.2 Global Iteration 1 | Checksum: 1dce7e37c
 
-Time (s): cpu = 00:00:25 ; elapsed = 00:00:19 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:31 ; elapsed = 00:00:22 . Memory (MB): peak = 1435.824 ; gain = 13.875
 
 Phase 4.3 Global Iteration 2
  Number of Nodes with overlaps = 532
@@ -449,10 +449,10 @@ INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.486 | TNS=-28.863| WHS
 
 Phase 4.3 Global Iteration 2 | Checksum: 21917c00c
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:23 . Memory (MB): peak = 1435.824 ; gain = 13.875
 Phase 4 Rip-up And Reroute | Checksum: 21917c00c
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:23 . Memory (MB): peak = 1435.824 ; gain = 13.875
 
 Phase 5 Delay and Skew Optimization
 
@@ -461,21 +461,21 @@ Phase 5.1 Delay CleanUp
 Phase 5.1.1 Update Timing
 Phase 5.1.1 Update Timing | Checksum: 1ecee081e
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 1436.867 ; gain = 18.566
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:23 . Memory (MB): peak = 1435.824 ; gain = 13.875
 INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.041 | TNS=-18.044| WHS=N/A    | THS=N/A    |
 
  Number of Nodes with overlaps = 0
 Phase 5.1 Delay CleanUp | Checksum: 1bbd840d1
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Phase 5.2 Clock Skew Optimization
 Phase 5.2 Clock Skew Optimization | Checksum: 1bbd840d1
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 Phase 5 Delay and Skew Optimization | Checksum: 1bbd840d1
 
-Time (s): cpu = 00:00:28 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Phase 6 Post Hold Fix
 
@@ -484,15 +484,15 @@ Phase 6.1 Hold Fix Iter
 Phase 6.1.1 Update Timing
 Phase 6.1.1 Update Timing | Checksum: 1d792d104
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 INFO: [Route 35-416] Intermediate Timing Summary | WNS=-1.041 | TNS=-17.936| WHS=0.031  | THS=0.000  |
 
 Phase 6.1 Hold Fix Iter | Checksum: 1e668c9f7
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 Phase 6 Post Hold Fix | Checksum: 1e668c9f7
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Phase 7 Route finalize
 
@@ -535,19 +535,19 @@ Effective congestion level: 0 Aspect Ratio: 1 Sparse Ratio: 0
 
 Phase 7 Route finalize | Checksum: 1e2d04203
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Phase 8 Verifying routed nets
 
  Verification completed successfully
 Phase 8 Verifying routed nets | Checksum: 1e2d04203
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:34 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Phase 9 Depositing Routes
 Phase 9 Depositing Routes | Checksum: 1fd96f916
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Phase 10 Post Router Timing
 INFO: [Route 35-57] Estimated Timing Summary | WNS=-1.041 | TNS=-17.936| WHS=0.031  | THS=0.000  |
@@ -556,34 +556,34 @@ WARNING: [Route 35-328] Router estimated timing not met.
 Resolution: For a complete and accurate timing signoff, report_timing_summary must be run after route_design. Alternatively, route_design can be run with the -timing_summary option to enable a complete timing signoff at the end of route_design.
 Phase 10 Post Router Timing | Checksum: 1fd96f916
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 INFO: [Route 35-16] Router Completed Successfully
 
-Time (s): cpu = 00:00:29 ; elapsed = 00:00:21 . Memory (MB): peak = 1439.055 ; gain = 20.754
+Time (s): cpu = 00:00:35 ; elapsed = 00:00:24 . Memory (MB): peak = 1437.480 ; gain = 15.531
 
 Routing Is Done.
 INFO: [Common 17-83] Releasing license: Implementation
 84 Infos, 1 Warnings, 0 Critical Warnings and 0 Errors encountered.
 route_design completed successfully
-route_design: Time (s): cpu = 00:00:31 ; elapsed = 00:00:22 . Memory (MB): peak = 1439.055 ; gain = 20.754
+route_design: Time (s): cpu = 00:00:37 ; elapsed = 00:00:25 . Memory (MB): peak = 1437.480 ; gain = 15.531
 INFO: [Timing 38-480] Writing timing data to binary archive.
 Writing placer database...
 Writing XDEF routing.
 Writing XDEF routing logical nets.
 Writing XDEF routing special nets.
-Write XDEF Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.276 . Memory (MB): peak = 1439.055 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_routed.dcp' has been generated.
+Write XDEF Complete: Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.336 . Memory (MB): peak = 1437.480 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_routed.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_drc -file HDMI_bd_wrapper_drc_routed.rpt -pb HDMI_bd_wrapper_drc_routed.pb -rpx HDMI_bd_wrapper_drc_routed.rpx
 Command: report_drc -file HDMI_bd_wrapper_drc_routed.rpt -pb HDMI_bd_wrapper_drc_routed.pb -rpx HDMI_bd_wrapper_drc_routed.rpx
 INFO: [DRC 23-27] Running DRC with 2 threads
-INFO: [Coretcl 2-168] The results of DRC are in file C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_drc_routed.rpt.
+INFO: [Coretcl 2-168] The results of DRC are in file C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_drc_routed.rpt.
 report_drc completed successfully
 INFO: [runtcl-4] Executing : report_methodology -file HDMI_bd_wrapper_methodology_drc_routed.rpt -pb HDMI_bd_wrapper_methodology_drc_routed.pb -rpx HDMI_bd_wrapper_methodology_drc_routed.rpx
 Command: report_methodology -file HDMI_bd_wrapper_methodology_drc_routed.rpt -pb HDMI_bd_wrapper_methodology_drc_routed.pb -rpx HDMI_bd_wrapper_methodology_drc_routed.rpx
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [Timing 38-35] Done setting XDC timing constraints.
 INFO: [DRC 23-133] Running Methodology with 2 threads
-INFO: [Coretcl 2-1520] The results of Report Methodology are in file C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_methodology_drc_routed.rpt.
+INFO: [Coretcl 2-1520] The results of Report Methodology are in file C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/impl_1/HDMI_bd_wrapper_methodology_drc_routed.rpt.
 report_methodology completed successfully
 INFO: [runtcl-4] Executing : report_power -file HDMI_bd_wrapper_power_routed.rpt -pb HDMI_bd_wrapper_power_summary_routed.pb -rpx HDMI_bd_wrapper_power_routed.rpx
 Command: report_power -file HDMI_bd_wrapper_power_routed.rpt -pb HDMI_bd_wrapper_power_summary_routed.pb -rpx HDMI_bd_wrapper_power_routed.rpx
@@ -632,5 +632,5 @@ INFO: [Vivado 12-1842] Bitgen Completed Successfully.
 INFO: [Common 17-83] Releasing license: Implementation
 113 Infos, 10 Warnings, 1 Critical Warnings and 0 Errors encountered.
 write_bitstream completed successfully
-write_bitstream: Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 1910.922 ; gain = 447.973
-INFO: [Common 17-206] Exiting Vivado at Fri Dec  4 15:18:56 2026...
+write_bitstream: Time (s): cpu = 00:00:10 ; elapsed = 00:00:09 . Memory (MB): peak = 1905.938 ; gain = 441.113
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 10 11:05:38 2026...

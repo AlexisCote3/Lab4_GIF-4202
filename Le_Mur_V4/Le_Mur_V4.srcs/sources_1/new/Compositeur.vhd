@@ -60,7 +60,10 @@ entity compositeur is
         rgb_out           : out std_logic_vector(23 downto 0);
         de_out            : out std_logic;
         hsync_out         : out std_logic;
-        vsync_out         : out std_logic
+        vsync_out         : out std_logic;
+        dbg_pass, dbg_present, dbg_ready : in std_logic;
+        dbg_fail_pct : in std_logic_vector(6 downto 0);
+        debug             : in  std_logic
     );
 end compositeur;
 
@@ -71,7 +74,6 @@ architecture RTL of compositeur is
     constant C_HUD     : std_logic_vector(23 downto 0) := x"14283D";
     -- Gris fonce neutre : rendu stable meme pendant un diagnostic RGB.
     constant C_PANEL   : std_logic_vector(23 downto 0) := x"202020";
-    constant C_PAUSE   : std_logic_vector(23 downto 0) := x"22577B";
     constant C_WHITE   : std_logic_vector(23 downto 0) := x"FFFFFF";
     constant C_ACCENT  : std_logic_vector(23 downto 0) := x"FFD166";
     constant C_PLAYER  : std_logic_vector(23 downto 0) := x"00FF00";
@@ -92,15 +94,37 @@ architecture RTL of compositeur is
 
     -- Pixels allumes par les textes de l'interface
     signal txt_score, txt_temps, txt_title, txt_start : std_logic;
-    signal txt_dernier, txt_record, txt_pause, txt_fin : std_logic;
-    signal txt_go, num_countdown, txt_reussi : std_logic;
+    signal txt_btn_pause : std_logic;
+    signal txt_dernier, txt_record, txt_pause, txt_fin, txt_btn_fin : std_logic;
+    signal txt_go, num_countdown, txt_reussi, txt_echec : std_logic;
+    signal fail_num, pass_num : integer range 0 to 100;
+    -- Signaux intermediaires pour port map VHDL-93/2002
+    signal pass_centaines : std_logic_vector(3 downto 0);
+    signal pass_dizaines : std_logic_vector(3 downto 0);
+    signal pass_unites : std_logic_vector(3 downto 0);
+    signal fail_centaines : std_logic_vector(3 downto 0);
+    signal fail_dizaines : std_logic_vector(3 downto 0);
+    signal fail_unites : std_logic_vector(3 downto 0);
+    signal dbg_digits : std_logic_vector(5 downto 0);
+    signal dbg_txt_pass, dbg_txt_fail, dbg_txt_ok, dbg_txt_ko, dbg_txt_wait, dbg_txt_empty : std_logic;
 begin
+    fail_num <= to_integer(unsigned(dbg_fail_pct)) when unsigned(dbg_fail_pct) <= 100 else 100;
+    pass_num <= 100 - fail_num;
+
+    -- Conversion decimale des pourcentages (logique combinatoire)
+    pass_centaines <= std_logic_vector(to_unsigned(pass_num / 100, 4));
+    pass_dizaines <= std_logic_vector(to_unsigned((pass_num / 10) mod 10, 4));
+    pass_unites <= std_logic_vector(to_unsigned(pass_num mod 10, 4));
+    fail_centaines <= std_logic_vector(to_unsigned(fail_num / 100, 4));
+    fail_dizaines <= std_logic_vector(to_unsigned((fail_num / 10) mod 10, 4));
+    fail_unites <= std_logic_vector(to_unsigned(fail_num mod 10, 4));
+
     px <= to_integer(unsigned(pixel_x));
     py <= to_integer(unsigned(pixel_y));
 
     -- Ne pas recalculer les zones du mur ici : Presence_mur le fait deja.
     -- Conformite avec le sens de la sortie is_mur du depot existant.
-    wall_pixel <= not is_pixel_mur when WALL_ONE_IS_OPENING else is_pixel_mur;
+    wall_pixel <= is_pixel_mur when WALL_ONE_IS_OPENING else not is_pixel_mur;
 
     -- Conversion binaire -> BCD (2 chiffres): ports 4 bits de la FSM.
     score_num   <= to_integer(unsigned(score_courant));
@@ -167,9 +191,9 @@ begin
         generic map (TEXT => "LE MUR", X_ORIGIN => (SCREEN_WIDTH-180)/2, Y_ORIGIN => SCREEN_HEIGHT/4, SCALE => 5)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_title);
     TXT_START1 : entity work.texte_5x7
-        generic map (TEXT => "START", X_ORIGIN => (SCREEN_WIDTH-120)/2, Y_ORIGIN => SCREEN_HEIGHT/2 - 80, SCALE => 4)
+        generic map (TEXT => "BOUTON 0 = START", X_ORIGIN => (SCREEN_WIDTH-380)/2, Y_ORIGIN => SCREEN_HEIGHT/2 - 80, SCALE => 4)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_start);
-    -- Etiquettes d'accueil agrandies (5x7 -> 20x28 pixels par caractere).
+
     TXT_LAST1 : entity work.texte_5x7
         generic map (TEXT => "DERNIER", X_ORIGIN => SCREEN_WIDTH/4 - 84, Y_ORIGIN => SCREEN_HEIGHT/2 - 55, SCALE => 4)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_dernier);
@@ -177,11 +201,38 @@ begin
         generic map (TEXT => "RECORD", X_ORIGIN => 3*SCREEN_WIDTH/4 - 72, Y_ORIGIN => SCREEN_HEIGHT/2 - 55, SCALE => 4)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_record);
     TXT_PAUSE1 : entity work.texte_5x7
-        generic map (TEXT => "PAUSE", X_ORIGIN => (SCREEN_WIDTH-120)/2, Y_ORIGIN => SCREEN_HEIGHT/2 - 80, SCALE => 4)
+        generic map (TEXT => "PAUSE", X_ORIGIN => (SCREEN_WIDTH-145)/2, Y_ORIGIN => SCREEN_HEIGHT/2 - 25, SCALE => 5)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_pause);
     TXT_FIN1 : entity work.texte_5x7
         generic map (TEXT => "FIN", X_ORIGIN => (SCREEN_WIDTH-90)/2, Y_ORIGIN => SCREEN_HEIGHT/4 + 20, SCALE => 5)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_fin);
+    -- Bouton 1 : fin du jeu
+    TXT_BTN_FIN1 : entity work.texte_5x7
+        generic map (
+            TEXT     => "BOUTON 1 = FIN DU JEU",
+            X_ORIGIN => (SCREEN_WIDTH - 250)/2,
+            Y_ORIGIN => 12,
+            SCALE    => 2
+        )
+        port map (
+            x        => pixel_x,
+            y        => pixel_y,
+            pixel_on => txt_btn_fin
+        );
+     
+    -- Bouton 0 : pause
+    TXT_BTN_PAUSE1 : entity work.texte_5x7
+        generic map (
+            TEXT     => "BOUTON 0 = PAUSE",
+            X_ORIGIN => (SCREEN_WIDTH - 190)/2,
+            Y_ORIGIN => 42,
+            SCALE    => 2
+        )
+        port map (
+            x        => pixel_x,
+            y        => pixel_y,
+            pixel_on => txt_btn_pause
+        );
 
     -- Le texte GO ! apparait dans la zone TEMPS (et non au centre).
     TXT_GO1 : entity work.texte_5x7
@@ -191,9 +242,14 @@ begin
 
     -- Message de confirmation pendant le flash vert.
     TXT_REUSSI1 : entity work.texte_5x7
-        generic map (TEXT => "REUSSI", X_ORIGIN => (SCREEN_WIDTH - 180)/2,
+        generic map (TEXT => "REUSSI", X_ORIGIN => (SCREEN_WIDTH - 175)/2,
                      Y_ORIGIN => SCREEN_HEIGHT/2 - 25, SCALE => 5)
         port map (x => pixel_x, y => pixel_y, pixel_on => txt_reussi);
+
+    TXT_ECHEC1 : entity work.texte_5x7
+        generic map (TEXT => "ECHEC", X_ORIGIN => (SCREEN_WIDTH - 145)/2,
+                     Y_ORIGIN => SCREEN_HEIGHT/2 - 25, SCALE => 5)
+        port map (x => pixel_x, y => pixel_y, pixel_on => txt_echec);
 
     -- ========================================================================
     -- Composition combinatoire des pixels.
@@ -201,11 +257,11 @@ begin
     -- ========================================================================
     process (rgb_in, de_in, px, py, mode_ui, decompte_ui, flash_on,
              wall_pixel, is_pixel_joueur,
-             txt_score, txt_temps, txt_title, txt_start,
+             txt_score, txt_temps, txt_title, txt_start, txt_btn_pause,
              txt_dernier, txt_record, txt_pause, txt_fin,
              num_sc_d, num_sc_u, num_tm_d, num_tm_u,
              num_last_d, num_last_u, num_rec_d, num_rec_u,
-             txt_go, num_countdown, txt_reussi)
+             txt_go, num_countdown, txt_reussi, txt_echec)
     begin
         rgb_pixel <= rgb_in;  -- Camera en fond
         if de_in = '0' then
@@ -217,7 +273,7 @@ begin
                     -- Les panneaux sont opaques (pas de framebuffer/alpha).
                     if (px >= SCREEN_WIDTH/2 - 190 and px < SCREEN_WIDTH/2 + 190 and
                         py >= SCREEN_HEIGHT/4 - 30 and py < SCREEN_HEIGHT/4 + 70) or
-                       (px >= SCREEN_WIDTH/2 - 130 and px < SCREEN_WIDTH/2 + 130 and
+                       (px >= SCREEN_WIDTH/2 - 200 and px < SCREEN_WIDTH/2 + 200 and
                         py >= SCREEN_HEIGHT/2 - 105 and py < SCREEN_HEIGHT/2 - 25) or
                        (px >= SCREEN_WIDTH/4 - 150 and px < SCREEN_WIDTH/4 + 150 and
                         py >= SCREEN_HEIGHT/2 - 75 and py < SCREEN_HEIGHT/2 + 105) or
@@ -268,7 +324,16 @@ begin
                     end if;
                     -- HUD fixe au-dessus du mur
                     if py < 90 then
+                     
                         rgb_pixel <= C_HUD;
+                     
+                        if txt_btn_fin = '1' or
+                           txt_btn_pause = '1' then
+                     
+                            rgb_pixel <= C_WHITE;
+                     
+                        end if;
+                     
                     end if;
                     -- Le score reste visible; TEMPS montre l'horloge du mur
                     -- en mode jeu, ou le decompte 3,2,1 puis GO en mode 001.
@@ -289,18 +354,18 @@ begin
                             rgb_pixel <= C_WHITE;
                         end if;
                     end if;
-                    if mode_ui = "011" and txt_reussi = '1' then
+                    -- Commande de pause dans le HUD, pendant le jeu et le decompte.
+                    if (mode_ui = "001" or mode_ui = "010") and txt_btn_pause = '1' then
                         rgb_pixel <= C_WHITE;
                     end if;
-                    -- Panneau PAUSE par-dessus camera / mur / HUD
-                    if mode_ui = "110" then
-                        if px >= SCREEN_WIDTH/2 - 230 and px < SCREEN_WIDTH/2 + 230 and
-                            py >= SCREEN_HEIGHT/2 - 120 and py < SCREEN_HEIGHT/2 + 65 then
-                            rgb_pixel <= C_PAUSE;
-                        end if;
-                        if txt_pause = '1' then
-                            rgb_pixel <= C_ACCENT;
-                        end if;
+                    -- Messages centraux, sans panneau opaque.
+                    -- Les deux resultats clignotent avec le meme flash.
+                    if mode_ui = "011" and flash_on = '1' and txt_reussi = '1' then
+                        rgb_pixel <= C_WHITE;
+                    elsif mode_ui = "101" and flash_on = '1' and txt_echec = '1' then
+                        rgb_pixel <= C_WHITE;
+                    elsif mode_ui = "110" and txt_pause = '1' then
+                        rgb_pixel <= C_WHITE;
                     end if;
 
                 when "100" => -- Partie terminee
@@ -328,6 +393,43 @@ begin
         end if;
     end process;
 
+    DBG_PASS1 : entity work.texte_5x7
+        generic map (TEXT => "PASS PCT", X_ORIGIN => 40, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_pass);
+    DBG_FAIL : entity work.texte_5x7
+        generic map (TEXT => "FAIL PCT", X_ORIGIN => 40, Y_ORIGIN => 155, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_fail);
+    DBG_OK : entity work.texte_5x7
+        generic map (TEXT => "PASS", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_ok);
+    DBG_KO : entity work.texte_5x7
+        generic map (TEXT => "FAIL", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_ko);
+    DBG_WAIT : entity work.texte_5x7
+        generic map (TEXT => "ATTENTE", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_wait);
+    DBG_EMPTY : entity work.texte_5x7
+        generic map (TEXT => "VIDE", X_ORIGIN => 420, Y_ORIGIN => 110, SCALE => 3)
+        port map (x => pixel_x, y => pixel_y, pixel_on => dbg_txt_empty);
+    DBG_D0 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 220, Y_ORIGIN => 102, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => pass_centaines, pixel_on => dbg_digits(0));
+    DBG_D1 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 250, Y_ORIGIN => 102, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => pass_dizaines, pixel_on => dbg_digits(1));
+    DBG_D2 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 280, Y_ORIGIN => 102, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => pass_unites, pixel_on => dbg_digits(2));
+    DBG_D3 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 220, Y_ORIGIN => 147, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => fail_centaines, pixel_on => dbg_digits(3));
+    DBG_D4 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 250, Y_ORIGIN => 147, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => fail_dizaines, pixel_on => dbg_digits(4));
+    DBG_D5 : entity work.chiffre_7seg
+        generic map (X_ORIGIN => 280, Y_ORIGIN => 147, SCALE => 2)
+        port map (x => pixel_x, y => pixel_y, chiffre => fail_unites, pixel_on => dbg_digits(5));
+
     -- RGB et synchronisations registres ENSEMBLE : latence de 1 cycle.
     process (pixel_clk)
     begin
@@ -338,7 +440,42 @@ begin
                 hsync_out <= '0';
                 vsync_out <= '0';
             else
-                rgb_out   <= rgb_pixel;
+                if de_in = '0' then
+                    rgb_out <= (others => '0');
+                elsif (mode_ui = "011" and flash_on = '1' and txt_reussi = '1') or
+                      (mode_ui = "101" and flash_on = '1' and txt_echec = '1') or
+                      (mode_ui = "110" and txt_pause = '1') then
+                    rgb_out <= C_WHITE;
+                elsif (mode_ui = "001" or mode_ui = "010") and txt_btn_pause = '1' then
+                    rgb_out <= C_WHITE;
+                elsif debug = '1' and px >= 25 and px < 620 and py >= 95 and py < 195 then
+                    rgb_out <= C_PANEL;
+                    if dbg_ready = '0' then
+                        if dbg_txt_wait = '1' then rgb_out <= C_WHITE; end if;
+                    elsif dbg_present = '0' then
+                        if dbg_txt_empty = '1' then rgb_out <= C_ACCENT; end if;
+                    else
+                        if dbg_txt_pass = '1' or dbg_digits(2 downto 0) /= "000" then
+                            rgb_out <= C_PLAYER;
+                        elsif dbg_txt_fail = '1' or dbg_digits(5 downto 3) /= "000" then
+                            rgb_out <= x"FF4444";
+                        elsif dbg_pass = '1' and dbg_txt_ok = '1' then
+                            rgb_out <= C_PLAYER;
+                        elsif dbg_pass = '0' and dbg_txt_ko = '1' then
+                            rgb_out <= x"FF4444";
+                        end if;
+                    end if;
+                elsif debug = '1' then
+                    if is_pixel_joueur = '1' and is_pixel_mur = '1' then
+                        rgb_out   <= x"FF0000";
+                    elsif is_pixel_joueur = '1' then
+                        rgb_out <= x"00FF00";
+                    else
+                        rgb_out <= rgb_pixel;
+                    end if;
+                else 
+                    rgb_out   <= rgb_pixel;
+                end if;
                 de_out    <= de_in;
                 hsync_out <= hsync_in;
                 vsync_out <= vsync_in;

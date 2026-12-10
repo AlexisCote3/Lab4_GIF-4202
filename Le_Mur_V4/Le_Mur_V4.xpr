@@ -3,7 +3,7 @@
 <!--                                                         -->
 <!-- Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.   -->
 
-<Project Version="7" Minor="38" Path="C:/Users/juroy185/Documents/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.xpr">
+<Project Version="7" Minor="38" Path="C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="a0ad69a20a564abdb3ce3d7cb7196b50"/>
@@ -204,11 +204,11 @@
           <Attr Name="UsedIn" Val="implementation"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
-        <CompFileExtendedInfo CompFileName="HDMI_bd.bd" FileRelPathName="ip/HDMI_bd_miroir_0_0/HDMI_bd_miroir_0_0.xci">
-          <Proxy FileSetName="HDMI_bd_miroir_0_0"/>
-        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="HDMI_bd.bd" FileRelPathName="ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0.xci">
           <Proxy FileSetName="HDMI_bd_top_level_0_0"/>
+        </CompFileExtendedInfo>
+        <CompFileExtendedInfo CompFileName="HDMI_bd.bd" FileRelPathName="ip/HDMI_bd_miroir_0_0/HDMI_bd_miroir_0_0.xci">
+          <Proxy FileSetName="HDMI_bd_miroir_0_0"/>
         </CompFileExtendedInfo>
       </File>
       <File Path="$PSRCDIR/sources_1/bd/HDMI_bd/hdl/HDMI_bd_wrapper.vhd">
