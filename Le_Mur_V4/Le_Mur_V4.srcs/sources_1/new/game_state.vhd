@@ -5,8 +5,8 @@ use IEEE.NUMERIC_STD.ALL;
 entity game_state is
     Port ( clk         : in  STD_LOGIC;
            reset       : in  STD_LOGIC;
-           run_pulse   : in  STD_LOGIC; -- bouton (front montant détecté de façon synchrone)
-           quit_pulse  : in  STD_LOGIC; -- bouton (front montant détecté de façon synchrone)
+           run_pulse   : in  STD_LOGIC; -- bouton (front montant dï¿½tectï¿½ de faï¿½on synchrone)
+           quit_pulse  : in  STD_LOGIC; -- bouton (front montant dï¿½tectï¿½ de faï¿½on synchrone)
            sec         : in  STD_LOGIC_VECTOR (3 downto 0);
            sec_wait    : in  STD_LOGIC_VECTOR (3 downto 0);
            q_pass      : in  STD_LOGIC;
@@ -44,7 +44,7 @@ with etat_courant select mode_ui <=
     "110" when PAUSE_STATE,
     "000" when others;
 
--- Machine à états principale (transitions uniquement)
+-- Machine ï¿½ ï¿½tats principale (transitions uniquement)
 process (clk, reset)
 begin
     if reset = '1' then

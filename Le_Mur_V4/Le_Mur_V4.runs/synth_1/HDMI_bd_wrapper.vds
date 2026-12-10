@@ -2,8 +2,8 @@
 # Vivado v2018.2.1 (64-bit)
 # SW Build 2288692 on Thu Jul 26 18:24:02 MDT 2018
 # IP Build 2289599 on Thu Jul 26 21:09:20 MDT 2018
-# Start of session at: Thu Dec 10 11:03:39 2026
-# Process ID: 11792
+# Start of session at: Thu Dec 10 15:54:04 2026
+# Process ID: 7284
 # Current directory: C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1
 # Command line: vivado.exe -log HDMI_bd_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source HDMI_bd_wrapper.tcl
 # Log file: C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/HDMI_bd_wrapper.vds
@@ -13,33 +13,33 @@ source HDMI_bd_wrapper.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/repo'.
 INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/Programs/Xilinx/Vivado/2018.2/data/ip'.
-add_files: Time (s): cpu = 00:00:02 ; elapsed = 00:00:05 . Memory (MB): peak = 297.203 ; gain = 44.637
+add_files: Time (s): cpu = 00:00:01 ; elapsed = 00:00:05 . Memory (MB): peak = 297.656 ; gain = 45.090
 Command: synth_design -top HDMI_bd_wrapper -part xc7z020clg400-1
 Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7z020'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7z020'
 INFO: Launching helper process for spawning children vivado processes
-INFO: Helper process launched with PID 7808 
+INFO: Helper process launched with PID 8632 
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 405.629 ; gain = 98.027
+Starting RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 405.984 ; gain = 97.965
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'HDMI_bd_wrapper' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/hdl/HDMI_bd_wrapper.vhd:40]
 INFO: [Synth 8-3491] module 'HDMI_bd' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:14' bound to instance 'HDMI_bd_i' of component 'HDMI_bd' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/hdl/HDMI_bd_wrapper.vhd:85]
 INFO: [Synth 8-638] synthesizing module 'HDMI_bd' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:48]
-INFO: [Synth 8-3491] module 'HDMI_bd_blk_mem_gen_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_blk_mem_gen_0_0_stub.vhdl:5' bound to instance 'blk_mem_gen_0' of component 'HDMI_bd_blk_mem_gen_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:218]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_blk_mem_gen_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_blk_mem_gen_0_0_stub.vhdl:16]
-INFO: [Synth 8-3491] module 'HDMI_bd_clk_wiz_0_1' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_clk_wiz_0_1_stub.vhdl:5' bound to instance 'clk_wiz' of component 'HDMI_bd_clk_wiz_0_1' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:226]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_clk_wiz_0_1' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_clk_wiz_0_1_stub.vhdl:15]
-INFO: [Synth 8-3491] module 'HDMI_bd_dvi2rgb_1_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_dvi2rgb_1_0_stub.vhdl:5' bound to instance 'dvi2rgb' of component 'HDMI_bd_dvi2rgb_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:233]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_dvi2rgb_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_dvi2rgb_1_0_stub.vhdl:30]
-INFO: [Synth 8-3491] module 'HDMI_bd_miroir_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_miroir_0_0_stub.vhdl:5' bound to instance 'miroir_0' of component 'HDMI_bd_miroir_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:255]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_miroir_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_miroir_0_0_stub.vhdl:20]
-INFO: [Synth 8-3491] module 'HDMI_bd_rgb2dvi_1_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_rgb2dvi_1_0_stub.vhdl:5' bound to instance 'rgb2dvi' of component 'HDMI_bd_rgb2dvi_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:267]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_rgb2dvi_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_rgb2dvi_1_0_stub.vhdl:21]
-INFO: [Synth 8-3491] module 'HDMI_bd_top_level_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_top_level_0_0_stub.vhdl:5' bound to instance 'top_level_0' of component 'HDMI_bd_top_level_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:280]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_top_level_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_top_level_0_0_stub.vhdl:22]
-INFO: [Synth 8-3491] module 'HDMI_bd_xlconstant_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_xlconstant_0_0_stub.vhdl:5' bound to instance 'xlconstant' of component 'HDMI_bd_xlconstant_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:294]
-INFO: [Synth 8-638] synthesizing module 'HDMI_bd_xlconstant_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-11792-pcetu-197/realtime/HDMI_bd_xlconstant_0_0_stub.vhdl:12]
+INFO: [Synth 8-3491] module 'HDMI_bd_blk_mem_gen_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_blk_mem_gen_0_0_stub.vhdl:5' bound to instance 'blk_mem_gen_0' of component 'HDMI_bd_blk_mem_gen_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:224]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_blk_mem_gen_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_blk_mem_gen_0_0_stub.vhdl:16]
+INFO: [Synth 8-3491] module 'HDMI_bd_clk_wiz_0_1' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_clk_wiz_0_1_stub.vhdl:5' bound to instance 'clk_wiz' of component 'HDMI_bd_clk_wiz_0_1' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:232]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_clk_wiz_0_1' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_clk_wiz_0_1_stub.vhdl:15]
+INFO: [Synth 8-3491] module 'HDMI_bd_dvi2rgb_1_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_dvi2rgb_1_0_stub.vhdl:5' bound to instance 'dvi2rgb' of component 'HDMI_bd_dvi2rgb_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:239]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_dvi2rgb_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_dvi2rgb_1_0_stub.vhdl:30]
+INFO: [Synth 8-3491] module 'HDMI_bd_miroir_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_miroir_0_0_stub.vhdl:5' bound to instance 'miroir_0' of component 'HDMI_bd_miroir_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:261]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_miroir_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_miroir_0_0_stub.vhdl:20]
+INFO: [Synth 8-3491] module 'HDMI_bd_rgb2dvi_1_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_rgb2dvi_1_0_stub.vhdl:5' bound to instance 'rgb2dvi' of component 'HDMI_bd_rgb2dvi_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:273]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_rgb2dvi_1_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_rgb2dvi_1_0_stub.vhdl:21]
+INFO: [Synth 8-3491] module 'HDMI_bd_top_level_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_top_level_0_0_stub.vhdl:5' bound to instance 'top_level_0' of component 'HDMI_bd_top_level_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:286]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_top_level_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_top_level_0_0_stub.vhdl:25]
+INFO: [Synth 8-3491] module 'HDMI_bd_xlconstant_0_0' declared at 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_xlconstant_0_0_stub.vhdl:5' bound to instance 'xlconstant' of component 'HDMI_bd_xlconstant_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:303]
+INFO: [Synth 8-638] synthesizing module 'HDMI_bd_xlconstant_0_0' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/.Xil/Vivado-7284-pcetu-197/realtime/HDMI_bd_xlconstant_0_0_stub.vhdl:12]
 INFO: [Synth 8-256] done synthesizing module 'HDMI_bd' (1#1) [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/synth/HDMI_bd.vhd:48]
 INFO: [Synth 8-3491] module 'IOBUF' declared at 'C:/Programs/Xilinx/Vivado/2018.2/scripts/rt/data/unisim_comp.v:22660' bound to instance 'hdmi_in_ddc_scl_iobuf' of component 'IOBUF' [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/hdl/HDMI_bd_wrapper.vhd:113]
 INFO: [Synth 8-6157] synthesizing module 'IOBUF' [C:/Programs/Xilinx/Vivado/2018.2/scripts/rt/data/unisim_comp.v:22660]
@@ -58,7 +58,7 @@ WARNING: [Synth 8-3331] design HDMI_bd has unconnected port btn2
 WARNING: [Synth 8-3331] design HDMI_bd has unconnected port sw2
 WARNING: [Synth 8-3331] design HDMI_bd has unconnected port sw3
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:02 ; elapsed = 00:00:01 . Memory (MB): peak = 461.008 ; gain = 153.406
+Finished RTL Elaboration : Time (s): cpu = 00:00:01 ; elapsed = 00:00:01 . Memory (MB): peak = 461.004 ; gain = 152.984
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -71,10 +71,10 @@ Report Check Netlist:
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 461.008 ; gain = 153.406
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 461.004 ; gain = 152.984
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:02 ; elapsed = 00:00:02 . Memory (MB): peak = 461.008 ; gain = 153.406
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 461.004 ; gain = 152.984
 ---------------------------------------------------------------------------------
 INFO: [Netlist 29-17] Analyzing 2 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
@@ -98,6 +98,10 @@ Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_M
 Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0_in_context.xdc] for cell 'HDMI_bd_i/top_level_0'
 Finished Parsing XDC File [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0/HDMI_bd_top_level_0_0_in_context.xdc] for cell 'HDMI_bd_i/top_level_0'
 Parsing XDC File [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]
+CRITICAL WARNING: [Constraints 18-1056] Clock 'sys_clk_pin' completely overrides clock 'CLK'.
+New: create_clock -period 8.000 -name sys_clk_pin -waveform {0.000 4.000} [get_ports CLK], [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc:8]
+Previous: create_clock -period 8.000 [get_ports CLK], [c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1_in_context.xdc:1]
+Resolution: Review the constraint files and remove the redundant clock definition(s). If the clock constraints are not saved in a file, you can first save the constraints to an XDC file and reload the design once the constraints have been corrected.
 Finished Parsing XDC File [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/HDMI_bd_wrapper_propImpl.xdc].
 Resolution: To avoid this warning, move constraints listed in [.Xil/HDMI_bd_wrapper_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
@@ -109,17 +113,17 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 2 instances were transformed.
   IOBUF => IOBUF (IBUF, OBUFT): 2 instances
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 768.203 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 768.117 ; gain = 0.000
 WARNING: [Timing 38-316] Clock period '20.000' specified during out-of-context synthesis of instance 'HDMI_bd_i/blk_mem_gen_0' at clock pin 'clka' is different from the actual clock period '6.060', this can lead to different synthesis results.
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 768.203 ; gain = 460.602
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 768.117 ; gain = 460.098
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7z020clg400-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 768.203 ; gain = 460.602
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 768.117 ; gain = 460.098
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
@@ -167,10 +171,10 @@ Applied set_property DONT_TOUCH = true for HDMI_bd_i/miroir_0. (constraint file 
 Applied set_property DONT_TOUCH = true for HDMI_bd_i/blk_mem_gen_0. (constraint file  auto generated constraint, line ).
 Applied set_property DONT_TOUCH = true for HDMI_bd_i/top_level_0. (constraint file  auto generated constraint, line ).
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 768.203 ; gain = 460.602
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 768.117 ; gain = 460.098
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 768.203 ; gain = 460.602
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 768.117 ; gain = 460.098
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -213,7 +217,7 @@ WARNING: [Synth 8-3331] design HDMI_bd has unconnected port btn2
 WARNING: [Synth 8-3331] design HDMI_bd has unconnected port sw2
 WARNING: [Synth 8-3331] design HDMI_bd has unconnected port sw3
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 768.203 ; gain = 460.602
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 768.117 ; gain = 460.098
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -228,13 +232,13 @@ INFO: [Synth 8-5578] Moved timing constraint from pin 'HDMI_bd_i/dvi2rgb/PixelCl
 INFO: [Synth 8-5578] Moved timing constraint from pin 'HDMI_bd_i/clk_wiz/clk_out1' to pin 'HDMI_bd_i/clk_wiz/bbstub_clk_out1/O'
 INFO: [Synth 8-5819] Moved 2 constraints on hierarchical pins to their respective driving/loading pins
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.156 ; gain = 487.555
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:13 . Memory (MB): peak = 794.473 ; gain = 486.453
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.156 ; gain = 487.555
+Finished Timing Optimization : Time (s): cpu = 00:00:10 ; elapsed = 00:00:13 . Memory (MB): peak = 794.473 ; gain = 486.453
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -246,7 +250,7 @@ Report RTL Partitions:
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.230 ; gain = 487.629
+Finished Technology Mapping : Time (s): cpu = 00:00:10 ; elapsed = 00:00:13 . Memory (MB): peak = 794.473 ; gain = 486.453
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -270,7 +274,7 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished IO Insertion : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 
 Report Check Netlist: 
@@ -283,7 +287,7 @@ Report Check Netlist:
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 
 Report RTL Partitions: 
@@ -295,25 +299,25 @@ Report RTL Partitions:
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -353,15 +357,15 @@ Report Instance Areas:
 +------+------------+--------+------+
 |      |Instance    |Module  |Cells |
 +------+------------+--------+------+
-|1     |top         |        |   119|
-|2     |  HDMI_bd_i |HDMI_bd |   107|
+|1     |top         |        |   122|
+|2     |  HDMI_bd_i |HDMI_bd |   110|
 +------+------------+--------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 7 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:05 ; elapsed = 00:00:08 . Memory (MB): peak = 796.359 ; gain = 181.562
-Synthesis Optimization Complete : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 796.359 ; gain = 488.758
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:06 ; elapsed = 00:00:08 . Memory (MB): peak = 795.602 ; gain = 180.469
+Synthesis Optimization Complete : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 795.602 ; gain = 487.582
 INFO: [Project 1-571] Translating synthesized netlist
 INFO: [Netlist 29-17] Analyzing 7 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
@@ -372,11 +376,11 @@ INFO: [Project 1-111] Unisim Transformation Summary:
   IOBUF => IOBUF (IBUF, OBUFT): 2 instances
 
 INFO: [Common 17-83] Releasing license: Synthesis
-43 Infos, 15 Warnings, 0 Critical Warnings and 0 Errors encountered.
+43 Infos, 15 Warnings, 1 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 818.535 ; gain = 521.332
+synth_design: Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 815.125 ; gain = 517.469
 WARNING: [Constraints 18-5210] No constraint will be written out.
 INFO: [Common 17-1381] The checkpoint 'C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.runs/synth_1/HDMI_bd_wrapper.dcp' has been generated.
 INFO: [runtcl-4] Executing : report_utilization -file HDMI_bd_wrapper_utilization_synth.rpt -pb HDMI_bd_wrapper_utilization_synth.pb
-report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 818.840 ; gain = 0.000
-INFO: [Common 17-206] Exiting Vivado at Thu Dec 10 11:04:01 2026...
+report_utilization: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.015 . Memory (MB): peak = 815.125 ; gain = 0.000
+INFO: [Common 17-206] Exiting Vivado at Thu Dec 10 15:54:26 2026...

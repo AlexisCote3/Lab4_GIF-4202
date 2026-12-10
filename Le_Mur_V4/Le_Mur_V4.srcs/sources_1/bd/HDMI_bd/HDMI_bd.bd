@@ -322,19 +322,16 @@
       <spirit:adHocConnection>
         <spirit:name>miroir_0_VSync_out</spirit:name>
         <spirit:internalPortReference spirit:componentRef="miroir_0" spirit:portRef="VSync_out"/>
-        <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="vid_pVSync"/>
         <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="vsync"/>
       </spirit:adHocConnection>
       <spirit:adHocConnection>
         <spirit:name>miroir_0_VDE_out</spirit:name>
         <spirit:internalPortReference spirit:componentRef="miroir_0" spirit:portRef="VDE_out"/>
-        <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="vid_pVDE"/>
         <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="vde"/>
       </spirit:adHocConnection>
       <spirit:adHocConnection>
         <spirit:name>miroir_0_HSync_out</spirit:name>
         <spirit:internalPortReference spirit:componentRef="miroir_0" spirit:portRef="HSync_out"/>
-        <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="vid_pHSync"/>
         <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="hsync"/>
       </spirit:adHocConnection>
       <spirit:adHocConnection>
@@ -366,6 +363,21 @@
         <spirit:name>dvi2rgb_vid_pData</spirit:name>
         <spirit:internalPortReference spirit:componentRef="dvi2rgb" spirit:portRef="vid_pData"/>
         <spirit:internalPortReference spirit:componentRef="blk_mem_gen_0" spirit:portRef="dina"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>top_level_0_vsync_out</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="vsync_out"/>
+        <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="vid_pVSync"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>top_level_0_vde_out</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="vde_out"/>
+        <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="vid_pVDE"/>
+      </spirit:adHocConnection>
+      <spirit:adHocConnection>
+        <spirit:name>top_level_0_hsync_out</spirit:name>
+        <spirit:internalPortReference spirit:componentRef="top_level_0" spirit:portRef="hsync_out"/>
+        <spirit:internalPortReference spirit:componentRef="rgb2dvi" spirit:portRef="vid_pHSync"/>
       </spirit:adHocConnection>
       <spirit:adHocConnection>
         <spirit:name>top_level_0_rgb_out</spirit:name>

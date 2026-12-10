@@ -5,6 +5,8 @@
 ## - rename the used ports (in each line, after get_ports) according to the top level signal names in the project
 
 create_clock -period 13.468 -name hdmi_in_clk_p [get_ports hdmi_in_clk_p]
+create_clock -period 8.000 -name sys_clk_pin -waveform {0.000 4.000} [get_ports CLK]
+ 
 
 ##Clock signal
 set_property -dict {PACKAGE_PIN K17 IOSTANDARD LVCMOS33} [get_ports CLK]

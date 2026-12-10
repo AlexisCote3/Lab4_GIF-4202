@@ -12,7 +12,7 @@
 -- Ajuster ce generic a false si is_pixel_mur signifie reellement 'mur'.
 --
 -- VHDL-93/2002 compatible; aucune variable / fonction utilisateur.
--- La sortie est enregistree avec une latence de 1 cycle pixel_clk.
+-- La sortie est enregistree avec une latence de 2 cycles pixel_clk.
 -- IMPORTANT: pixel_x, pixel_y, rgb_in, de_in, hsync_in et vsync_in
 -- doivent etre alignes SUR LE MEME pixel a l'entree du compositeur.
 -- ============================================================================
@@ -107,6 +107,51 @@ architecture RTL of compositeur is
     signal fail_unites : std_logic_vector(3 downto 0);
     signal dbg_digits : std_logic_vector(5 downto 0);
     signal dbg_txt_pass, dbg_txt_fail, dbg_txt_ok, dbg_txt_ko, dbg_txt_wait, dbg_txt_empty : std_logic;
+    signal rgb_in_s1 : std_logic_vector(23 downto 0);
+    signal px_s1 : integer range 0 to 4095;
+    signal py_s1 : integer range 0 to 4095;
+    signal mode_ui_s1 : std_logic_vector(2 downto 0);
+    signal decompte_ui_s1 : std_logic_vector(3 downto 0);
+    signal dbg_digits_s1 : std_logic_vector(5 downto 0);
+    signal de_in_s1 : std_logic;
+    signal hsync_in_s1 : std_logic;
+    signal vsync_in_s1 : std_logic;
+    signal flash_on_s1 : std_logic;
+    signal wall_pixel_s1 : std_logic;
+    signal is_pixel_joueur_s1 : std_logic;
+    signal is_pixel_mur_s1 : std_logic;
+    signal txt_score_s1 : std_logic;
+    signal txt_temps_s1 : std_logic;
+    signal txt_title_s1 : std_logic;
+    signal txt_start_s1 : std_logic;
+    signal txt_btn_pause_s1 : std_logic;
+    signal txt_btn_fin_s1 : std_logic;
+    signal txt_dernier_s1 : std_logic;
+    signal txt_record_s1 : std_logic;
+    signal txt_pause_s1 : std_logic;
+    signal txt_fin_s1 : std_logic;
+    signal num_sc_d_s1 : std_logic;
+    signal num_sc_u_s1 : std_logic;
+    signal num_tm_d_s1 : std_logic;
+    signal num_tm_u_s1 : std_logic;
+    signal num_last_d_s1 : std_logic;
+    signal num_last_u_s1 : std_logic;
+    signal num_rec_d_s1 : std_logic;
+    signal num_rec_u_s1 : std_logic;
+    signal txt_go_s1 : std_logic;
+    signal num_countdown_s1 : std_logic;
+    signal txt_reussi_s1 : std_logic;
+    signal txt_echec_s1 : std_logic;
+    signal debug_s1 : std_logic;
+    signal dbg_ready_s1 : std_logic;
+    signal dbg_present_s1 : std_logic;
+    signal dbg_pass_s1 : std_logic;
+    signal dbg_txt_wait_s1 : std_logic;
+    signal dbg_txt_empty_s1 : std_logic;
+    signal dbg_txt_pass_s1 : std_logic;
+    signal dbg_txt_fail_s1 : std_logic;
+    signal dbg_txt_ok_s1 : std_logic;
+    signal dbg_txt_ko_s1 : std_logic;
 begin
     fail_num <= to_integer(unsigned(dbg_fail_pct)) when unsigned(dbg_fail_pct) <= 100 else 100;
     pass_num <= 100 - fail_num;
@@ -255,38 +300,38 @@ begin
     -- Composition combinatoire des pixels.
     -- Priorite : interface utilisateur > mur > camera.
     -- ========================================================================
-    process (rgb_in, de_in, px, py, mode_ui, decompte_ui, flash_on,
-             wall_pixel, is_pixel_joueur,
-             txt_score, txt_temps, txt_title, txt_start, txt_btn_pause,
-             txt_dernier, txt_record, txt_pause, txt_fin,
-             num_sc_d, num_sc_u, num_tm_d, num_tm_u,
-             num_last_d, num_last_u, num_rec_d, num_rec_u,
-             txt_go, num_countdown, txt_reussi, txt_echec)
+    process (rgb_in_s1, de_in_s1, px_s1, py_s1, mode_ui_s1, decompte_ui_s1, flash_on_s1,
+             wall_pixel_s1, is_pixel_joueur_s1,
+             txt_score_s1, txt_temps_s1, txt_title_s1, txt_start_s1, txt_btn_pause_s1, txt_btn_fin_s1,
+             txt_dernier_s1, txt_record_s1, txt_pause_s1, txt_fin_s1,
+             num_sc_d_s1, num_sc_u_s1, num_tm_d_s1, num_tm_u_s1,
+             num_last_d_s1, num_last_u_s1, num_rec_d_s1, num_rec_u_s1,
+             txt_go_s1, num_countdown_s1, txt_reussi_s1, txt_echec_s1)
     begin
-        rgb_pixel <= rgb_in;  -- Camera en fond
-        if de_in = '0' then
+        rgb_pixel <= rgb_in_s1;  -- Camera en fond
+        if de_in_s1 = '0' then
             rgb_pixel <= (others => '0'); -- Noir pendant le blanking
         else
-            case mode_ui is
+            case mode_ui_s1 is
                 when "000" | "111" => -- Accueil ou reset
                     -- On laisse la camera visible autour de quatre petits panneaux.
                     -- Les panneaux sont opaques (pas de framebuffer/alpha).
-                    if (px >= SCREEN_WIDTH/2 - 190 and px < SCREEN_WIDTH/2 + 190 and
-                        py >= SCREEN_HEIGHT/4 - 30 and py < SCREEN_HEIGHT/4 + 70) or
-                       (px >= SCREEN_WIDTH/2 - 200 and px < SCREEN_WIDTH/2 + 200 and
-                        py >= SCREEN_HEIGHT/2 - 105 and py < SCREEN_HEIGHT/2 - 25) or
-                       (px >= SCREEN_WIDTH/4 - 150 and px < SCREEN_WIDTH/4 + 150 and
-                        py >= SCREEN_HEIGHT/2 - 75 and py < SCREEN_HEIGHT/2 + 105) or
-                       (px >= 3*SCREEN_WIDTH/4 - 150 and px < 3*SCREEN_WIDTH/4 + 150 and
-                        py >= SCREEN_HEIGHT/2 - 75 and py < SCREEN_HEIGHT/2 + 105) then
+                    if (px_s1 >= SCREEN_WIDTH/2 - 190 and px_s1 < SCREEN_WIDTH/2 + 190 and
+                        py_s1 >= SCREEN_HEIGHT/4 - 30 and py_s1 < SCREEN_HEIGHT/4 + 70) or
+                       (px_s1 >= SCREEN_WIDTH/2 - 200 and px_s1 < SCREEN_WIDTH/2 + 200 and
+                        py_s1 >= SCREEN_HEIGHT/2 - 105 and py_s1 < SCREEN_HEIGHT/2 - 25) or
+                       (px_s1 >= SCREEN_WIDTH/4 - 150 and px_s1 < SCREEN_WIDTH/4 + 150 and
+                        py_s1 >= SCREEN_HEIGHT/2 - 75 and py_s1 < SCREEN_HEIGHT/2 + 105) or
+                       (px_s1 >= 3*SCREEN_WIDTH/4 - 150 and px_s1 < 3*SCREEN_WIDTH/4 + 150 and
+                        py_s1 >= SCREEN_HEIGHT/2 - 75 and py_s1 < SCREEN_HEIGHT/2 + 105) then
                         rgb_pixel <= C_PANEL;
                     end if;
-                    if (txt_title = '1' or txt_start = '1') then
+                    if (txt_title_s1 = '1' or txt_start_s1 = '1') then
                         rgb_pixel <= C_ACCENT;
                     end if;
-                    if (txt_dernier = '1' or txt_record = '1' or
-                        num_last_d = '1' or num_last_u = '1' or
-                        num_rec_d = '1' or num_rec_u = '1') then
+                    if (txt_dernier_s1 = '1' or txt_record_s1 = '1' or
+                        num_last_d_s1 = '1' or num_last_u_s1 = '1' or
+                        num_rec_d_s1 = '1' or num_rec_u_s1 = '1') then
                         rgb_pixel <= C_WHITE;
                     end if;
 
@@ -296,17 +341,17 @@ begin
                     -- 011 : succes, vert clignotant sur fond bleu
                     -- 101 : echec, rouge clignotant sur fond bleu
                     -- 110 : pause, mur bleu
-                    if wall_pixel = '1' then
-                        case mode_ui is
+                    if wall_pixel_s1 = '1' then
+                        case mode_ui_s1 is
                             when "010" => rgb_pixel <= C_MUR;
                             when "011" =>
-                                if flash_on = '1' then
+                                if flash_on_s1 = '1' then
                                     rgb_pixel <= C_MUR_VERT;
                                 else
                                     rgb_pixel <= C_MUR_BLEU;
                                 end if;
                             when "101" =>
-                                if flash_on = '1' then
+                                if flash_on_s1 = '1' then
                                     rgb_pixel <= C_MUR;
                                 else
                                     rgb_pixel <= C_MUR_BLEU;
@@ -315,20 +360,20 @@ begin
                         end case;
                     end if;
                     -- Surcouche de diagnostic optionnelle, sans toucher au DSP.
-                    if DEBUG_JOUEUR and is_pixel_joueur = '1' then
-                        if wall_pixel = '1' then
+                    if DEBUG_JOUEUR and is_pixel_joueur_s1 = '1' then
+                        if wall_pixel_s1 = '1' then
                             rgb_pixel <= C_HIT;
                         else
                             rgb_pixel <= C_PLAYER;
                         end if;
                     end if;
                     -- HUD fixe au-dessus du mur
-                    if py < 90 then
+                    if py_s1 < 90 then
                      
                         rgb_pixel <= C_HUD;
                      
-                        if txt_btn_fin = '1' or
-                           txt_btn_pause = '1' then
+                        if txt_btn_fin_s1 = '1' or
+                           txt_btn_pause_s1 = '1' then
                      
                             rgb_pixel <= C_WHITE;
                      
@@ -337,53 +382,53 @@ begin
                     end if;
                     -- Le score reste visible; TEMPS montre l'horloge du mur
                     -- en mode jeu, ou le decompte 3,2,1 puis GO en mode 001.
-                    if txt_score = '1' or txt_temps = '1' or
-                       num_sc_d = '1' or num_sc_u = '1' then
+                    if txt_score_s1 = '1' or txt_temps_s1 = '1' or
+                       num_sc_d_s1 = '1' or num_sc_u_s1 = '1' then
                         rgb_pixel <= C_WHITE;
                     end if;
-                    if mode_ui = "001" then
-                        if decompte_ui = "0000" then
-                            if txt_go = '1' then
+                    if mode_ui_s1 = "001" then
+                        if decompte_ui_s1 = "0000" then
+                            if txt_go_s1 = '1' then
                                 rgb_pixel <= C_ACCENT;
                             end if;
-                        elsif num_countdown = '1' then
+                        elsif num_countdown_s1 = '1' then
                             rgb_pixel <= C_ACCENT;
                         end if;
                     else
-                        if num_tm_d = '1' or num_tm_u = '1' then
+                        if num_tm_d_s1 = '1' or num_tm_u_s1 = '1' then
                             rgb_pixel <= C_WHITE;
                         end if;
                     end if;
                     -- Commande de pause dans le HUD, pendant le jeu et le decompte.
-                    if (mode_ui = "001" or mode_ui = "010") and txt_btn_pause = '1' then
+                    if (mode_ui_s1 = "001" or mode_ui_s1 = "010") and txt_btn_pause_s1 = '1' then
                         rgb_pixel <= C_WHITE;
                     end if;
                     -- Messages centraux, sans panneau opaque.
                     -- Les deux resultats clignotent avec le meme flash.
-                    if mode_ui = "011" and flash_on = '1' and txt_reussi = '1' then
+                    if mode_ui_s1 = "011" and flash_on_s1 = '1' and txt_reussi_s1 = '1' then
                         rgb_pixel <= C_WHITE;
-                    elsif mode_ui = "101" and flash_on = '1' and txt_echec = '1' then
+                    elsif mode_ui_s1 = "101" and flash_on_s1 = '1' and txt_echec_s1 = '1' then
                         rgb_pixel <= C_WHITE;
-                    elsif mode_ui = "110" and txt_pause = '1' then
+                    elsif mode_ui_s1 = "110" and txt_pause_s1 = '1' then
                         rgb_pixel <= C_WHITE;
                     end if;
 
                 when "100" => -- Partie terminee
                     -- Ecran de fin : camera visible avec panneau FIN + scores.
-                    if (px >= SCREEN_WIDTH/2 - 190 and px < SCREEN_WIDTH/2 + 190 and
-                        py >= SCREEN_HEIGHT/4 - 30 and py < SCREEN_HEIGHT/4 + 100) or
-                       (px >= SCREEN_WIDTH/4 - 150 and px < SCREEN_WIDTH/4 + 150 and
-                        py >= SCREEN_HEIGHT/2 - 75 and py < SCREEN_HEIGHT/2 + 105) or
-                       (px >= 3*SCREEN_WIDTH/4 - 150 and px < 3*SCREEN_WIDTH/4 + 150 and
-                        py >= SCREEN_HEIGHT/2 - 75 and py < SCREEN_HEIGHT/2 + 105) then
+                    if (px_s1 >= SCREEN_WIDTH/2 - 190 and px_s1 < SCREEN_WIDTH/2 + 190 and
+                        py_s1 >= SCREEN_HEIGHT/4 - 30 and py_s1 < SCREEN_HEIGHT/4 + 100) or
+                       (px_s1 >= SCREEN_WIDTH/4 - 150 and px_s1 < SCREEN_WIDTH/4 + 150 and
+                        py_s1 >= SCREEN_HEIGHT/2 - 75 and py_s1 < SCREEN_HEIGHT/2 + 105) or
+                       (px_s1 >= 3*SCREEN_WIDTH/4 - 150 and px_s1 < 3*SCREEN_WIDTH/4 + 150 and
+                        py_s1 >= SCREEN_HEIGHT/2 - 75 and py_s1 < SCREEN_HEIGHT/2 + 105) then
                         rgb_pixel <= C_PANEL;
                     end if;
-                    if txt_fin = '1' then
+                    if txt_fin_s1 = '1' then
                         rgb_pixel <= C_ACCENT;
                     end if;
-                    if (txt_dernier = '1' or txt_record = '1' or
-                        num_last_d = '1' or num_last_u = '1' or
-                        num_rec_d = '1' or num_rec_u = '1') then
+                    if (txt_dernier_s1 = '1' or txt_record_s1 = '1' or
+                        num_last_d_s1 = '1' or num_last_u_s1 = '1' or
+                        num_rec_d_s1 = '1' or num_rec_u_s1 = '1') then
                         rgb_pixel <= C_WHITE;
                     end if;
 
@@ -430,7 +475,65 @@ begin
         generic map (X_ORIGIN => 280, Y_ORIGIN => 147, SCALE => 2)
         port map (x => pixel_x, y => pixel_y, chiffre => fail_unites, pixel_on => dbg_digits(5));
 
-    -- RGB et synchronisations registres ENSEMBLE : latence de 1 cycle.
+    -- Etage 1 : masques graphiques et contexte du meme pixel.
+    process (pixel_clk)
+    begin
+        if rising_edge(pixel_clk) then
+            rgb_in_s1 <= rgb_in;
+            px_s1 <= px;
+            py_s1 <= py;
+            mode_ui_s1 <= mode_ui;
+            decompte_ui_s1 <= decompte_ui;
+            dbg_digits_s1 <= dbg_digits;
+            flash_on_s1 <= flash_on;
+            wall_pixel_s1 <= wall_pixel;
+            is_pixel_joueur_s1 <= is_pixel_joueur;
+            is_pixel_mur_s1 <= is_pixel_mur;
+            txt_score_s1 <= txt_score;
+            txt_temps_s1 <= txt_temps;
+            txt_title_s1 <= txt_title;
+            txt_start_s1 <= txt_start;
+            txt_btn_pause_s1 <= txt_btn_pause;
+            txt_btn_fin_s1 <= txt_btn_fin;
+            txt_dernier_s1 <= txt_dernier;
+            txt_record_s1 <= txt_record;
+            txt_pause_s1 <= txt_pause;
+            txt_fin_s1 <= txt_fin;
+            num_sc_d_s1 <= num_sc_d;
+            num_sc_u_s1 <= num_sc_u;
+            num_tm_d_s1 <= num_tm_d;
+            num_tm_u_s1 <= num_tm_u;
+            num_last_d_s1 <= num_last_d;
+            num_last_u_s1 <= num_last_u;
+            num_rec_d_s1 <= num_rec_d;
+            num_rec_u_s1 <= num_rec_u;
+            txt_go_s1 <= txt_go;
+            num_countdown_s1 <= num_countdown;
+            txt_reussi_s1 <= txt_reussi;
+            txt_echec_s1 <= txt_echec;
+            debug_s1 <= debug;
+            dbg_ready_s1 <= dbg_ready;
+            dbg_present_s1 <= dbg_present;
+            dbg_pass_s1 <= dbg_pass;
+            dbg_txt_wait_s1 <= dbg_txt_wait;
+            dbg_txt_empty_s1 <= dbg_txt_empty;
+            dbg_txt_pass_s1 <= dbg_txt_pass;
+            dbg_txt_fail_s1 <= dbg_txt_fail;
+            dbg_txt_ok_s1 <= dbg_txt_ok;
+            dbg_txt_ko_s1 <= dbg_txt_ko;
+            if reset = '1' then
+                de_in_s1 <= '0';
+                hsync_in_s1 <= '0';
+                vsync_in_s1 <= '0';
+            else
+                de_in_s1 <= de_in;
+                hsync_in_s1 <= hsync_in;
+                vsync_in_s1 <= vsync_in;
+            end if;
+        end if;
+    end process;
+
+    -- Etage 2 : choix de la couleur et sortie HDMI.
     process (pixel_clk)
     begin
         if rising_edge(pixel_clk) then
@@ -440,35 +543,35 @@ begin
                 hsync_out <= '0';
                 vsync_out <= '0';
             else
-                if de_in = '0' then
+                if de_in_s1 = '0' then
                     rgb_out <= (others => '0');
-                elsif (mode_ui = "011" and flash_on = '1' and txt_reussi = '1') or
-                      (mode_ui = "101" and flash_on = '1' and txt_echec = '1') or
-                      (mode_ui = "110" and txt_pause = '1') then
+                elsif (mode_ui_s1 = "011" and flash_on_s1 = '1' and txt_reussi_s1 = '1') or
+                      (mode_ui_s1 = "101" and flash_on_s1 = '1' and txt_echec_s1 = '1') or
+                      (mode_ui_s1 = "110" and txt_pause_s1 = '1') then
                     rgb_out <= C_WHITE;
-                elsif (mode_ui = "001" or mode_ui = "010") and txt_btn_pause = '1' then
+                elsif (mode_ui_s1 = "001" or mode_ui_s1 = "010") and txt_btn_pause_s1 = '1' then
                     rgb_out <= C_WHITE;
-                elsif debug = '1' and px >= 25 and px < 620 and py >= 95 and py < 195 then
+                elsif debug_s1 = '1' and px_s1 >= 25 and px_s1 < 620 and py_s1 >= 95 and py_s1 < 195 then
                     rgb_out <= C_PANEL;
-                    if dbg_ready = '0' then
-                        if dbg_txt_wait = '1' then rgb_out <= C_WHITE; end if;
-                    elsif dbg_present = '0' then
-                        if dbg_txt_empty = '1' then rgb_out <= C_ACCENT; end if;
+                    if dbg_ready_s1 = '0' then
+                        if dbg_txt_wait_s1 = '1' then rgb_out <= C_WHITE; end if;
+                    elsif dbg_present_s1 = '0' then
+                        if dbg_txt_empty_s1 = '1' then rgb_out <= C_ACCENT; end if;
                     else
-                        if dbg_txt_pass = '1' or dbg_digits(2 downto 0) /= "000" then
+                        if dbg_txt_pass_s1 = '1' or dbg_digits_s1(2 downto 0) /= "000" then
                             rgb_out <= C_PLAYER;
-                        elsif dbg_txt_fail = '1' or dbg_digits(5 downto 3) /= "000" then
+                        elsif dbg_txt_fail_s1 = '1' or dbg_digits_s1(5 downto 3) /= "000" then
                             rgb_out <= x"FF4444";
-                        elsif dbg_pass = '1' and dbg_txt_ok = '1' then
+                        elsif dbg_pass_s1 = '1' and dbg_txt_ok_s1 = '1' then
                             rgb_out <= C_PLAYER;
-                        elsif dbg_pass = '0' and dbg_txt_ko = '1' then
+                        elsif dbg_pass_s1 = '0' and dbg_txt_ko_s1 = '1' then
                             rgb_out <= x"FF4444";
                         end if;
                     end if;
-                elsif debug = '1' then
-                    if is_pixel_joueur = '1' and is_pixel_mur = '1' then
+                elsif debug_s1 = '1' then
+                    if is_pixel_joueur_s1 = '1' and is_pixel_mur_s1 = '1' then
                         rgb_out   <= x"FF0000";
-                    elsif is_pixel_joueur = '1' then
+                    elsif is_pixel_joueur_s1 = '1' then
                         rgb_out <= x"00FF00";
                     else
                         rgb_out <= rgb_pixel;
@@ -476,9 +579,9 @@ begin
                 else 
                     rgb_out   <= rgb_pixel;
                 end if;
-                de_out    <= de_in;
-                hsync_out <= hsync_in;
-                vsync_out <= vsync_in;
+                de_out    <= de_in_s1;
+                hsync_out <= hsync_in_s1;
+                vsync_out <= vsync_in_s1;
             end if;
         end if;
     end process;

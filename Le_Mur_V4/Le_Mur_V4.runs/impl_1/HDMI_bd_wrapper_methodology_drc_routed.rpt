@@ -1,7 +1,7 @@
 Copyright 1986-2018 Xilinx, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2018.2.1 (win64) Build 2288692 Thu Jul 26 18:24:02 MDT 2018
-| Date         : Thu Dec 10 11:05:25 2026
+| Date         : Thu Dec 10 15:55:22 2026
 | Host         : pcetu-197 running 64-bit major release  (build 9200)
 | Command      : report_methodology -file HDMI_bd_wrapper_methodology_drc_routed.rpt -pb HDMI_bd_wrapper_methodology_drc_routed.pb -rpx HDMI_bd_wrapper_methodology_drc_routed.rpx
 | Design       : HDMI_bd_wrapper
@@ -24,14 +24,14 @@ Table of Contents
       Design limits: <entire design considered>
              Max violations: <unlimited>
              Violations found: 5
-+-----------+----------+---------------------------------------------+------------+
-| Rule      | Severity | Description                                 | Violations |
-+-----------+----------+---------------------------------------------+------------+
-| CKBF-1    | Warning  | connects_I_driver_BUFR                      | 1          |
-| TIMING-9  | Warning  | Unknown CDC Logic                           | 1          |
-| TIMING-16 | Warning  | Large setup violation                       | 1          |
-| XDCB-5    | Warning  | Runtime inefficient way to find pin objects | 2          |
-+-----------+----------+---------------------------------------------+------------+
++----------+----------+--------------------------------------------------------+------------+
+| Rule     | Severity | Description                                            | Violations |
++----------+----------+--------------------------------------------------------+------------+
+| CKBF-1   | Warning  | connects_I_driver_BUFR                                 | 1          |
+| TIMING-9 | Warning  | Unknown CDC Logic                                      | 1          |
+| XDCB-5   | Warning  | Runtime inefficient way to find pin objects            | 2          |
+| XDCC-7   | Warning  | Scoped Clock constraint overwritten on the same source | 1          |
++----------+----------+--------------------------------------------------------+------------+
 
 2. REPORT DETAILS
 -----------------
@@ -45,11 +45,6 @@ Unknown CDC Logic
 One or more asynchronous Clock Domain Crossing has been detected between 2 clock domains through a set_false_path or a set_clock_groups or set_max_delay -datapath_only constraint but no double-registers logic synchronizer has been found on the side of the capture clock. It is recommended to run report_cdc for a complete and detailed CDC coverage. Please consider using XPM_CDC to avoid Critical severities
 Related violations: <none>
 
-TIMING-16#1 Warning
-Large setup violation  
-There is a large setup violation of -1.033 ns between HDMI_bd_i/top_level_0/U0/u_pixel_counter/y_cnt_reg[1]/C (clocked by PixelClk_int) and HDMI_bd_i/top_level_0/U0/u_compositeur/rgb_out_reg[3]/D (clocked by PixelClk_int). Large setup violations at the end of those stages might be difficult to fix during the post-placement implementation flow and could be the result of non-optimal XDC constraints or non-optimal design architecture
-Related violations: <none>
-
 XDCB-5#1 Warning
 Runtime inefficient way to find pin objects  
 The option '-through : [get_pins -filter {NAME =~ */SyncAsync*/oSyncStages_reg[0]/D} -hier]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '4' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
@@ -60,6 +55,13 @@ XDCB-5#2 Warning
 Runtime inefficient way to find pin objects  
 The option '-through : [get_pins -filter {NAME =~ *SyncAsync*/oSyncStages_reg[0]/D} -hier]' of constraint 'set_false_path' uses inefficient query to find pin objects (see constraint position '2' in the Timing Constraint window in Vivado IDE). To reduce runtime, it is recommended to get the pins through the cell objects. Please refer to Using Constraints Guide (Constraints Efficiency). An example of optimal query is: get_pins -filter {REF_PIN_NAME=~yy*} -of_objects [get_cells -hierarchical xx*].
 Current XDC: c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_rgb2dvi_1_0/src/rgb2dvi.xdc (Line: 5)
+Related violations: <none>
+
+XDCC-7#1 Warning
+Scoped Clock constraint overwritten on the same source  
+A new clock constraint create_clock overrides a previous scoped clock constraint defined on the same source. It is not recommended to override a scoped (typically an IP) clock constraint and could result in unexpected behaviors.
+New: create_clock -period 8.000 -name sys_clk_pin -waveform {0.000 4.000} [get_ports CLK] (Source: C:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/constrs_1/imports/constraints/Zybo-Z7-Master.xdc (Line: 8))
+Previous: create_clock -period 8.000 [get_ports CLK] (Source: c:/Users/alcot161/Documents/GitHub/Lab4_GIF-4202/Le_Mur_V4/Le_Mur_V4.srcs/sources_1/bd/HDMI_bd/ip/HDMI_bd_clk_wiz_0_1/HDMI_bd_clk_wiz_0_1.xdc (Line: 56))
 Related violations: <none>
 
 

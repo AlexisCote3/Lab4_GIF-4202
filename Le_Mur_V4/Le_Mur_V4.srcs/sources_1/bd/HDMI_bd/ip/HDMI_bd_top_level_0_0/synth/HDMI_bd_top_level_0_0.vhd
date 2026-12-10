@@ -61,6 +61,9 @@ ENTITY HDMI_bd_top_level_0_0 IS
     vsync : IN STD_LOGIC;
     vde : IN STD_LOGIC;
     hsync : IN STD_LOGIC;
+    vde_out : OUT STD_LOGIC;
+    hsync_out : OUT STD_LOGIC;
+    vsync_out : OUT STD_LOGIC;
     rgb_out : OUT STD_LOGIC_VECTOR(23 DOWNTO 0);
     run : IN STD_LOGIC;
     quit : IN STD_LOGIC;
@@ -96,6 +99,9 @@ ARCHITECTURE HDMI_bd_top_level_0_0_arch OF HDMI_bd_top_level_0_0 IS
       vsync : IN STD_LOGIC;
       vde : IN STD_LOGIC;
       hsync : IN STD_LOGIC;
+      vde_out : OUT STD_LOGIC;
+      hsync_out : OUT STD_LOGIC;
+      vsync_out : OUT STD_LOGIC;
       rgb_out : OUT STD_LOGIC_VECTOR(23 DOWNTO 0);
       run : IN STD_LOGIC;
       quit : IN STD_LOGIC;
@@ -142,6 +148,9 @@ BEGIN
       vsync => vsync,
       vde => vde,
       hsync => hsync,
+      vde_out => vde_out,
+      hsync_out => hsync_out,
+      vsync_out => vsync_out,
       rgb_out => rgb_out,
       run => run,
       quit => quit,

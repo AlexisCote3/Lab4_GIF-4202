@@ -24,6 +24,9 @@ entity top_level is
            vsync : in STD_LOGIC;
            vde : in STD_LOGIC;
            hsync : in STD_LOGIC;
+           vde_out : out STD_LOGIC;
+           hsync_out : out STD_LOGIC;
+           vsync_out : out STD_LOGIC;
            rgb_out : out STD_LOGIC_VECTOR (23 downto 0);
            run : in STD_LOGIC;
            quit : in STD_LOGIC;
@@ -375,9 +378,9 @@ begin
             score_dernier    => score_dernier,
             record_personnel => record_perso,
             rgb_out          => rgb_out,
-            de_out           => open,
-            hsync_out        => open,
-            vsync_out        => open,
+            de_out           => vde_out,
+            hsync_out        => hsync_out,
+            vsync_out        => vsync_out,
             dbg_pass => dbg_pass, dbg_present => dbg_present,
             dbg_ready => dbg_ready, dbg_fail_pct => dbg_fail_pct,
             debug            => debug_compose

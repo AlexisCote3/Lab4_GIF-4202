@@ -29,11 +29,13 @@ preplace netloc sw1_1 1 0 5 NJ 640 NJ 640 NJ 640 NJ 640 1140J
 preplace netloc CLK_1 1 0 1 NJ
 preplace netloc dvi2rgb_1_DDC 1 3 4 NJ 360 NJ 360 NJ 360 NJ
 preplace netloc sw0_1 1 0 5 NJ 620 NJ 620 NJ 620 NJ 620 1140J
+preplace netloc top_level_0_hsync_out 1 5 1 1470
 preplace netloc dvi2rgb_vid_pVSync 1 3 1 810
-preplace netloc miroir_0_HSync_out 1 4 2 1110 250 1480J
-preplace netloc top_level_0_rgb_out 1 5 1 1470
+preplace netloc miroir_0_HSync_out 1 4 1 1120
+preplace netloc top_level_0_rgb_out 1 5 1 1480
+preplace netloc top_level_0_vde_out 1 5 1 1490
 preplace netloc miroir_0_wea 1 4 1 1130
-preplace netloc dvi2rgb_PixelClk 1 3 3 820 160 1120 300 NJ
+preplace netloc dvi2rgb_PixelClk 1 3 3 820 160 1110 300 NJ
 preplace netloc hdmi_in_1 1 0 3 NJ 300 NJ 300 NJ
 preplace netloc dvi2rgb_vid_pVDE 1 3 1 840
 preplace netloc xlconstant_0_dout 1 6 1 NJ
@@ -41,12 +43,13 @@ preplace netloc btn0_1 1 0 5 NJ 580 190J 570 NJ 570 NJ 570 NJ
 preplace netloc dvi2rgb_vid_pData 1 3 2 800 120 NJ
 preplace netloc miroir_0_address 1 4 1 1100
 preplace netloc blk_mem_gen_0_douta 1 4 1 1170
-preplace netloc miroir_0_VDE_out 1 4 2 1140 260 NJ
-preplace netloc miroir_0_VSync_out 1 4 2 1150 240 NJ
+preplace netloc top_level_0_vsync_out 1 5 1 1500
+preplace netloc miroir_0_VDE_out 1 4 1 1140
+preplace netloc miroir_0_VSync_out 1 4 1 1150
 preplace netloc reset_1 1 0 6 -70 340 N 340 390J 460 NJ 460 1160 280 NJ
 preplace netloc clk_wiz_clk_out1 1 1 2 190 320 N
 preplace netloc dvi2rgb_vid_pHSync 1 3 1 830
-levelinfo -pg 1 -90 100 370 670 970 1320 1610 1760 -top -100 -bot 770
+levelinfo -pg 1 -90 100 370 670 970 1320 1630 1780 -top -100 -bot 770
 ",
 }
 {

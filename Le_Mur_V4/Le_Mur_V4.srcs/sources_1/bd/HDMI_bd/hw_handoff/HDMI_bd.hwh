@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec 10 11:02:49 2026" VIVADOVERSION="2018.2.1">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Thu Dec 10 15:53:17 2026" VIVADOVERSION="2018.2.1">
 
   <SYSTEMINFO ARCH="zynq" DEVICE="7z020" NAME="HDMI_bd" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
@@ -1010,19 +1010,16 @@
         </PORT>
         <PORT DIR="O" NAME="VSync_out" SIGIS="undef" SIGNAME="miroir_0_VSync_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rgb2dvi" PORT="vid_pVSync"/>
             <CONNECTION INSTANCE="top_level_0" PORT="vsync"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="VDE_out" SIGIS="undef" SIGNAME="miroir_0_VDE_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rgb2dvi" PORT="vid_pVDE"/>
             <CONNECTION INSTANCE="top_level_0" PORT="vde"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="HSync_out" SIGIS="undef" SIGNAME="miroir_0_HSync_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="rgb2dvi" PORT="vid_pHSync"/>
             <CONNECTION INSTANCE="top_level_0" PORT="hsync"/>
           </CONNECTIONS>
         </PORT>
@@ -1071,19 +1068,19 @@
             <CONNECTION INSTANCE="top_level_0" PORT="rgb_out"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="vid_pVDE" SIGIS="undef" SIGNAME="miroir_0_VDE_out">
+        <PORT DIR="I" NAME="vid_pVDE" SIGIS="undef" SIGNAME="top_level_0_vde_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="miroir_0" PORT="VDE_out"/>
+            <CONNECTION INSTANCE="top_level_0" PORT="vde_out"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="vid_pHSync" SIGIS="undef" SIGNAME="miroir_0_HSync_out">
+        <PORT DIR="I" NAME="vid_pHSync" SIGIS="undef" SIGNAME="top_level_0_hsync_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="miroir_0" PORT="HSync_out"/>
+            <CONNECTION INSTANCE="top_level_0" PORT="hsync_out"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" NAME="vid_pVSync" SIGIS="undef" SIGNAME="miroir_0_VSync_out">
+        <PORT DIR="I" NAME="vid_pVSync" SIGIS="undef" SIGNAME="top_level_0_vsync_out">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="miroir_0" PORT="VSync_out"/>
+            <CONNECTION INSTANCE="top_level_0" PORT="vsync_out"/>
           </CONNECTIONS>
         </PORT>
         <PORT CLKFREQUENCY="100000000" DIR="I" NAME="PixelClk" SIGIS="clk" SIGNAME="dvi2rgb_PixelClk">
@@ -1160,6 +1157,21 @@
         <PORT DIR="I" NAME="hsync" SIGIS="undef" SIGNAME="miroir_0_HSync_out">
           <CONNECTIONS>
             <CONNECTION INSTANCE="miroir_0" PORT="HSync_out"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="vde_out" SIGIS="undef" SIGNAME="top_level_0_vde_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rgb2dvi" PORT="vid_pVDE"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="hsync_out" SIGIS="undef" SIGNAME="top_level_0_hsync_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rgb2dvi" PORT="vid_pHSync"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="vsync_out" SIGIS="undef" SIGNAME="top_level_0_vsync_out">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="rgb2dvi" PORT="vid_pVSync"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" LEFT="23" NAME="rgb_out" RIGHT="0" SIGIS="undef" SIGNAME="top_level_0_rgb_out">

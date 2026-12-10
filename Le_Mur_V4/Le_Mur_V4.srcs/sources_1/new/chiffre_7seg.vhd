@@ -22,11 +22,11 @@ end chiffre_7seg;
 architecture RTL of chiffre_7seg is
     -- Ordre des bits : a b c d e f g
     signal segments : std_logic_vector(6 downto 0);
-    signal local_x : integer;
-    signal local_y : integer;
+    signal px : integer range 0 to 4095;
+    signal py : integer range 0 to 4095;
 begin
-    local_x <= to_integer(unsigned(x)) - X_ORIGIN;
-    local_y <= to_integer(unsigned(y)) - Y_ORIGIN;
+    px <= to_integer(unsigned(x));
+    py <= to_integer(unsigned(y));
     with chiffre select
         segments <= "1111110" when "0000", -- 0
                     "0110000" when "0001", -- 1
@@ -40,20 +40,20 @@ begin
                     "1111011" when "1001", -- 9
                     "0000000" when others;
 
-    process (local_x, local_y, segments)
+    process (px, py, segments)
     begin
         pixel_on <= '0';
 
         -- Matrice de 12*SCALE par 20*SCALE pixels
-        if local_x >= 0 and local_x < 12*SCALE and
-           local_y >= 0 and local_y < 20*SCALE then
-            if (segments(6) = '1' and local_x >= 2*SCALE and local_x < 10*SCALE and local_y < 2*SCALE) or -- a
-               (segments(5) = '1' and local_x >= 10*SCALE and local_y >= 2*SCALE and local_y < 10*SCALE) or -- b
-               (segments(4) = '1' and local_x >= 10*SCALE and local_y >= 10*SCALE and local_y < 18*SCALE) or -- c
-               (segments(3) = '1' and local_x >= 2*SCALE and local_x < 10*SCALE and local_y >= 18*SCALE) or -- d
-               (segments(2) = '1' and local_x < 2*SCALE and local_y >= 10*SCALE and local_y < 18*SCALE) or -- e
-               (segments(1) = '1' and local_x < 2*SCALE and local_y >= 2*SCALE and local_y < 10*SCALE) or -- f
-               (segments(0) = '1' and local_x >= 2*SCALE and local_x < 10*SCALE and local_y >= 9*SCALE and local_y < 11*SCALE) then -- g
+        if px >= X_ORIGIN and px < X_ORIGIN + 12*SCALE and
+           py >= Y_ORIGIN and py < Y_ORIGIN + 20*SCALE then
+            if (segments(6) = '1' and px >= X_ORIGIN + 2*SCALE and px < X_ORIGIN + 10*SCALE and py < Y_ORIGIN + 2*SCALE) or -- a
+               (segments(5) = '1' and px >= X_ORIGIN + 10*SCALE and py >= Y_ORIGIN + 2*SCALE and py < Y_ORIGIN + 10*SCALE) or -- b
+               (segments(4) = '1' and px >= X_ORIGIN + 10*SCALE and py >= Y_ORIGIN + 10*SCALE and py < Y_ORIGIN + 18*SCALE) or -- c
+               (segments(3) = '1' and px >= X_ORIGIN + 2*SCALE and px < X_ORIGIN + 10*SCALE and py >= Y_ORIGIN + 18*SCALE) or -- d
+               (segments(2) = '1' and px < X_ORIGIN + 2*SCALE and py >= Y_ORIGIN + 10*SCALE and py < Y_ORIGIN + 18*SCALE) or -- e
+               (segments(1) = '1' and px < X_ORIGIN + 2*SCALE and py >= Y_ORIGIN + 2*SCALE and py < Y_ORIGIN + 10*SCALE) or -- f
+               (segments(0) = '1' and px >= X_ORIGIN + 2*SCALE and px < X_ORIGIN + 10*SCALE and py >= Y_ORIGIN + 9*SCALE and py < Y_ORIGIN + 11*SCALE) then -- g
                 pixel_on <= '1';
             end if;
         end if;
